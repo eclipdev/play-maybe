@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play Maybe</title>
+<meta name="description" content="Oyun fikrini bir cümleyle başlat, ekibinle dallandır, oynat ve somut bir plana dök.">
+<link rel="icon" href="pascal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="pascal.png">
+<meta property="og:title" content="Play Maybe">
+<meta property="og:description" content="Oyun fikrini ekibinle dallandır, oynat ve plana dök.">
+<meta property="og:image" content="https://eclipdev.github.io/play-maybe/pascal.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f1f2f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="ekler.css">
+</head>
+<body>
+
+<main id="home">
+  <p class="brand"><img src="pascal.svg" width="26" height="26" alt="">Play Maybe</p>
+  <h1 id="h1">Oyun nasıl başlıyor?</h1>
+  <p class="sub">Bir iki cümle yeter. Sonrasını adım adım kurarsın.</p>
+  <form class="startbox" id="startForm">
+    <button class="cat" type="button" aria-label="Pascal'ı sev" title="Pascal"><canvas width="34" height="22"></canvas></button>
+    <textarea id="startText" maxlength="1500" aria-labelledby="h1" placeholder="Kahraman gözünü bir trende açıyor. Cebinde başkasının kimliği var."></textarea>
+    <div class="acts">
+      <button class="btn" type="button" id="photoBtn">Kâğıttan oku</button>
+      <button class="btn" type="button" id="draftBtn">Taslağı çıkar</button>
+      <button class="btn main" type="submit">Yazmaya başla</button>
+    </div>
+    <input type="file" id="photo" accept="image/*" hidden>
+  </form>
+  <div class="starters" id="starters"></div>
+  <h2 class="sec">Kurguların</h2>
+  <ul class="list" id="mineList"></ul>
+  <h2 class="sec">Topluluk</h2>
+  <p class="sub" style="margin:0 0 6px">Başkalarının kurgularını oyna, “Ben olsam…” de, beğendiğin ekibe katıl.</p>
+  <ul class="list" id="otherList"></ul>
+  <p class="note">“Örnek ekip” kurguları ile Deniz ve Ece örnektir. Paylaşmadığın kurgular yalnızca bu tarayıcıda kalır. <a href="gizlilik.html">Gizlilik ve topluluk kuralları</a></p>
+</main>
+
+<div id="editor" hidden>
+  <div id="stage"><div id="world"><svg id="edges" aria-hidden="true"></svg><button class="cat" id="pascal" type="button" aria-label="Pascal'ı sev" title="Pascal"><canvas width="34" height="22"></canvas></button></div></div>
+  <div class="top"><button class="btn glass" type="button" id="back">Kurgular</button><input id="title" class="glass" maxlength="60" aria-label="Kurgunun adı"><button class="btn glass" type="button" id="themeBtn" aria-haspopup="menu" aria-expanded="false"><i></i></button><span class="gap"></span><div id="people" aria-live="polite"></div><button class="btn glass" type="button" id="shareBtn">Paylaş</button></div>
+  <div id="net" class="glass" role="status" hidden>Bağlantı yok. Yazdıkların bu cihazda duruyor, bağlanınca gönderilecek.</div>
+  <div id="themes" class="glass" role="menu" aria-label="Tema" inert></div>
+  <div class="bar glass" id="bar"></div>
+  <aside id="sheet" aria-labelledby="sheetT" inert><header id="sheetH"><h2 id="sheetT"></h2><button class="x" type="button" id="sheetX" aria-label="Kapat"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header><div id="sheetB"></div></aside>
+</div>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<div id="toast" role="status"><span id="toastText"></span><button type="button" id="toastBtn" hidden></button></div>
+
+<script src="ayar.js"></script>
+<script src="ortak.js"></script>
+<script src="kontrol.js"></script>
+<script src="uygulama.js"></script>
+<script src="ekler.js"></script>
+</body>
+</html>

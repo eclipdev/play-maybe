@@ -1,0 +1,240 @@
+"use strict";
+/* Ortak yazma katmanı. Firebase Realtime Database'in REST ve canlı akış uçlarını kullanır, SDK gerekmez.
+   Kurgu "yol → değer" düz tablosuna çevrilir. Yalnızca değişen alanlar gönderilir, gelen değişiklik
+   yerelde dokunulmamış alanlara yazılır. Aynı alanı aynı anda iki kişi değiştirirse son yazan kalır. */
+
+/* Eksik alanları tamamlar; eski kayıtlar da açılsın diye her yüklemede çalışır. */
+function tidy(s) {
+  s.plan = s.plan || {}; s.theme = s.theme || "";
+  for (const k in s.scenes) { const c = s.scenes[k]; c.votes = c.votes || {}; c.log = c.log || []; c.ideas = c.ideas || []; c.ideas.forEach(i => { i.votes = i.votes || {}; }); }
+  return s;
+}
+
+function toFlat(s) {
+  const f = { title: s.title || "", start: s.start }, put = (p, o, keep) => { for (const k in o) { const v = o[k]; if (v === undefined || v === null || v === false || (v === "" && !keep.includes(k))) continue; f[p + k] = v; } };
+  if (s.theme) f.theme = s.theme;
+  for (const k in s.plan || {}) { const { text, who, done } = s.plan[k]; put("plan/" + k + "/", { text, who, done }, []); }
+  for (const k in s.scenes) {
+    const c = s.scenes[k], p = "scenes/" + k + "/";
+    put(p, { text: c.text, end: c.end, by: c.by, altOf: c.altOf, how: c.how, review: c.review }, ["text"]);
+    put(p + "votes/", c.votes || {}, []);
+    let n = Math.max(-1, ...c.options.map(o => o.n ?? -1));
+    for (const o of c.options) { if (o.n == null) o.n = ++n; put(p + "options/" + o.id + "/", { text: o.text, n: o.n, to: o.to, by: o.by }, ["text"]); }
+    for (const i of c.ideas) { put(p + "ideas/" + i.id + "/", { text: i.text, by: i.by || "" }, ["text", "by"]); put(p + "ideas/" + i.id + "/votes/", i.votes || {}, []); }
+    for (const l of c.log || []) put(p + "log/" + l.id + "/", { t: l.t, by: l.by || "", text: l.text }, ["by"]);
+  }
+  return f;
+}
+
+function fromFlat(f, keep) {
+  const t = {};
+  for (const path in f) { const p = path.split("/"), last = p.pop(); let o = t; for (const k of p) o = o[k] = typeof o[k] === "object" ? o[k] : {}; o[last] = f[path]; }
+  const list = o => Object.entries(o || {}).map(([id, v]) => ({ id, ...v })), scenes = {};
+  for (const k in t.scenes || {}) {
+    const c = t.scenes[k];
+    if (typeof c.text !== "string") continue;
+    scenes[k] = {
+      ...c, id: k, end: !!c.end, votes: c.votes || {},
+      options: list(c.options).filter(o => typeof o.text === "string").sort((a, b) => a.n - b.n || (a.id < b.id ? -1 : 1)).map(o => ({ ...o, to: o.to || null })),
+      ideas: list(c.ideas).filter(i => i.text).map(i => ({ ...i, votes: i.votes || {} })),
+      log: list(c.log).filter(l => l.text).sort((a, b) => a.t - b.t)
+    };
+  }
+  for (const k in scenes) {
+    for (const o of scenes[k].options) if (o.to && !scenes[o.to]) o.to = null;
+    if (scenes[k].altOf && !scenes[scenes[k].altOf]) delete scenes[k].altOf;
+  }
+  return { ...keep, title: t.title || "", start: t.start, theme: t.theme || "", plan: t.plan || {}, scenes };
+}
+
+const flatDiff = (from, to) => {
+  const d = {};
+  for (const k in to) if (to[k] !== from[k]) d[k] = to[k];
+  for (const k in from) if (!(k in to)) d[k] = null;
+  return d;
+};
+
+const Ortak = (() => {
+  const C = window.PLAYMAYBE_AYAR && window.PLAYMAYBE_AYAR.databaseURL ? window.PLAYMAYBE_AYAR : null;
+  const key = () => Array.from(crypto.getRandomValues(new Uint8Array(22)), b => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  /* Kimlik: kullanıcıya hesap sorulmaz, tarayıcı başına anonim oturum açılır. */
+  let who = null, pending = null;
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem("playmaybe-oturum")); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem("playmaybe-oturum", JSON.stringify(v)); } catch (e) {} }
+  };
+  async function signIn() {
+    const old = who || store.get();
+    if (old && old.refresh) {
+      const r = await fetch(C.tokenURL + "/v1/token?key=" + C.apiKey, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(old.refresh) });
+      if (r.ok) { const j = await r.json(); return { uid: j.user_id, token: j.id_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in - 300) * 1000 }; }
+      if (r.status >= 500) throw new Error("oturum");
+    }
+    const r = await fetch(C.authURL + "/v1/accounts:signUp?key=" + C.apiKey, { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"returnSecureToken":true}' });
+    if (!r.ok) throw new Error("oturum");
+    const j = await r.json();
+    return { uid: j.localId, token: j.idToken, refresh: j.refreshToken, exp: Date.now() + (j.expiresIn - 300) * 1000 };
+  }
+  async function auth() {
+    if (who && who.exp > Date.now()) return who;
+    pending = pending || signIn().then(w => { who = w; store.set({ refresh: w.refresh }); return w; }).finally(() => { pending = null; });
+    return pending;
+  }
+  const url = (path, token, query) => C.databaseURL + "/" + path + ".json?" + (C.ns ? "ns=" + C.ns + "&" : "") + (query ? query + "&" : "") + "auth=" + token;
+  async function call(method, path, body, opt) {
+    const w = await auth();
+    const r = await fetch(url(path, w.token, opt && opt.query), { method, body: body === undefined ? undefined : JSON.stringify(body), ...opt });
+    if (!r.ok) { const e = new Error("istek"); e.status = r.status; throw e; }
+    return r.json();
+  }
+
+  /* Canlı akış: gelen olayları tek bir ağaçta toplar, koparsa yeniden bağlanır. */
+  function stream(path, onTree, onLink) {
+    let es = null, tree = null, dead = false, tries = 0, renew = 0;
+    function put(p, v, merge) {
+      const ks = p.split("/").filter(Boolean);
+      if (!ks.length && !merge) { tree = v; return; }
+      if (tree === null || typeof tree !== "object") tree = {};
+      let o = tree;
+      ks.slice(0, -1).forEach(k => { if (o[k] === null || typeof o[k] !== "object") o[k] = {}; o = o[k]; });
+      if (merge) { for (const k in v) put((p === "/" ? "" : p) + "/" + k, v[k], false); return; }
+      const last = ks[ks.length - 1];
+      if (v === null) delete o[last]; else o[last] = v;
+    }
+    async function open() {
+      if (dead) return;
+      clearTimeout(renew);
+      let w;
+      try { w = await auth(); } catch (e) { return again(); }
+      if (dead) return;
+      es = new EventSource(url(path, w.token));
+      const on = merge => e => { const m = JSON.parse(e.data); if (!m) return; put(m.path, m.data, merge); tries = 0; onLink && onLink(true); onTree(tree); };
+      es.addEventListener("put", on(false));
+      es.addEventListener("patch", on(true));
+      es.addEventListener("auth_revoked", () => { if (who) who.exp = 0; again(); });
+      es.addEventListener("cancel", () => { close(); onLink && onLink(false, true); });
+      es.onerror = () => { onLink && onLink(false); again(); };
+      renew = setTimeout(() => { es.close(); open(); }, Math.max(60000, w.exp - Date.now() + 1000));
+    }
+    function again() { if (es) es.close(); if (dead) return; clearTimeout(renew); renew = setTimeout(open, Math.min(15000, 700 * 2 ** tries++)); }
+    function close() { dead = true; clearTimeout(renew); if (es) es.close(); }
+    const wake = () => { if (!dead) { tries = 0; again(); } };
+    addEventListener("online", wake);
+    open();
+    return { close() { close(); removeEventListener("online", wake); } };
+  }
+
+  let R = null;
+  /* Oynama kopyasına yalnızca oyun gider: plan, oylar, geçmiş, değerlendirme ve üye dalı bağları kalmaz. */
+  const strip = f => Object.fromEntries(Object.entries(f).filter(([k]) => !/^(plan\/|scenes\/[^/]+\/(ideas|log|votes|review|altOf))/.test(k)));
+  function remoteFlat(t) {
+    const f = { title: t.title || "", start: t.start }, walk = (o, p) => { for (const k in o) if (o[k] !== null && typeof o[k] === "object") walk(o[k], p + "/" + k); else f[p + "/" + k] = o[k]; };
+    if (t.theme) f.theme = t.theme;
+    walk(t.scenes || {}, "scenes"); walk(t.plan || {}, "plan");
+    return f;
+  }
+
+  async function push() {
+    if (!R || !R.shadow || R.busy) return;
+    const r = R, d = flatDiff(r.shadow, toFlat(r.get()));
+    if (!Object.keys(d).length) return;
+    r.busy = true;
+    const body = {};
+    for (const k in d) body["rooms/" + r.id + "/" + k] = d[k];
+    if (r.pub) for (const k in strip(d)) body["plays/" + r.pub + "/story/" + k] = d[k];
+    let ok = false;
+    try { await call("PATCH", "", body); ok = true; } catch (e) { r.bad = e.status && e.status < 500 ? (r.bad || 0) + 1 : 0; }
+    r.busy = false;
+    if (R === r && (r.bad || 0) < 4) { clearTimeout(r.t); r.t = setTimeout(push, ok ? 400 : 3000); }
+    if (r.bad === 4) r.state(false, true);
+  }
+
+  return {
+    var: !!C,
+
+    /* Yereldeki kurguyu paylaşılan odaya çevirir. */
+    async share(s) {
+      const w = await auth(), id = key(), pub = key(), f = toFlat(s);
+      const tree = { ...f, pub, ["members/" + w.uid]: true };
+      await call("PATCH", "rooms/" + id, tree);
+      await call("PUT", "pubs/" + pub, id);
+      await call("PATCH", "plays/" + pub + "/story", strip(f));
+      return { room: id, pub };
+    },
+
+    /* Davet linkinden ilk açılış. */
+    async fetchRoom(id) {
+      const t = await call("GET", "rooms/" + id);
+      if (!t || !t.start) return null;
+      return fromFlat(remoteFlat(t), { room: id, pub: t.pub || null });
+    },
+
+    async fetchPlay(pub) {
+      const t = await call("GET", "plays/" + pub + "/story");
+      if (!t || !t.start) return null;
+      return fromFlat(remoteFlat(t), { pub });
+    },
+
+    /* Topluluk: yayınlanan kurgular, bitirenler, beğenenler ve katılmak isteyenler */
+    async posts() { const t = await call("GET", "vitrin", undefined, { query: 'orderBy="t"&limitToLast=40' }); return Object.entries(t || {}).map(([pub, p]) => ({ pub, ...p, plays: p.n || 0 })).filter(p => (p.r || 0) < 3).sort((a, b) => b.t - a.t); },
+    post: (pub, p) => call("PATCH", "vitrin/" + pub, { title: p.title, line: p.line, by: p.by, want: p.want, note: p.note || "", t: p.t || { ".sv": "timestamp" } }),
+    unpost: pub => call("DELETE", "vitrin/" + pub),
+    async finish(pub, e) { await call("PUT", "vitrin/" + pub + "/n", { ".sv": { increment: 1 } }).catch(() => {}); const w = await auth(); await call("PUT", "plays/" + pub + "/done/" + w.uid + "/e", e); },
+    async like(pub, on) { const w = await auth(); await call("PUT", "plays/" + pub + "/done/" + w.uid + "/l", on ? true : null); },
+    async stats(pub) { const t = Object.values(await call("GET", "plays/" + pub + "/done") || {}), ends = {}; t.forEach(x => { if (x.e) ends[x.e] = (ends[x.e] || 0) + 1; }); return { total: t.filter(x => x.e).length, likes: t.filter(x => x.l).length, ends }; },
+    async join(pub, o) { const w = await auth(); await call("PUT", "plays/" + pub + "/join/" + w.uid, o); },
+    async joins(pub) { return Object.entries(await call("GET", "plays/" + pub + "/join") || {}).map(([id, j]) => ({ id, ...j })); },
+    dropJoin: (pub, id) => call("DELETE", "plays/" + pub + "/join/" + id),
+    async report(pub) { const w = await auth(); await call("PUT", "vitrin/" + pub + "/r", { ".sv": { increment: 1 } }); await call("PUT", "reports/" + pub + "/" + w.uid, true); },
+    sendIdea: (pub, i) => call("PUT", "plays/" + pub + "/ideas/" + i.id, { scene: i.scene, text: i.text, by: i.by }),
+
+    /* seed: en son eşitlenmiş hal (çevrimdışı değişiklikleri ayırt eder), base(flat): yenisi.
+       get: güncel kurgu. set(flat): birleşmiş hali. people(liste). state(bağlı mı, kalıcı hata mı). idea(fikir) → eklendi mi */
+    async connect(o) {
+      this.leave();
+      const r = R = { ...o, shadow: null, people: {} };
+      let w;
+      for (let i = 0; !w; i++) { try { w = await auth(); } catch (e) { o.state(false); await wait(Math.min(15000, 1000 * 2 ** i)); } if (R !== r) return; }
+      r.uid = w.uid;
+      /* Oyundan gelen fikir sahneye taşındı mı? Odaya işlendiğini görünce geçici kaydı siler. */
+      const done = new Set(), settle = async k => {
+        for (let i = 0; i < 40 && R === r; i++) { await wait(500); if (r.shadow && Object.keys(r.shadow).some(x => x.endsWith("/ideas/" + k + "/text"))) { await call("DELETE", "plays/" + r.pub + "/ideas/" + k).catch(() => {}); return; } }
+      };
+      call("PUT", "rooms/" + r.id + "/members/" + w.uid, true).catch(() => {}).then(() => { if (R === r && r.pub) r.ideas = stream("plays/" + r.pub + "/ideas", t => {
+        for (const k in t || {}) if (!done.has(k) && r.idea({ id: k, ...t[k] })) { done.add(k); settle(k); }
+      }); });
+      r.main = stream("rooms/" + r.id, t => {
+        if (R !== r) return;
+        if (!t || !t.start) return;
+        const remote = remoteFlat(t), local = toFlat(r.get()), old = r.shadow || r.seed || local, out = {};
+        for (const k of new Set([...Object.keys(remote), ...Object.keys(local)])) { const v = local[k] === old[k] ? remote[k] : local[k]; if (v !== undefined) out[k] = v; }
+        r.shadow = remote;
+        r.base(remote);
+        if (Object.keys(flatDiff(local, out)).length) r.set(out);
+        const now = Date.now(), list = [];
+        for (const u in t.here || {}) { const h = t.here[u], p = r.seen = r.seen || {}; if (!p[u] || p[u].t !== h.t) p[u] = { t: h.t, at: p[u] ? now : Math.min(now, h.t) }; if (u !== r.uid && now - p[u].at < 50000) list.push({ uid: u, name: h.name, at: h.at }); }
+        r.list(list);
+        push();
+      }, (up, gone) => R === r && r.state(up, gone));
+      r.beat = setInterval(() => this.here(), 20000);
+      this.here(o.at);
+    },
+    here(at) {
+      if (!R || !R.uid) return;
+      if (at) R.at = at;
+      const r = R;
+      call("PUT", "rooms/" + r.id + "/here/" + r.uid, { name: r.name(), at: r.at, t: { ".sv": "timestamp" } }).catch(() => {});
+    },
+    push() { if (R) { clearTimeout(R.t); R.t = setTimeout(push, 350); } },
+    leave() {
+      if (!R) return;
+      const r = R;
+      clearTimeout(r.t); push(); R = null;
+      clearInterval(r.beat); r.main && r.main.close(); r.ideas && r.ideas.close();
+      if (r.uid && who) fetch(url("rooms/" + r.id + "/here/" + r.uid, who.token), { method: "DELETE", keepalive: true }).catch(() => {});
+    }
+  };
+})();
+addEventListener("pagehide", () => Ortak.leave());

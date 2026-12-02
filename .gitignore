@@ -1,0 +1,4 @@
+*.log
+.firebase/
+.claude/
+__pycache__/

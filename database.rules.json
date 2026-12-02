@@ -1,0 +1,264 @@
+{
+  "rules": {
+    "rooms": {
+      "$r": {
+        ".read": "auth != null && $r.length >= 20",
+        ".write": "auth != null && $r.length >= 20 && newData.child('start').isString()",
+        "title": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "start": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "theme": {
+          ".validate": "newData.isString() && newData.val().length <= 12"
+        },
+        "pub": {
+          ".validate": "newData.isString() && newData.val().length >= 20 && (!data.exists() || data.val() === newData.val())"
+        },
+        "members": {
+          "$u": {
+            ".validate": "newData.isBoolean() && $u === auth.uid || data.val() === newData.val()"
+          }
+        },
+        "here": {
+          "$u": {
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 24"
+            },
+            "at": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
+        },
+        "plan": {
+          "$k": {
+            ".validate": "$k.length <= 40",
+            "text": {
+              ".validate": "newData.isString() && newData.val().length <= 120"
+            },
+            "who": {
+              ".validate": "newData.isString() && newData.val().length <= 24"
+            },
+            "done": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
+        },
+        "scenes": {
+          "$s": {
+            ".validate": "$s.length <= 20 && newData.hasChild('text')",
+            "text": {
+              ".validate": "newData.isString() && newData.val().length <= 600"
+            },
+            "how": {
+              ".validate": "newData.isString() && newData.val().length <= 400"
+            },
+            "review": {
+              ".validate": "newData.isString() && newData.val().length <= 1500"
+            },
+            "end": {
+              ".validate": "newData.isBoolean()"
+            },
+            "by": {
+              ".validate": "newData.isString() && newData.val().length <= 24"
+            },
+            "altOf": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "votes": {
+              "$v": {
+                ".validate": "newData.isBoolean() && $v.length <= 40"
+              }
+            },
+            "options": {
+              "$o": {
+                ".validate": "$o.length <= 20 && newData.hasChildren(['text', 'n'])",
+                "text": {
+                  ".validate": "newData.isString() && newData.val().length <= 90"
+                },
+                "to": {
+                  ".validate": "newData.isString() && newData.val().length <= 20"
+                },
+                "by": {
+                  ".validate": "newData.isString() && newData.val().length <= 24"
+                },
+                "n": {
+                  ".validate": "newData.isNumber()"
+                },
+                "$x": {
+                  ".validate": false
+                }
+              }
+            },
+            "ideas": {
+              "$i": {
+                ".validate": "newData.hasChildren(['text', 'by'])",
+                "text": {
+                  ".validate": "newData.isString() && newData.val().length <= 90"
+                },
+                "by": {
+                  ".validate": "newData.isString() && newData.val().length <= 24"
+                },
+                "votes": {
+                  "$v": {
+                    ".validate": "newData.isBoolean() && $v.length <= 40"
+                  }
+                },
+                "$x": {
+                  ".validate": false
+                }
+              }
+            },
+            "log": {
+              "$l": {
+                ".validate": "newData.hasChildren(['text', 't'])",
+                "text": {
+                  ".validate": "newData.isString() && newData.val().length <= 600"
+                },
+                "by": {
+                  ".validate": "newData.isString() && newData.val().length <= 24"
+                },
+                "t": {
+                  ".validate": "newData.isNumber()"
+                },
+                "$x": {
+                  ".validate": false
+                }
+              }
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
+        },
+        "$x": {
+          ".validate": false
+        }
+      }
+    },
+    "pubs": {
+      "$p": {
+        ".write": "auth != null && !data.exists() && newData.exists()",
+        ".validate": "$p.length >= 20 && newData.isString() && root.child('rooms/' + newData.val() + '/members/' + auth.uid).exists()"
+      }
+    },
+    "plays": {
+      "$p": {
+        "story": {
+          ".read": "auth != null && $p.length >= 20",
+          ".write": "auth != null && root.child('pubs/' + $p).exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists()"
+        },
+        "ideas": {
+          ".read": "auth != null && root.child('pubs/' + $p).exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists()",
+          "$i": {
+            ".write": "auth != null && root.child('pubs/' + $p).exists() && ((!data.exists() && newData.exists()) || (!newData.exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists()))",
+            ".validate": "newData.hasChildren(['scene', 'text', 'by'])",
+            "scene": {
+              ".validate": "newData.isString() && root.child('plays/' + $p + '/story/scenes/' + newData.val()).exists()"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 90"
+            },
+            "by": {
+              ".validate": "newData.isString() && newData.val().length <= 24"
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
+        },
+        "done": {
+          ".read": "auth != null",
+          "$u": {
+            ".write": "auth != null && root.child('pubs/' + $p).exists() && auth.uid === $u",
+            "e": {
+              ".validate": "newData.isString() && root.child('plays/' + $p + '/story/scenes/' + newData.val() + '/end').val() === true"
+            },
+            "l": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
+        },
+        "join": {
+          ".read": "auth != null && root.child('pubs/' + $p).exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists()",
+          "$u": {
+            ".write": "auth != null && root.child('pubs/' + $p).exists() && ((auth.uid === $u && newData.exists()) || (!newData.exists() && (auth.uid === $u || root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists())))",
+            ".validate": "newData.hasChildren(['name', 'contact', 'text'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 24"
+            },
+            "contact": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length <= 300"
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+    "vitrin": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "t"
+      ],
+      "$p": {
+        ".write": "auth != null && root.child('pubs/' + $p).exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists()",
+        ".validate": "newData.hasChildren(['title', 'by', 'want', 't'])",
+        "title": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "line": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val().length <= 24"
+        },
+        "note": {
+          ".validate": "newData.isString() && newData.val().length <= 90"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "want": {
+          ".validate": "newData.val() === 'oyna' || newData.val() === 'ekip' || newData.val() === 'devir' || newData.val() === 'takas'"
+        },
+        "n": {
+          ".write": "auth != null && root.child('vitrin/' + $p + '/t').exists() && newData.val() === (data.exists() ? data.val() : 0) + 1 && !root.child('plays/' + $p + '/done/' + auth.uid).exists()",
+          ".validate": "newData.isNumber()"
+        },
+        "r": {
+          ".write": "auth != null && root.child('vitrin/' + $p + '/t').exists() && newData.val() === (data.exists() ? data.val() : 0) + 1 && !root.child('reports/' + $p + '/' + auth.uid).exists()",
+          ".validate": "newData.isNumber()"
+        },
+        "$x": {
+          ".validate": false
+        }
+      }
+    },
+    "reports": {
+      "$p": {
+        "$u": {
+          ".write": "auth != null && auth.uid === $u && !data.exists()",
+          ".validate": "newData.val() === true"
+        }
+      }
+    }
+  }
+}
