@@ -1,28 +1,34 @@
-# Play Maybe'yi yayına alma
+# Play Maybe: yayın ve bakım
 
-Düz HTML sitesi, derleme yok. Veriler Firebase Realtime Database'de, site GitHub Pages'te durur. İkisinin de ücretsiz katmanı başlangıç için yeterli.
+Düz HTML sitesi, derleme yok. Canlı adres: https://eclipdev.github.io/play-maybe/
 
-## 1. Alan adı
+## Kurulu olanlar (2 Aralık 2026)
+
+- **GitHub Pages:** `eclipdev/play-maybe` deposunun `main` dalı. Yüklenen her değişiklik bir iki dakikada yayına girer.
+- **Firebase:** `play-maybe` projesi, ücretsiz Spark planı. Realtime Database Belçika'da (`europe-west1`), yalnızca anonim giriş açık. Analytics ve Gemini kapalı.
+- **Kurallar:** `database.rules.json` değişirse Firebase konsolunda **Realtime Database → Rules** bölümüne yeniden yapıştırılıp **Publish** denir. Kendiliğinden yüklenmez.
+
+## Alan adı: playmaybe.com
 
 2 Aralık 2026'da TMview'de (EUIPO ve katılımcı ofisler) "playmaybe" için kayıt yoktu, "play maybe" aramasında yalnızca süresi dolmuş bir kozmetik markası çıktı. Bu bir hukuki görüş değildir, TÜRKPATENT'in kendi sayfasından da bak. Alırken ilk yıl fiyatına değil **yenileme ücretine** bak.
 
-## 2. Firebase (bir kez, yaklaşık 5 dakika)
+Alındıktan sonra alan adı panelinde şu kayıtlar eklenir:
 
-1. https://console.firebase.google.com adresinde **yeni proje** aç. Love Room'un projesini kullanma, veriler ve kurallar karışır.
-2. **Authentication → Sign-in method → Anonymous** seçeneğini aç. Kullanıcıya hesap sorulmaz.
-3. **Realtime Database → Create database**, bölge `europe-west1`, kilitli mod.
-4. **Rules** sekmesine `database.rules.json` içeriğini yapıştır, **Publish** de.
-5. **Project settings → Your apps → Web** ile uygulama ekle. `databaseURL` ve `apiKey` değerlerini `ayar.js` içindeki `canli` satırına yaz. Bu iki değer gizli değildir.
+| Tür | Ad | Değer |
+|---|---|---|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | eclipdev.github.io |
 
-## 3. Yayın
-
-GitHub Pages'e şu dosyalar gider: `index.html`, `stil.css`, `ekler.css`, `ayar.js`, `ortak.js`, `kontrol.js`, `uygulama.js`, `ekler.js`, `gizlilik.html`, `pascal.svg`, `pascal.png`.
+Ardından GitHub'da **Settings → Pages → Custom domain** kutusuna `playmaybe.com` yazılır ve **Enforce HTTPS** açılır.
 
 ## Yapay zekâ
 
 Web sürümünde sunucu ve ücret yoktur. Uygulama talimatı hazırlar, kullanıcı kendi aracına (ChatGPT, Claude, Gemini) yapıştırır ve yanıtı geri getirir. Claude içinde açılan örnek sürümde yapay zekâ doğrudan çalışır.
 
-## Topluluğu açmadan önce
+## Topluluk bakımı
 
 - Üç kişinin bildirdiği kurgu listeden düşer. Firebase konsolundaki `vitrin` bölümüne haftada bir bak, uygunsuz olanı sil.
 - Katılma istekleri iletişim bilgisi içerir. Yalnızca kurgunun ekibi görür. Gizlilik metni `gizlilik.html` dosyasında, yayından önce bir yetişkine ya da hukuktan anlayan birine okut.
