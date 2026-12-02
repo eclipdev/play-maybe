@@ -10,8 +10,8 @@ async function copy(t,btn){try{await navigator.clipboard.writeText(t)}catch(e){c
 const TOOLS=`<p class="tools">Aç: <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a> <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></p>`;
 function bridge(prompt,o){return new Promise((ok,no)=>{let out=null;
   dlg.innerHTML=`<form id="brF"><h2 id="dlgT">Kendi yapay zekânı kullan</h2><ol class="br"><li><span>Talimatı kopyala${o.note?`. ${esc(o.note)}`:""}</span><button class="btn main" type="button" id="brC">Kopyala</button></li><li><span>Kullandığın araca yapıştır, yanıtın tamamını kopyala.</span></li></ol>${TOOLS}<textarea class="field tall" id="brT" aria-label="Gelen yanıt" placeholder="Yanıtı buraya yapıştır"></textarea><p class="err" id="brE" role="status"></p><div class="dacts"><button class="btn" type="button" data-d="x">Vazgeç</button><button class="btn main" type="submit">Yanıtı kullan</button></div></form>`;
-  $("#brC").onclick=e=>copy(prompt,e.currentTarget);dlg.querySelector("[data-d]").onclick=()=>dlg.close();
-  $("#brF").onsubmit=e=>{e.preventDefault();const t=$("#brT").value.trim();if(!t){$("#brE").textContent="Önce yanıtı yapıştır.";return}try{out={v:o.json?readJSON(t):t};dlg.close()}catch(x){$("#brE").textContent="Yanıt eksik görünüyor. Aracın verdiği metnin tamamını kopyala."}};
+  $("#brC").onclick=e=>{copy(prompt,e.currentTarget);say("aikopya")};dlg.querySelector("[data-d]").onclick=()=>dlg.close();
+  $("#brF").onsubmit=e=>{e.preventDefault();const t=$("#brT").value.trim();if(!t){$("#brE").textContent="Önce yanıtı yapıştır.";return}try{out={v:o.json?readJSON(t):t};say("aiyanit");dlg.close()}catch(x){$("#brE").textContent="Yanıt eksik görünüyor. Aracın verdiği metnin tamamını kopyala."}};
   $("#brT").oninput=()=>$("#brE").textContent="";dlg.addEventListener("close",()=>out?ok(out.v):no({code:"cancelled"}),{once:true});dlg.showModal()})}
 async function askAI(prompt,o={}){
   if(!ai)return bridge(prompt,o);
@@ -132,7 +132,7 @@ function vDisa(){const o=sheet.out;
   return`<button class="lnk" type="button" data-s="tab" data-t="plan">Plana dön</button><ul>${Object.entries(OUT).map(([k,x])=>row_(x.t,x.d,`<button class="btn" type="button" data-s="cp" data-k="${k}">Kopyala</button><button class="btn" type="button" data-s="dl" data-k="${k}">İndir</button>`)).join("")}</ul>
   <h3>Yapay zekâ hazırlasın</h3><ul>${Object.entries(WRITE).map(([k,x])=>row_(x.t,"",`<button class="btn" type="button" data-s="write" data-k="${k}">Hazırla</button>`)).join("")}</ul>
   ${o&&o.id===S.id?`<div class="outbox"><b>${esc(o.t)}</b><textarea class="field tall" readonly id="outT" aria-label="${esc(o.t)}">${esc(o.v)}</textarea><div class="two"><button class="btn" type="button" data-s="cpout">Kopyala</button><button class="btn" type="button" data-s="dlout">İndir</button></div></div>`:""}
-  <h3>Kullandığın araca ver</h3><p class="sub">Kurgunun tamamı talimatla birlikte kopyalanır. Yapıştırman yeter.</p><ul>${Object.entries(GIVE).map(([k,x])=>row_(x.t,"",`<button class="btn" type="button" data-s="give" data-k="${k}">Kopyala</button>`)).join("")}</ul>${TOOLS}`}
+  <h3>Kullandığın araca ver</h3><p class="sub">Kurgunun tamamı talimatla birlikte kopyalanır. Yapıştırman yeter.</p><ul>${Object.entries(GIVE).map(([k,x])=>row_(x.t,"",`<button class="btn" type="button" data-s="give" data-k="${k}">Kopyala</button>`)).join("")}</ul>${TOOLS}${vYedek()}`}
 async function download(name,text){
   if(window.claude&&claude.use){const d=await claude.use("downloads").catch(()=>null);if(d){try{await d.save({filename:name,data:text})}catch(e){if(!/declin|cancel|dismiss/.test(e.code||""))toast("İndirilemedi. Kopyala düğmesini kullan.")}return}toast("Burada indirme kapalı. Kopyala düğmesini kullan.");return}
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -150,14 +150,14 @@ async function playPost(pub,post){
   else{s=await Meydan.fetchPlay(pub);if(!s)throw 0;s.id="o"+pub.slice(0,8);if(!Ortak.var){delete s.pub;delete s.room}}
   tidy(s);for(const k in s.scenes)if(s.scenes[k].altOf)delete s.scenes[k];
   if(!post&&Ortak.var)post={pub,want:"oyna"};
-  openStory(s,{play:true,post});gc();sync();relayout({snap:true});
+  say("oyna");openStory(s,{play:true,post});gc();sync();relayout({snap:true});
 }
 function endExtra(s){
   const p=play.post;if(!p||!play.other)return"";const w=WANT[p.want]||WANT.oyna,t=play.stats,n=t&&t.total>1?t.total:0,h=n?Math.round(100*(t.ends[s.id]||0)/n):0;
   return`${n&&s.end?`<p class="pct">${n} oyuncunun %${h} kadarı bu sonu gördü.</p>`:""}<button class="btn" type="button" data-a="like" aria-pressed="${!!play.liked}">${play.liked?"Devamını istiyorsun":"Devamını isterim"}</button>${w[2]?`<button class="btn" type="button" data-a="join">${w[2]}</button>`:""}${p.sample?"":`<button class="btn ghost" type="button" data-a="report">Bildir</button>`}`;
 }
 function redoEnd(){if(S&&play&&S.scenes[at]){paint(at);relayout({keep:true})}}
-async function reached(id){const p=play&&play.post;if(!p||!play.other||p.sample)return;const pl=play;try{await Meydan.finish(p.pub,id);pl.stats=await Meydan.stats(p.pub);if(play===pl&&at===id)redoEnd()}catch(e){}}
+async function reached(id){const p=play&&play.post;if(!p||!play.other||p.sample)return;const pl=play;say("bitir");try{await Meydan.finish(p.pub,id);pl.stats=await Meydan.stats(p.pub);if(play===pl&&at===id)redoEnd()}catch(e){}}
 function joinForm(p){
   dlg.innerHTML=`<form id="joinF"><h2 id="dlgT">${WANT[p.want][2]}</h2><p class="sub">Yazdıklarını yalnızca bu kurgunun ekibi görür. Ev adresi ya da telefon yazma.</p><input class="field" id="jn" maxlength="24" placeholder="Adın" aria-label="Adın" value="${esc(db.name||"")}"><input class="field" id="jc" maxlength="80" placeholder="Instagram adın ya da e-postan" aria-label="Sana nasıl ulaşsınlar?" autocomplete="off"><textarea class="field tall" id="jt" maxlength="300" placeholder="Ne katabilirsin? Daha önce ne yaptın?" aria-label="Mesajın"></textarea><p class="err" id="jE" role="status"></p><div class="dacts"><button class="btn" type="button" data-d="x">Vazgeç</button><button class="btn main" type="submit">Gönder</button></div></form>`;
   dlg.querySelector("[data-d]").onclick=()=>dlg.close();
@@ -171,10 +171,10 @@ function joinForm(p){
 /* ---------- Paylaş ---------- */
 async function ensureRoom(){
   if(!db.name&&!await askName("Ekibin seni bu adla görecek.","Devam et"))return false;if(!S)return false;if(!Ortak.var||S.room)return true;
-  const s=S,base=toFlat(S);try{const r=await Ortak.share(S),t=db.mine.find(x=>x.id===s.id);if(t){ours.add(t.id);Object.assign(t,r,{base,m:Date.now()});Hesap.later();saveNow();ours.delete(t.id)}if(S===t){link();setHash("#b="+r.room,true);return true}}catch(e){toast("Link oluşmadı. Bağlantını kontrol edip yeniden dene.")}return false}
+  const s=S,base=toFlat(S);try{const r=await Ortak.share(S,db.name);const t=db.mine.find(x=>x.id===s.id);if(t){ours.add(t.id);Object.assign(t,r,{base,m:Date.now()});Hesap.later();saveNow();ours.delete(t.id)}if(S===t){link();setHash("#b="+r.room,true);return true}}catch(e){toast("Link oluşmadı. Bağlantını kontrol edip yeniden dene.")}return false}
 function vPaylas(){
   const p=S.post,i=sheet.in&&sheet.in.id===S.id?sheet.in:null;
-  return`${Ortak.var?`<ul>${row_("Birlikte yazın","Linki açan herkes bu kurguyu seninle yazar.",`<button class="btn main" type="button" data-s="lnk" data-k="b">Linki kopyala</button>`)}${row_("Yalnızca oynasınlar","Açanlar oynar ve “Ben olsam…” diye fikir bırakır.",`<button class="btn" type="button" data-s="lnk" data-k="o">Linki kopyala</button>`)}</ul>`:`<p class="sub">Birlikte yazma ve oynama linkleri web sürümünde açılır. Burada topluluğu yalnızca sen görürsün.</p>`}
+  return`${Ortak.var?`<ul>${row_("Birlikte yazın",crew&&crew.closed?"Yeni girişler kapalı. Link yalnızca ekiptekilerde çalışır.":"Linki açan herkes bu kurguyu seninle yazar.",`<button class="btn main" type="button" data-s="lnk" data-k="b">Linki kopyala</button>`)}${row_("Yalnızca oynasınlar","Açanlar oynar ve “Ben olsam…” diye fikir bırakır.",`<button class="btn" type="button" data-s="lnk" data-k="o">Linki kopyala</button>`)}</ul>`:`<p class="sub">Birlikte yazma ve oynama linkleri web sürümünde açılır. Burada topluluğu yalnızca sen görürsün.</p>`}${vEkip()}
   <h3>Topluluk</h3><label class="sw"><input type="checkbox" id="pubOn" data-s="pub"${p?" checked":""}><span>Toplulukta göster<small>Kapalıyken kurguyu yalnızca linki olanlar görür.${Ortak.var?` Açınca <a href="gizlilik.html" target="_blank" rel="noopener">topluluk kuralları</a> geçerli olur.`:""}</small></span></label>
   ${p?`<label class="fl" for="want">Ne istiyorsun?</label><select class="field" id="want" data-s="want">${Object.entries(WANT).map(([k,w])=>`<option value="${k}"${p.want===k?" selected":""}>${w[0]}</option>`).join("")}</select><label class="fl" for="pnote">Kısa not</label><input class="field" id="pnote" data-s="note" maxlength="90" placeholder="Örneğin: Çizer ve ses tasarımcısı arıyoruz." value="${esc(p.note||"")}">
   <h3>Gelenler</h3>${i?`<p class="sub">${i.st.total?`${i.st.total} kişi bitirdi${i.st.likes?`, ${i.st.likes} kişi devamını istiyor`:""}.`:"Henüz bitiren olmadı."}</p>${i.st.total?`<ul class="ends">${Kontrol.main(S).filter(s=>s.end).map(s=>{const n=i.st.ends[s.id]||0;return`<li><span>${esc(Kontrol.short(s.text,54))}</span><i style="transform:scaleX(${n/i.st.total})"></i><b>%${Math.round(100*n/i.st.total)}</b></li>`}).join("")}</ul>`:""}${i.joins.length?`<ul class="joins">${i.joins.map(j=>`<li><b>${esc(j.name)}</b><p>${esc(j.text)}</p><small>${esc(j.contact)}</small><span class="two"><button class="btn" type="button" data-s="cpjoin" data-k="${esc(j.id)}">Adresi kopyala</button><button class="btn" type="button" data-s="djoin" data-k="${esc(j.id)}">Kaldır</button></span></li>`).join("")}</ul>`:`<p class="sub">Katılmak isteyen olursa burada görünür.</p>`}`:`<p class="sub">Yükleniyor…</p>`}`:""}`;
@@ -184,7 +184,7 @@ async function incoming(){if(!S||!S.post)return;const s=S,id=pubId();try{const[s
 const postData=()=>({title:S.title||"Adsız kurgu",line:Kontrol.short(S.scenes[S.start].text,180),by:db.name||"Adsız",want:S.post.want,note:S.post.note||"",...(S.post.t?{t:S.post.t}:{})});
 let pt=0;const syncPost=()=>{clearTimeout(pt);pt=setTimeout(()=>{if(S&&S.post)Meydan.post(pubId(),postData()).catch(()=>toast("Topluluk kaydı güncellenemedi."))},500)};
 async function togglePost(on){
-  if(on){const e=Kontrol.check(S).find(x=>x.level==="hata");if(!await ensureRoom()){drawSheet();return}S.post={want:"oyna",note:"",t:Date.now()};S.m=Date.now();try{await Meydan.post(pubId(),postData());saveNow();toast(e?"Toplulukta göründü. Yarım yolları da tamamlarsan oynayan sıkışmaz.":"Kurgun toplulukta göründü.")}catch(x){delete S.post;toast("Toplulukta gösterilemedi. Bağlantını kontrol et.")}}
+  if(on){const e=Kontrol.check(S).find(x=>x.level==="hata");if(!await ensureRoom()){drawSheet();return}S.post={want:"oyna",note:"",t:Date.now()};S.m=Date.now();try{await Meydan.post(pubId(),postData());say("topluluk",1);saveNow();toast(e?"Toplulukta göründü. Yarım yolları da tamamlarsan oynayan sıkışmaz.":"Kurgun toplulukta göründü.")}catch(x){delete S.post;toast("Toplulukta gösterilemedi. Bağlantını kontrol et.")}}
   else{const p=S.post;delete S.post;S.m=Date.now();try{await Meydan.unpost(pubId());saveNow();toast("Topluluktan kaldırıldı.")}catch(x){S.post=p;toast("Kaldırılamadı. Bağlantını kontrol et.")}}
   drawSheet();incoming();
 }
@@ -199,13 +199,13 @@ SH.addEventListener("click",async e=>{
   else if(a==="tab")openSheet(b.dataset.t);
   else if(a==="deltask"){remember();delete S.plan[k];save();drawSheet();toast("İş silindi.","Geri al",()=>{revert();drawSheet()})}
   else if(a==="aitasks")busy(b,"Düşünüyor…",aiTasks);
-  else if(a==="cp")copy(OUT[k].f(),b);
-  else if(a==="dl")download(`${fileName()}.${OUT[k].e}`,OUT[k].f());
+  else if(a==="cp"){copy(OUT[k].f(),b);say("cikti")}
+  else if(a==="dl"){download(`${fileName()}.${OUT[k].e}`,OUT[k].f());say("cikti")}
   else if(a==="write"){const x=WRITE[k];busy(b,"Yazılıyor…",async()=>{const v=await askAI(`${x.p} ${RULE}\nKurgu: ${Kontrol.compact(S)}\nYalnızca istenen metni yaz, giriş ve kapanış cümlesi ekleme.`,{});if(!S)return;sheet.out={id:S.id,t:x.t,v,k};drawSheet();$("#outT")?.scrollIntoView({block:"nearest"})})}
   else if(a==="cpout")copy(sheet.out.v,b);
   else if(a==="dlout")download(`${fileName()}-${sheet.out.k}.md`,sheet.out.v);
   else if(a==="give")copy(`${GIVE[k].p} ${RULE}\n\nKurgu (JSON):\n${JSON.stringify(Kontrol.data(S),null,1)}`,b);
-  else if(a==="lnk"){b.disabled=true;const l=b.textContent;if(!S.room)b.textContent="Hazırlanıyor…";const ok=await ensureRoom();b.disabled=false;b.textContent=l;if(!ok)return;const u=linkTo(k,k==="b"?S.room:S.pub);if(!fine&&navigator.share){try{await navigator.share({title:S.title||"Play Maybe",url:u})}catch(x){}return}copy(u,b)}
+  else if(a==="lnk"){b.disabled=true;const l=b.textContent;if(!S.room)b.textContent="Hazırlanıyor…";const ok=await ensureRoom();b.disabled=false;b.textContent=l;if(!ok)return;if(k==="b")say("davet",1);const u=linkTo(k,k==="b"?S.room:S.pub);if(!fine&&navigator.share){try{await navigator.share({title:S.title||"Play Maybe",url:u})}catch(x){}return}copy(u,b)}
   else if(a==="cpjoin"){const j=sheet.in.joins.find(x=>x.id===k);copy(j.contact,b)}
   else if(a==="djoin"){sheet.in.joins=sheet.in.joins.filter(x=>x.id!==k);drawSheet();Meydan.dropJoin(pubId(),k).catch(()=>toast("Kaldırılamadı."))}
 });

@@ -12,7 +12,7 @@ const Hesap = (() => {
   async function unpack(text, id) {
     const j = JSON.parse(text);
     if (!j.room) return tidy({ ...j, id });
-    await Ortak.join2(j).catch(() => {});
+    await Ortak.join2(j, db.name).catch(() => {});
     const s = await Ortak.fetchRoom(j.room);
     if (!s) return null;
     return tidy({ ...s, id, post: j.post, m: j.m, base: toFlat(s) });
@@ -69,7 +69,7 @@ const Hesap = (() => {
     btn.setAttribute("aria-label", u ? "Hesap: " + name : "Giriş yap");
     hint.hidden = !Ortak.canGoogle || !!u;
     if (!hint.hidden && !hint.firstChild) hint.innerHTML = 'Yalnızca bu cihazda duruyorlar. <button class="lnk" type="button" id="hintIn">Giriş yaparsan</button> telefonunda da açılır.';
-    if (u) menu.innerHTML = `<p><b>${esc(name)}</b><small>${esc(u.email)}</small><small id="accSt">${esc(state)}</small></p><button type="button" role="menuitem" data-h="ad">Adını değiştir</button><button type="button" role="menuitem" data-h="cik">Çıkış yap</button><button type="button" role="menuitem" data-h="sil">Hesabımı sil</button>`;
+    if (u) menu.innerHTML = `<p><b>${esc(name)}</b><small>${esc(u.email)}</small><small id="accSt">${esc(state)}</small></p>${isAdmin() ? `<button type="button" role="menuitem" data-h="say">Kullanım sayıları</button>` : ""}<button type="button" role="menuitem" data-h="ad">Adını değiştir</button><button type="button" role="menuitem" data-h="cik">Çıkış yap</button><button type="button" role="menuitem" data-h="sil">Hesabımı sil</button>`;
   }
 
   const G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
@@ -84,7 +84,7 @@ const Hesap = (() => {
         if (!db.name && g.name) db.name = [...g.name.trim().split(/\s+/)[0]].slice(0, 24).join("");
         dlg.close(); state = "Eşitleniyor…"; draw();
         db.me = await Ortak.cloud.me(db.me).catch(() => db.me);
-        for (const s of db.mine) if (s.room) await Ortak.join2(s).catch(() => {});
+        for (const s of db.mine) if (s.room) await Ortak.carry(s, db.name).catch(() => {});
         saveNow(); await sync(); toast(`Hoş geldin${db.name ? ", " + db.name : ""}. Kurguların hesabında.`);
       } catch (x) {
         b.disabled = false; const c = x && x.code || "";
@@ -100,7 +100,7 @@ const Hesap = (() => {
     $("#cOk").onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = "Bekle…"; try { await fn(); dlg.close(); } catch (x) { b.disabled = false; b.textContent = label; $("#cE").textContent = x && x.message === "baska-hesap" ? "Başka bir hesap seçtin. Silmek istediğin hesabı seç." : "Olmadı. Bağlantını kontrol edip yeniden dene."; } };
     dlg.showModal();
   }
-  function clean() { db.mine = [SEVEN()]; known.clear(); localStorage.removeItem("playmaybe1"); db.name = ""; db.me = uid() + uid(); db.gone = {}; db.posts = {}; db.ideas = {}; saveNow(); home(); }
+  function clean() { db.mine = [SEVEN()]; known.clear(); localStorage.removeItem("playmaybe1"); db.name = ""; db.me = uid() + uid(); db.gone = {}; db.posts = {}; db.ideas = {}; sweep(); saveNow(); home(); }
   function out() {
     confirm_("Çıkış yapılsın mı?", "Kurguların hesabında kalır, bu cihazdan kaldırılır. Yeniden girince geri gelir.", "Çıkış yap", async () => {
       while (busy) await new Promise(r => setTimeout(r, 200));
@@ -120,7 +120,7 @@ const Hesap = (() => {
   hint.addEventListener("click", e => { if (e.target.id === "hintIn") askIn(); });
   menu.onclick = async e => {
     const a = e.target.closest("[data-h]")?.dataset.h; if (!a) return; show(false);
-    if (a === "cik") out(); else if (a === "sil") remove(); else if (await askName("Ekibin ve topluluk seni bu adla görür.", "Kaydet")) draw();
+    if (a === "cik") out(); else if (a === "sil") remove(); else if (a === "say") go("#sayilar"); else if (await askName("Ekibin ve topluluk seni bu adla görür.", "Kaydet")) draw();
   };
   addEventListener("pointerdown", e => { if (menu.classList.contains("in") && !e.target.closest("#accMenu,#accBtn")) show(false); }, true);
   addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("in")) { show(false); btn.focus(); } });

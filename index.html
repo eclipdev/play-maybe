@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="stil.css?v=6b1f62fd">
-<link rel="stylesheet" href="ekler.css?v=79d7bde1">
+<link rel="stylesheet" href="ekler.css?v=f65df4cf">
 </head>
 <body>
 
@@ -49,6 +49,7 @@
     <div class="ph"><h1>Kurgularım</h1><button class="btn main" type="button" id="newBtn">Yeni kurgu</button></div>
     <p class="sub" id="accHint" hidden></p>
     <ul class="list" id="mineList"></ul>
+    <p class="imp"><button class="lnk" type="button" id="impBtn">Yedek dosyasından aç</button><input type="file" id="impFile" accept=".json,application/json" hidden></p>
   </section>
   <section id="p-topluluk" class="wide" hidden>
     <div class="ph"><h1>Topluluk</h1><button class="btn main" type="button" id="showMine">Kurgunu göster</button></div>
@@ -60,6 +61,10 @@
   <section id="p-kurgu" class="wide" hidden>
     <p><a class="backl" href="#topluluk">Topluluğa dön</a></p>
     <div id="postBox"></div>
+  </section>
+  <section id="p-sayilar" hidden>
+    <h1>Kullanım sayıları</h1>
+    <div id="numBox"></div>
   </section>
   <p class="note">“Örnek ekip” kurguları ile Deniz ve Ece örnektir. <a href="gizlilik.html">Gizlilik ve topluluk kuralları</a></p>
 </main>
@@ -76,12 +81,13 @@
 <div id="toast" role="status"><span id="toastText"></span><button type="button" id="toastBtn" hidden></button></div>
 
 <script src="ayar.js?v=d281e2ed"></script>
-<script src="ortak.js?v=e3788df6"></script>
+<script src="ortak.js?v=01f1b371"></script>
 <script src="kontrol.js?v=1306694b"></script>
-<script src="uygulama.js?v=90a1eca7"></script>
-<script src="hesap.js?v=2a3da276"></script>
-<script src="ekler.js?v=0696bc2b"></script>
-<script src="sayfalar.js?v=a892e1ab"></script>
-<script src="acilis.js?v=72397b9a"></script>
+<script src="uygulama.js?v=3ff4c5aa"></script>
+<script src="hesap.js?v=d44d9198"></script>
+<script src="ekler.js?v=dd87b80d"></script>
+<script src="ekip.js?v=cf6217bc"></script>
+<script src="sayfalar.js?v=a8993c57"></script>
+<script src="acilis.js?v=10eca861"></script>
 </body>
 </html>

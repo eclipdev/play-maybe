@@ -1,7 +1,7 @@
 "use strict";
 /* Sayfalar: Yaz, Kurgularım, Topluluk ve topluluktaki her kurgunun kendi sayfası.
    Adres: #yaz  #kurgular  #topluluk  #t=<kurgu>  #k=<kendi kurgun>  #b=<yazma linki>  #o=<oynama linki> */
-const PAGES = { yaz: "Yaz", kurgular: "Kurgularım", topluluk: "Topluluk", kurgu: "Topluluk" };
+const PAGES = { yaz: "Yaz", kurgular: "Kurgularım", topluluk: "Topluluk", kurgu: "Topluluk", sayilar: "Sayılar" };
 let page = "yaz", postId = null, visit = 0;
 const setHash = (h, replace) => { try { if (location.hash !== h) history[replace ? "replaceState" : "pushState"](null, "", h); } catch (e) {} };
 const pageHash = () => page === "kurgu" ? "#t=" + postId : "#" + page;
@@ -9,10 +9,10 @@ function go(h) { setHash(h); route(); }
 
 /* Tek sayfayı gösterir; içerik yalnızca gösterilen sayfa için çizilir. */
 function showPage() {
-  for (const p of ["yaz", "kurgular", "topluluk", "kurgu"]) $("#p-" + p).hidden = p !== page;
+  for (const p of ["yaz", "kurgular", "topluluk", "kurgu", "sayilar"]) $("#p-" + p).hidden = p !== page;
   document.querySelectorAll("#nav [data-p]").forEach(a => { const on = a.dataset.p === (page === "kurgu" ? "topluluk" : page); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.title = page === "yaz" ? "Play Maybe" : PAGES[page] + " | Play Maybe";
-  if (page === "yaz") drawLast(); else if (page === "topluluk") drawCommunity(); else if (page === "kurgu") drawPost();
+  if (page === "yaz") drawLast(); else if (page === "topluluk") drawCommunity(); else if (page === "kurgu") drawPost(); else if (page === "sayilar") drawNums();
 }
 function drawLast() {
   const s = [...db.mine].sort((a, b) => (b.m || 0) - (a.m || 0))[0], box = $("#lastBox");
@@ -39,9 +39,9 @@ async function route() {
     if (!s) { s = await Ortak.fetchRoom(v); if (!s) throw 0; s.id = uid(); s.base = toFlat(s); s.m = Date.now(); }
     if (n !== visit) return;
     if (!db.name && !await askName(`“${s.title || "Adsız kurgu"}” ekibi seni bu adla görecek.`, "Kurguyu aç")) { go("#yaz"); return; }
-    if (!db.mine.includes(s)) { db.mine.unshift(s); saveNow(); Hesap.later(); }
+    if (!db.mine.includes(s)) { say("katildi", 1); db.mine.unshift(s); saveNow(); Hesap.later(); }
     openStory(s, {});
-  } catch (e) { if (n !== visit) return; go("#yaz"); toast("Link açılmadı. Tamamını kopyaladığından emin ol ve yeniden dene."); }
+  } catch (e) { if (n !== visit) return; go("#yaz"); toast(k === "b" && e && (e.status === 401 || e.status === 403) ? "Bu kurgu yeni girişlere kapalı. Sahibinden açmasını iste." : "Link açılmadı. Tamamını kopyaladığından emin ol ve yeniden dene."); }
 }
 addEventListener("popstate", route);
 

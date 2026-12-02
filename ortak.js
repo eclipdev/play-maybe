@@ -87,8 +87,9 @@ const Ortak = (() => {
   let sdk = null;
   const loadSDK = () => sdk = sdk || Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-auth.js")]).then(([a, u]) => ({ u, auth: u.getAuth(a.initializeApp({ apiKey: C.apiKey, authDomain: C.authDomain })) })).catch(e => { sdk = null; throw e; });
   /* expect: hesap silmede yanlış hesabın seçilmesini önler */
+  let before = null; /* girişten önceki anonim kimlik: ortak kurgulardaki yeri yeni kimliğe taşınır */
   async function googleIn(expect) {
-    let w;
+    let w; const prev = store.get(), prevWho = who;
     if (!C.authDomain) {
       const r = await fetch(C.authURL + "/v1/accounts:signInWithIdp?key=" + C.apiKey, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requestUri: "http://localhost", returnSecureToken: true, postBody: "providerId=google.com&id_token=" + encodeURIComponent(JSON.stringify({ sub: "yerel-kullanici", email: "yerel@ornek.test", email_verified: true, name: "Yerel Kullanıcı" })) }) }), j = await r.json();
       if (!r.ok) throw new Error("giris");
@@ -101,6 +102,7 @@ const Ortak = (() => {
       w = { uid: x.uid, token: await x.getIdToken(), refresh: x.refreshToken, exp: Date.now() + 3300000, google: { name: x.displayName || "", email: x.email || "" } };
     }
     if (expect && w.uid !== expect) throw new Error("baska-hesap");
+    before = prev && !prev.google ? { refresh: prev.refresh, who: prevWho } : null;
     who = w; store.set({ refresh: w.refresh, google: w.google });
     return w.google;
   }
@@ -191,8 +193,31 @@ const Ortak = (() => {
       me: async v => { const p = "users/" + (await auth()).uid + "/me", o = await call("GET", p); if (o) return o; await call("PUT", p, v); return v; },
       wipe: async () => call("DELETE", "users/" + (await auth()).uid)
     },
-    join2: async s => call("PUT", "rooms/" + s.room + "/members/" + (await auth()).uid, true),
-    async quit(s) { const w = await auth(); await call("DELETE", "rooms/" + s.room + "/here/" + w.uid).catch(() => {}); await call("DELETE", "rooms/" + s.room + "/members/" + w.uid).catch(() => {}); },
+    /* Giriş yapınca: eski kimlik yeni kimliği ekibe alır, sahibiyse sahipliği de verir. */
+    async carry(s, name) {
+      const w = await auth();
+      if (before) try {
+        if (!before.who || before.who.exp < Date.now()) { const r = await fetch(C.tokenURL + "/v1/token?key=" + C.apiKey, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(before.refresh) }), j = await r.json(); before.who = { uid: j.user_id, token: j.id_token, exp: Date.now() + 3300000 }; }
+        const o = before.who, u = p => url("rooms/" + s.room + p, o.token), own = await (await fetch(u("/owner"))).json() === o.uid;
+        const r = await fetch(u(""), { method: "PATCH", body: JSON.stringify({ ["members/" + w.uid]: name || true, ...(own ? { owner: w.uid } : {}) }) });
+        if (r.ok) { await call("DELETE", "rooms/" + s.room + "/members/" + o.uid).catch(() => {}); return; }
+      } catch (e) {}
+      await this.join2(s, name);
+    },
+    owns: async room => await call("GET", "rooms/" + room + "/owner") === (await auth()).uid,
+    claim: async room => call("PUT", "rooms/" + room + "/owner", (await auth()).uid),
+    lock: (room, on) => call("PUT", "rooms/" + room + "/closed", on ? true : null),
+    kick: (room, u) => call("PATCH", "rooms/" + room, { ["members/" + u]: null, ["here/" + u]: null, closed: true }),
+    async destroy(s) { if (R && R.id === s.room) { R.shadow = null; this.leave(); } const p = s.pub, b = { ["rooms/" + s.room]: null }; if (p) Object.assign(b, { ["plays/" + p]: null, ["vitrin/" + p]: null, ["pubs/" + p]: null }); await call("PATCH", "", b); },
+    admin: "eclipsoftware.dev@gmail.com",
+    count(name) { fetch(C.databaseURL + "/stat/" + new Date().toLocaleDateString("sv") + "/" + name + ".json" + (C.ns ? "?ns=" + C.ns : ""), { method: "PUT", body: '{".sv":{"increment":1}}', keepalive: true }).catch(() => {}); },
+    nums: async from => await call("GET", "stat", undefined, { query: 'orderBy="$key"&startAt="' + from + '"' }) || {},
+    join2: async (s, name) => call("PUT", "rooms/" + s.room + "/members/" + (await auth()).uid, name || true),
+    /* Sahibi ayrılırsa kurgu ekipten birine geçer, başka kimse yoksa sunucudan silinir. */
+    async quit(s) {
+      const w = await auth(), [o, m] = await Promise.all(["owner", "members"].map(k => call("GET", "rooms/" + s.room + "/" + k).catch(() => null))), rest = Object.keys(m || {}).filter(u => u !== w.uid);
+      if (o === w.uid) { if (!rest.length) return this.destroy(s); await call("PUT", "rooms/" + s.room + "/owner", rest[0]); }
+      await call("DELETE", "rooms/" + s.room + "/here/" + w.uid).catch(() => {}); await call("DELETE", "rooms/" + s.room + "/members/" + w.uid).catch(() => {}); },
     async deleteAccount() {
       const w = await auth(), r = await fetch(C.authURL + "/v1/accounts:delete?key=" + C.apiKey, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken: w.token }) });
       if (!r.ok) throw new Error("silme");
@@ -200,9 +225,9 @@ const Ortak = (() => {
     },
 
     /* Yereldeki kurguyu paylaşılan odaya çevirir. */
-    async share(s) {
+    async share(s, name) {
       const w = await auth(), id = key(), pub = key(), f = toFlat(s);
-      const tree = { ...f, pub, ["members/" + w.uid]: true };
+      const tree = { ...f, pub, owner: w.uid, ["members/" + w.uid]: name || true };
       await call("PATCH", "rooms/" + id, tree);
       await call("PUT", "pubs/" + pub, id);
       await call("PATCH", "plays/" + pub + "/story", strip(f));
@@ -251,12 +276,14 @@ const Ortak = (() => {
       const done = new Set(), settle = async k => {
         for (let i = 0; i < 40 && R === r; i++) { await wait(500); if (r.shadow && Object.keys(r.shadow).some(x => x.endsWith("/ideas/" + k + "/text"))) { await call("DELETE", "plays/" + r.pub + "/ideas/" + k).catch(() => {}); return; } }
       };
-      call("PUT", "rooms/" + r.id + "/members/" + w.uid, true).catch(() => {}).then(() => { if (R === r && r.pub) r.ideas = stream("plays/" + r.pub + "/ideas", t => {
-        for (const k in t || {}) if (!done.has(k) && r.idea({ id: k, ...t[k] })) { done.add(k); settle(k); }
-      }); });
+      /* Oyunculardan gelen fikirler yarım dakikada bir sorulur: ücretsiz planda canlı bağlantı sayısı sınırlı. */
+      const ask = async () => { if (R !== r) return; const t = await call("GET", "plays/" + r.pub + "/ideas").catch(() => null); if (R === r) for (const k in t || {}) if (!done.has(k) && r.idea({ id: k, ...t[k] })) { done.add(k); settle(k); } };
+      call("PUT", "rooms/" + r.id + "/members/" + w.uid, r.name()).catch(() => {}).then(() => { if (R === r && r.pub) { ask(); r.ideas = setInterval(ask, 30000); } });
       r.main = stream("rooms/" + r.id, t => {
         if (R !== r) return;
-        if (!t || !t.start) return;
+        if (!t) { o.state(false, true); return; }
+        if (!t.start) return;
+        r.crew({ me: r.uid, owner: t.owner || null, closed: !!t.closed, members: { ...t.members } });
         const remote = remoteFlat(t), local = toFlat(r.get()), old = r.shadow || r.seed || local, out = {};
         for (const k of new Set([...Object.keys(remote), ...Object.keys(local)])) { const v = local[k] === old[k] ? remote[k] : local[k]; if (v !== undefined) out[k] = v; }
         r.shadow = remote;
@@ -281,7 +308,7 @@ const Ortak = (() => {
       if (!R) return;
       const r = R;
       clearTimeout(r.t); push(); R = null;
-      clearInterval(r.beat); r.main && r.main.close(); r.ideas && r.ideas.close();
+      clearInterval(r.beat); r.main && r.main.close(); clearInterval(r.ideas);
       if (r.uid && who) fetch(url("rooms/" + r.id + "/here/" + r.uid, who.token), { method: "DELETE", keepalive: true }).catch(() => {});
     }
   };
