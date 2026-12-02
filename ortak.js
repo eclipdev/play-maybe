@@ -223,7 +223,7 @@ const Ortak = (() => {
     },
 
     /* Topluluk: yayınlanan kurgular, bitirenler, beğenenler ve katılmak isteyenler */
-    async posts() { const t = await call("GET", "vitrin", undefined, { query: 'orderBy="t"&limitToLast=40' }); return Object.entries(t || {}).map(([pub, p]) => ({ pub, ...p, plays: p.n || 0 })).filter(p => (p.r || 0) < 3).sort((a, b) => b.t - a.t); },
+    async posts() { const t = await call("GET", "vitrin", undefined, { query: 'orderBy="t"&limitToLast=100' }); return Object.entries(t || {}).map(([pub, p]) => ({ pub, ...p, plays: p.n || 0 })).filter(p => (p.r || 0) < 3).sort((a, b) => b.t - a.t); },
     post: (pub, p) => call("PATCH", "vitrin/" + pub, { title: p.title, line: p.line, by: p.by, want: p.want, note: p.note || "", t: p.t || { ".sv": "timestamp" } }),
     unpost: pub => call("DELETE", "vitrin/" + pub),
     async finish(pub, e) { await call("PUT", "vitrin/" + pub + "/n", { ".sv": { increment: 1 } }).catch(() => {}); const w = await auth(); await call("PUT", "plays/" + pub + "/done/" + w.uid + "/e", e); },
@@ -232,6 +232,10 @@ const Ortak = (() => {
     async join(pub, o) { const w = await auth(); await call("PUT", "plays/" + pub + "/join/" + w.uid, o); },
     async joins(pub) { return Object.entries(await call("GET", "plays/" + pub + "/join") || {}).map(([id, j]) => ({ id, ...j })); },
     dropJoin: (pub, id) => call("DELETE", "plays/" + pub + "/join/" + id),
+    async comments(pub) { const t = await call("GET", "plays/" + pub + "/talk") || {}; return Object.entries(t).map(([id, c]) => ({ id, ...c })).filter(c => Object.keys(c.r || {}).length < 3).sort((a, b) => b.t - a.t); },
+    async comment(pub, c) { const w = await auth(), id = key().slice(0, 16), x = { uid: w.uid, by: c.by, text: c.text }; await call("PUT", "plays/" + pub + "/talk/" + id, { ...x, t: { ".sv": "timestamp" } }); return { id, ...x, t: Date.now() }; },
+    dropComment: (pub, id) => call("DELETE", "plays/" + pub + "/talk/" + id),
+    async reportComment(pub, id) { const w = await auth(); await call("PUT", "plays/" + pub + "/talk/" + id + "/r/" + w.uid, true); },
     async report(pub) { const w = await auth(); await call("PUT", "vitrin/" + pub + "/r", { ".sv": { increment: 1 } }); await call("PUT", "reports/" + pub + "/" + w.uid, true); },
     sendIdea: (pub, i) => call("PUT", "plays/" + pub + "/ideas/" + i.id, { scene: i.scene, text: i.text, by: i.by }),
 

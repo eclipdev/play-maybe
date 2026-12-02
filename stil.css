@@ -40,7 +40,9 @@ textarea:focus-visible,input:focus-visible,p:focus{outline:none}
   .x:hover{background:var(--fill2);color:var(--ink)}.row:hover,.pick:hover{background:var(--fill2)}}
 
 /* Giriş */
-#home{max-width:480px;margin:0 auto;box-sizing:content-box;padding-block:clamp(40px,11vh,112px) 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));transition:opacity 200ms var(--ease-out)}
+#home{padding-block:36px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));transition:opacity 200ms var(--ease-out)}
+#home>*{max-width:480px;margin-inline:auto}
+#home>.wide{max-width:680px}
 @starting-style{#home{opacity:0}}
 h1{font-weight:600;font-size:32px;line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
 .sub{color:var(--soft);margin-top:8px}

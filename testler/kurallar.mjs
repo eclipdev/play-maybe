@@ -68,5 +68,19 @@ check("baskasinin hesabina yazilamaz", await call(H, "PUT", "users/" + G.uid + "
 check("anonim hesaba kaydedemez", await call(A, "PUT", "users/" + A.uid + "/docs/s1", "x"), false);
 check("hesap listelenemez", await call(G, "GET", "users"), false);
 check("hesabini silme", await call(G, "DELETE", "users/" + G.uid), true);
+// Yorumlar: giriş yapan yazar, sahibi ya da kurgunun ekibi siler
+await call(A, "PATCH", "vitrin/" + P, post);
+const yorum = (u, x = {}) => ({ uid: u.uid, by: "Biri", text: "Guzel", t: { ".sv": "timestamp" }, ...x }), T = `plays/${P}/talk/`;
+check("girmeyen yorum yazamaz", await call(X, "PUT", T + "c1", yorum(X)), false);
+check("giren yorum yazar", await call(G, "PUT", T + "c1", yorum(G)), true);
+check("baskasi adina yorum yok", await call(H, "PUT", T + "c2", yorum(G)), false);
+check("yorum degistirilemez", await call(H, "PUT", T + "c1", yorum(H)), false);
+check("uzun yorum reddedilir", await call(H, "PUT", T + "c3", yorum(H, { text: "x".repeat(281) })), false);
+check("herkes yorumu okur", await call(X, "GET", `plays/${P}/talk`), true);
+check("yorum bildirilir", await call(H, "PUT", T + "c1/r/" + H.uid, true), true);
+check("baskasi adina bildirim yok", await call(H, "PUT", T + "c1/r/" + G.uid, true), false);
+check("yabanci yorum silemez", await call(H, "DELETE", T + "c1"), false);
+check("kurgunun ekibi yorumu siler", await call(A, "DELETE", T + "c1"), true);
+await call(H, "PUT", T + "c4", yorum(H)); check("yorumunu siler", await call(H, "DELETE", T + "c4"), true);
 console.log(bad ? bad + " test kaldi" : "hepsi gecti");
 process.exit(bad ? 1 : 0);

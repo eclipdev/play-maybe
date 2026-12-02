@@ -46,7 +46,7 @@ const Hesap = (() => {
     }
     for (const s of [...db.mine]) if (s.m && !idx[s.id] && !db.gone[s.id]) await put(s);
     saveNow(); ours.clear();
-    if (changed && !S) { const y = scrollY; home(); scrollTo(0, y); }
+    if (changed && !S && page !== "kurgu") { const y = scrollY; home(); scrollTo(0, y); }
   }
   async function sync() {
     if (!on()) return;
@@ -108,7 +108,7 @@ const Hesap = (() => {
     });
   }
   function remove() {
-    confirm_("Hesabın silinsin mi?", "Hesabın, yalnızca senin yazdığın kurgular ve toplulukta açtıkların kalıcı olarak silinir. Birlikte yazdıkların ekibinde kalır. Bu işlem geri alınamaz. Emin olmak için Google hesabını bir kez daha seçeceksin.", "Kalıcı olarak sil", async () => {
+    confirm_("Hesabın silinsin mi?", "Hesabın, yalnızca senin yazdığın kurgular ve toplulukta açtıkların kalıcı olarak silinir. Birlikte yazdıkların ekibinde, yorumların yazdığın kurgularda kalır. Bu işlem geri alınamaz. Emin olmak için Google hesabını bir kez daha seçeceksin.", "Kalıcı olarak sil", async () => {
       while (busy) await new Promise(r => setTimeout(r, 200));
       await Ortak.googleIn(await Ortak.uid());
       for (const s of db.mine) if (s.room) { if (s.post) await Ortak.unpost(s.pub).catch(() => {}); await Ortak.quit(s); }

@@ -210,6 +210,34 @@
               ".validate": false
             }
           }
+        },
+        "talk": {
+          ".read": "auth != null && $p.length >= 20",
+          "$c": {
+            ".write": "auth != null && ((!data.exists() && newData.exists() && auth.token.firebase.sign_in_provider !== 'anonymous' && newData.child('uid').val() === auth.uid && root.child('vitrin/' + $p).exists()) || (!newData.exists() && (data.child('uid').val() === auth.uid || root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists())))",
+            ".validate": "$c.length <= 20 && newData.hasChildren(['uid', 'by', 'text', 't'])",
+            "uid": {
+              ".validate": "newData.isString()"
+            },
+            "by": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 280"
+            },
+            "t": {
+              ".validate": "newData.val() === now || newData.val() === data.val()"
+            },
+            "r": {
+              "$u": {
+                ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && data.parent().parent().child('text').exists() && newData.val() === true",
+                ".validate": "newData.val() === true"
+              }
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
         }
       }
     },

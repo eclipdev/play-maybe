@@ -142,23 +142,16 @@ const WANT={oyna:["Yalnızca oynansın","",""],ekip:["Ekip arkadaşı arıyorum"
 /* Web sürümünde Firebase, örnek sürümde yalnızca bu tarayıcı */
 const Meydan=Ortak.var?Ortak:{
   posts:async()=>Object.entries(db.posts).map(([pub,p])=>({pub,...p})).sort((a,b)=>b.t-a.t),post:async(pub,p)=>{db.posts[pub]={...p,t:p.t||Date.now()};saveNow()},unpost:async pub=>{delete db.posts[pub];saveNow()},
-  finish:async()=>{},like:async()=>{},report:async()=>{},join:async(pub,o)=>{db.joins=db.joins||{};(db.joins[pub]=db.joins[pub]||[]).push({id:uid(),...o});saveNow()},joins:async pub=>(db.joins||{})[pub]||[],dropJoin:async(pub,id)=>{db.joins[pub]=db.joins[pub].filter(j=>j.id!==id);saveNow()},stats:async()=>({total:0,likes:0,ends:{}}),fetchPlay:async pub=>clone(db.mine.find(s=>s.id===pub)||null)};
+  finish:async()=>{},like:async()=>{},report:async()=>{},join:async(pub,o)=>{db.joins=db.joins||{};(db.joins[pub]=db.joins[pub]||[]).push({id:uid(),...o});saveNow()},joins:async pub=>(db.joins||{})[pub]||[],dropJoin:async(pub,id)=>{db.joins[pub]=db.joins[pub].filter(j=>j.id!==id);saveNow()},stats:async()=>({total:0,likes:0,ends:{}}),comments:async pub=>[...((db.talk||{})[pub]||[])].reverse(),comment:async(pub,c)=>{const x={id:uid(),uid:db.me,t:Date.now(),...c};db.talk=db.talk||{};(db.talk[pub]=db.talk[pub]||[]).push(x);saveNow();return x},dropComment:async(pub,id)=>{db.talk[pub]=db.talk[pub].filter(c=>c.id!==id);saveNow()},reportComment:async()=>{},fetchPlay:async pub=>clone(db.mine.find(s=>s.id===pub)||null)};
 const SAMPLE=[["vapur","ekip","2D çizer arıyoruz."],["frekans","devir","Seslendirme isteyen bir oyun, ekibim yok."]].map(([id,want,note])=>{const s=OTHERS.find(x=>x.id===id);return{pub:id,title:s.title,line:s.scenes[s.start].text,by:"Örnek ekip",want,note,sample:true}});
-let posts=[];
-async function drawCommunity(){
-  const paintP=l=>{posts=l;$("#otherList").innerHTML=l.map(p=>{const s=p.sample&&OTHERS.find(x=>x.id===p.pub),w=(WANT[p.want]||WANT.oyna)[1];return`<li><button class="row post" type="button" data-p="${esc(p.pub)}">${s?thumb(s):""}<span style="min-width:0"><b>${esc(p.title||"Adsız kurgu")}</b><small class="ln">${esc(cut(p.line||"",90))}</small><small>${[esc(p.by||""),w?`${w}${p.note?`: ${esc(p.note)}`:""}`:"",p.plays?`${p.plays} kez oynandı`:""].filter(Boolean).join(" · ")}</small></span></button></li>`}).join("")};
-  paintP(posts.length?posts:SAMPLE);
-  try{const l=await Meydan.posts();if(!S)paintP(l.length<4?[...l,...SAMPLE]:l)}catch(e){}
-}
 async function playPost(pub,post){
-  post=post||posts.find(p=>p.pub===pub)||null;let s;
+  post=post||await getPost(pub).catch(()=>null);let s;
   if(post&&post.sample){s=clone(OTHERS.find(x=>x.id===pub));(db.ideas[s.id]||[]).forEach(i=>s.scenes[i.scene]?.ideas.push({id:uid(),text:i.text,by:"Sen",votes:{}}))}
   else{s=await Meydan.fetchPlay(pub);if(!s)throw 0;s.id="o"+pub.slice(0,8);if(!Ortak.var){delete s.pub;delete s.room}}
   tidy(s);for(const k in s.scenes)if(s.scenes[k].altOf)delete s.scenes[k];
-  if(!post&&Ortak.var)post=(await Meydan.posts().catch(()=>[])).find(p=>p.pub===pub)||{pub,want:"oyna"};
+  if(!post&&Ortak.var)post={pub,want:"oyna"};
   openStory(s,{play:true,post});gc();sync();relayout({snap:true});
 }
-$("#otherList").onclick=async e=>{const b=e.target.closest("[data-p]");if(!b)return;try{await playPost(b.dataset.p)}catch(x){toast("Bu kurgu açılmadı. Kaldırılmış olabilir.")}};
 function endExtra(s){
   const p=play.post;if(!p||!play.other)return"";const w=WANT[p.want]||WANT.oyna,t=play.stats,n=t&&t.total>1?t.total:0,h=n?Math.round(100*(t.ends[s.id]||0)/n):0;
   return`${n&&s.end?`<p class="pct">${n} oyuncunun %${h} kadarı bu sonu gördü.</p>`:""}<button class="btn" type="button" data-a="like" aria-pressed="${!!play.liked}">${play.liked?"Devamını istiyorsun":"Devamını isterim"}</button>${w[2]?`<button class="btn" type="button" data-a="join">${w[2]}</button>`:""}${p.sample?"":`<button class="btn ghost" type="button" data-a="report">Bildir</button>`}`;
@@ -178,7 +171,7 @@ function joinForm(p){
 /* ---------- Paylaş ---------- */
 async function ensureRoom(){
   if(!db.name&&!await askName("Ekibin seni bu adla görecek.","Devam et"))return false;if(!S)return false;if(!Ortak.var||S.room)return true;
-  const s=S,base=toFlat(S);try{const r=await Ortak.share(S),t=db.mine.find(x=>x.id===s.id);if(t){ours.add(t.id);Object.assign(t,r,{base,m:Date.now()});Hesap.later();saveNow();ours.delete(t.id)}if(S===t){link();history.replaceState(null,"","#b="+r.room);return true}}catch(e){toast("Link oluşmadı. Bağlantını kontrol edip yeniden dene.")}return false}
+  const s=S,base=toFlat(S);try{const r=await Ortak.share(S),t=db.mine.find(x=>x.id===s.id);if(t){ours.add(t.id);Object.assign(t,r,{base,m:Date.now()});Hesap.later();saveNow();ours.delete(t.id)}if(S===t){link();setHash("#b="+r.room,true);return true}}catch(e){toast("Link oluşmadı. Bağlantını kontrol edip yeniden dene.")}return false}
 function vPaylas(){
   const p=S.post,i=sheet.in&&sheet.in.id===S.id?sheet.in:null;
   return`${Ortak.var?`<ul>${row_("Birlikte yazın","Linki açan herkes bu kurguyu seninle yazar.",`<button class="btn main" type="button" data-s="lnk" data-k="b">Linki kopyala</button>`)}${row_("Yalnızca oynasınlar","Açanlar oynar ve “Ben olsam…” diye fikir bırakır.",`<button class="btn" type="button" data-s="lnk" data-k="o">Linki kopyala</button>`)}</ul>`:`<p class="sub">Birlikte yazma ve oynama linkleri web sürümünde açılır. Burada topluluğu yalnızca sen görürsün.</p>`}
@@ -258,8 +251,3 @@ $("#draftBtn").onclick=e=>draft(e.currentTarget);
 $("#photoBtn").onclick=e=>{if(ai)$("#photo").click();else draft(e.currentTarget,{photo:true})};
 $("#photo").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)draft($("#photoBtn"),{photo:f})};
 
-/* ---------- Açılış ---------- */
-{const h=location.hash;setCW();home();Hesap.sync();if(h){history.replaceState(null,"",h);route()}}
-document.fonts?.ready.then(()=>{if(S)cards.forEach(c=>c.full.querySelectorAll("textarea").forEach(grow))});
-(async()=>{try{ai=window.claude&&claude.use?await claude.use("sample"):null}catch(e){ai=null}
-  if(ai){const l=await ai.limits().catch(()=>null);if(!(l&&l.images))$("#photoBtn").hidden=true}})();

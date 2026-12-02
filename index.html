@@ -16,15 +16,22 @@
 <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="stil.css?v=970eeb89">
-<link rel="stylesheet" href="ekler.css?v=5b7a79a2">
+<link rel="stylesheet" href="stil.css?v=6b1f62fd">
+<link rel="stylesheet" href="ekler.css?v=79d7bde1">
 </head>
 <body>
 
+<header id="nav">
+  <div class="navin">
+    <a class="brand" href="#yaz"><img src="pascal.svg" width="26" height="26" alt="">Play Maybe</a>
+    <nav aria-label="Sayfalar"><a href="#yaz" data-p="yaz">Yaz</a><a href="#kurgular" data-p="kurgular">Kurgularım</a><a href="#topluluk" data-p="topluluk">Topluluk</a></nav>
+    <div class="acc"><button class="btn" type="button" id="accBtn" aria-haspopup="menu" aria-expanded="false" hidden></button><div id="accMenu" role="menu" aria-label="Hesap" inert></div></div>
+  </div>
+</header>
 <main id="home">
-  <div class="headrow"><p class="brand"><img src="pascal.svg" width="26" height="26" alt="">Play Maybe</p><button class="btn" type="button" id="accBtn" aria-haspopup="menu" aria-expanded="false" hidden></button><div id="accMenu" role="menu" aria-label="Hesap" inert></div></div>
-  <h1 id="h1">Oyun nasıl başlıyor?</h1>
-  <p class="sub">Bir iki cümle yeter. Sonrasını adım adım kurarsın.</p>
+  <section id="p-yaz">
+    <h1 id="h1">Oyun nasıl başlıyor?</h1>
+    <p class="sub">Bir iki cümle yeter. Sonrasını adım adım kurarsın.</p>
   <form class="startbox" id="startForm">
     <button class="cat" type="button" aria-label="Pascal'ı sev" title="Pascal"><canvas width="34" height="22"></canvas></button>
     <textarea id="startText" maxlength="1500" aria-labelledby="h1" placeholder="Kahraman gözünü bir trende açıyor. Cebinde başkasının kimliği var."></textarea>
@@ -35,19 +42,31 @@
     </div>
     <input type="file" id="photo" accept="image/*" hidden>
   </form>
-  <div class="starters" id="starters"></div>
-  <h2 class="sec">Kurguların</h2>
-  <p class="sub" id="accHint" hidden></p>
-  <ul class="list" id="mineList"></ul>
-  <h2 class="sec">Topluluk</h2>
-  <p class="sub" style="margin:0 0 6px">Başkalarının kurgularını oyna, “Ben olsam…” de, beğendiğin ekibe katıl.</p>
-  <ul class="list" id="otherList"></ul>
+    <div class="starters" id="starters"></div>
+    <div id="lastBox" hidden></div>
+  </section>
+  <section id="p-kurgular" hidden>
+    <div class="ph"><h1>Kurgularım</h1><button class="btn main" type="button" id="newBtn">Yeni kurgu</button></div>
+    <p class="sub" id="accHint" hidden></p>
+    <ul class="list" id="mineList"></ul>
+  </section>
+  <section id="p-topluluk" class="wide" hidden>
+    <div class="ph"><h1>Topluluk</h1><button class="btn main" type="button" id="showMine">Kurgunu göster</button></div>
+    <p class="sub">Başkalarının kurgularını oyna, yorum yaz, beğendiğin ekibe katıl.</p>
+    <div class="seekrow"><input class="field" id="seek" type="search" maxlength="60" placeholder="Kurgu ya da yazar" aria-label="Kurgu ya da yazar ara" autocomplete="off"><select class="field" id="sort" aria-label="Sıralama"><option value="yeni">En yeni</option><option value="cok">En çok oynanan</option></select></div>
+    <div class="halls" id="wants" role="group" aria-label="Ne aranıyor?"></div>
+    <ul id="otherList"></ul>
+  </section>
+  <section id="p-kurgu" class="wide" hidden>
+    <p><a class="backl" href="#topluluk">Topluluğa dön</a></p>
+    <div id="postBox"></div>
+  </section>
   <p class="note">“Örnek ekip” kurguları ile Deniz ve Ece örnektir. <a href="gizlilik.html">Gizlilik ve topluluk kuralları</a></p>
 </main>
 
 <div id="editor" hidden>
   <div id="stage"><div id="world"><svg id="edges" aria-hidden="true"></svg><button class="cat" id="pascal" type="button" aria-label="Pascal'ı sev" title="Pascal"><canvas width="34" height="22"></canvas></button></div></div>
-  <div class="top"><button class="btn glass" type="button" id="back">Kurgular</button><input id="title" class="glass" maxlength="60" aria-label="Kurgunun adı"><button class="btn glass" type="button" id="themeBtn" aria-haspopup="menu" aria-expanded="false"><i></i></button><span class="gap"></span><div id="people" aria-live="polite"></div><button class="btn glass" type="button" id="shareBtn">Paylaş</button></div>
+  <div class="top"><button class="btn glass" type="button" id="back">Kurgularım</button><input id="title" class="glass" maxlength="60" aria-label="Kurgunun adı"><button class="btn glass" type="button" id="themeBtn" aria-haspopup="menu" aria-expanded="false"><i></i></button><span class="gap"></span><div id="people" aria-live="polite"></div><button class="btn glass" type="button" id="shareBtn">Paylaş</button></div>
   <div id="net" class="glass" role="status" hidden>Bağlantı yok. Yazdıkların bu cihazda duruyor, bağlanınca gönderilecek.</div>
   <div id="themes" class="glass" role="menu" aria-label="Tema" inert></div>
   <div class="bar glass" id="bar"></div>
@@ -57,10 +76,12 @@
 <div id="toast" role="status"><span id="toastText"></span><button type="button" id="toastBtn" hidden></button></div>
 
 <script src="ayar.js?v=d281e2ed"></script>
-<script src="ortak.js?v=20127a06"></script>
+<script src="ortak.js?v=e3788df6"></script>
 <script src="kontrol.js?v=1306694b"></script>
-<script src="uygulama.js?v=ef515772"></script>
-<script src="hesap.js?v=18930d56"></script>
-<script src="ekler.js?v=869fe5fd"></script>
+<script src="uygulama.js?v=90a1eca7"></script>
+<script src="hesap.js?v=2a3da276"></script>
+<script src="ekler.js?v=0696bc2b"></script>
+<script src="sayfalar.js?v=a892e1ab"></script>
+<script src="acilis.js?v=72397b9a"></script>
 </body>
 </html>

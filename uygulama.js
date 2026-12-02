@@ -224,7 +224,7 @@ function bar(){
   $("#shareBtn").hidden=$("#themeBtn").hidden=!!play;
   const b=$("#bar");let h;
   if(linking)h=`<span>Hangi sahneye gitsin?</span><button class="btn" type="button" data-b="cancel">Vazgeç</button>`;
-  else if(play)h=(tree?`<button class="btn" type="button" data-b="again">Baştan oyna</button>`:"")+`<button class="btn${tree?" main":""}" type="button" data-b="stop">${play.other?"Kurgulara dön":"Yazmaya dön"}</button>`;
+  else if(play)h=(tree?`<button class="btn" type="button" data-b="again">Baştan oyna</button>`:"")+`<button class="btn${tree?" main":""}" type="button" data-b="stop">${play.other?"Oyundan çık":"Yazmaya dön"}</button>`;
   else{const c=Kontrol.check(S),n=c.filter(x=>x.level==="hata").length,b1=(k,l)=>`<button class="btn" type="button" data-b="${k}" aria-pressed="${sheet.tab===k}">${l}</button>`;h=`<button class="btn" type="button" data-b="tree">${tree?"Sahne":"Ağaç"}</button>${b1("kontrol",n?`Kontrol <b class="n">${n}</b>`:"Kontrol")}${b1("plan","Plan")}<button class="btn main" type="button" data-b="play">Oyna</button>`}
   if(b.dataset.h!==h){const f=b.contains(document.activeElement)?document.activeElement.dataset.b:null;b.innerHTML=h;b.dataset.h=h;if(f)b.querySelector(`[data-b="${f}"]`)?.focus()}
 }
@@ -290,7 +290,7 @@ $("#bar").onclick=e=>{const b=e.target.closest("[data-b]")?.dataset.b;if(!b)retu
   else if(b==="kontrol"||b==="plan")openSheet(sheet.tab===b?null:b);
   else if(b==="play"){if(!S.scenes[S.start].text.trim()){toast("Önce ilk sahneyi yaz.");return}startPlay()}
   else if(b==="again")startPlay();
-  else if(b==="stop"){if(play.other)home();else{play=null;tree=false;for(const k in S.scenes)paint(k);marks();relayout()}}};
+  else if(b==="stop"){if(play.other)$("#back").click();else{play=null;tree=false;for(const k in S.scenes)paint(k);marks();relayout()}}};
 function startPlay(){openSheet(null);play={path:[S.start],other:play?play.other:false,post:play?play.post:null};at=S.start;tree=false;linking=null;C.q=[];for(const k in S.scenes)paint(k);marks();relayout()}
 function fork(){const s=clone(S);s.id=uid();for(const k of["room","pub","base","post","m","sm","ok"])delete s[k];s.m=Date.now();s.title=cut(S.title,40)+", benim sürümüm";db.mine.unshift(s);save();openStory(s,{});toast("Kopyası artık senin. İstediğin yeri değiştir.")}
 addEventListener("keydown",e=>{if(e.key==="Escape"&&S&&tree&&!play){linking=null;zoom(false)}});
@@ -319,22 +319,23 @@ let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{cons
 /* ---------- Giriş ekranı ---------- */
 function info(s){const n=Kontrol.main(s).length,e=ends(s);return`${n} sahne${e?`, ${e} son`:""}${s.room?", ortak":""}${s.post?", toplulukta":""}`}
 function wipe(){cancelAnimationFrame(raf);raf=0;for(const c of cards.values()){ro.unobserve(c.full);c.el.remove()}cards.clear();L=null;$("#edges").innerHTML=""}
-function home(){
-  saveNow();Ortak.leave();people=[];net(true);clearTimeout(nt);if(location.hash)history.replaceState(null,"",location.pathname+location.search);S=null;play=null;linking=null;tree=false;wipe();hush();
-  $("#editor").hidden=true;$("#home").hidden=false;
+function home(p){
+  if(PAGES[p])page=p;const was=!!S;
+  saveNow();Ortak.leave();people=[];net(true);clearTimeout(nt);S=null;play=null;linking=null;tree=false;wipe();hush();
+  $("#editor").hidden=true;$("#home").hidden=$("#nav").hidden=false;if(!p&&was)setHash(pageHash(),true);
   $("#starters").innerHTML=STARTERS.map((t,i)=>`<button class="row" type="button" data-s="${i}">${esc(t)}</button>`).join("");
   const row=s=>`<button class="row" type="button" data-id="${esc(s.id)}">${thumb(s)}<span style="min-width:0"><b>${esc(s.title||"Adsız kurgu")}</b><small>${info(s)}</small></span></button>`;
-  $("#mineList").innerHTML=db.mine.length?db.mine.map(s=>`<li>${row(s)}<button class="x" type="button" data-del="${esc(s.id)}" aria-label="${esc(s.title||"Adsız kurgu")} kurgusunu sil">${X}</button></li>`).join(""):`<li class="sub" style="padding:10px 12px;margin:0">Henüz yok. Yukarıya yazdığın ilk cümleyle başlar.</li>`;
-  applyTheme();openSheet(null);drawCommunity();Hesap.draw();
+  $("#mineList").innerHTML=db.mine.length?db.mine.map(s=>`<li>${row(s)}<button class="x" type="button" data-del="${esc(s.id)}" aria-label="${esc(s.title||"Adsız kurgu")} kurgusunu sil">${X}</button></li>`).join(""):`<li class="sub" style="padding:10px 12px;margin:0">Henüz yok. “Yeni kurgu” ile ilk cümleni yaz.</li>`;
+  applyTheme();openSheet(null);showPage();Hesap.draw();
   scrollTo(0,0);
 }
 function openStory(s,o){
   const r=o.from?.getBoundingClientRect();setCW();wipe();
   Ortak.leave();people=[];net(true);
   S=s;tree=false;linking=null;play=o.play?{path:[s.start],other:true,post:o.post||null}:null;at=s.start;undo=null;
-  $("#home").hidden=true;$("#editor").hidden=false;$("#title").value=s.title;$("#title").placeholder="Adsız kurgu";$("#title").readOnly=!!o.play;
+  $("#home").hidden=$("#nav").hidden=true;$("#editor").hidden=false;$("#back").textContent=o.play?"Geri":"Kurgularım";document.title=(s.title||"Adsız kurgu")+" | Play Maybe";$("#title").value=s.title;$("#title").placeholder="Adsız kurgu";$("#title").readOnly=!!o.play;
   applyTheme();openSheet(null);sync();marks();relayout({snap:true});
-  faces();if(!play&&S.room)link();history.replaceState(null,"",play&&S.pub?"#o="+S.pub:!play&&S.room?"#b="+S.room:location.pathname+location.search);
+  faces();if(!play&&S.room)link();setHash(play?"#o="+(play.post?play.post.pub:S.pub):S.room?"#b="+S.room:"#k="+S.id,/^#[kbo]=/.test(location.hash));
   if(r&&!calm.matches&&!document.hidden){const c=L.pos[at];cam.x.x=c.x+CW/2-(r.left+r.width/2-vw()/2);cam.y.x=c.y-r.top+vh()/2;draw(false);run()}
 }
 $("#mineList").onclick=e=>{const b=e.target.closest("button");if(!b)return;
@@ -344,7 +345,6 @@ $("#starters").onclick=e=>{const b=e.target.closest("button");if(b){$("#startTex
 $("#startForm").onsubmit=e=>{e.preventDefault();const t=$("#startText").value.trim();if(!t){$("#startText").focus();toast("Önce bir cümle yaz.");return}
   const n=blankScene();n.text=t.slice(0,600);if(db.name)n.by=db.name;const s={id:uid(),title:"",start:n.id,scenes:{[n.id]:n},plan:{},theme:"",m:Date.now()};db.mine.unshift(s);save();Hesap.later();$("#startText").value="";openStory(s,{from:$("#startForm")});if(fine)cards.get(at).full.querySelector(".opt textarea").focus({preventScroll:true})};
 $("#startText").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&fine){e.preventDefault();$("#startForm").requestSubmit()}};
-$("#back").onclick=home;
 $("#title").oninput=e=>{S.title=e.target.value;save()};
 $("#title").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
 
@@ -379,19 +379,6 @@ function askName(sub,label){return new Promise(ok=>{let name=null;
   dlg.addEventListener("close",()=>ok(name),{once:true});dlg.showModal();$("#nameIn").focus()})}
 const linkTo=(k,v)=>location.origin+location.pathname+"#"+k+"="+v;
 $("#shareBtn").onclick=()=>openSheet(sheet.tab==="paylas"?null:"paylas");
-async function route(){
-  const m=location.hash.match(/^#([bo])=([a-z0-9]{20,40})$/);if(!m)return;const[,k,v]=m;if(S&&(k==="b"?S.room===v&&!play:S.pub===v&&play))return;
-  if(!Ortak.var){toast("Ortak yazma bu adreste henüz açık değil.");return}
-  if(S)home();history.replaceState(null,"","#"+k+"="+v);
-  try{
-    if(k==="o"){await playPost(v);return}
-    let s=db.mine.find(x=>x.room===v);
-    if(!s){s=await Ortak.fetchRoom(v);if(!s)throw 0;s.id=uid();s.base=toFlat(s)}
-    if(!db.name&&!await askName(`“${s.title||"Adsız kurgu"}” ekibi seni bu adla görecek.`,"Kurguyu aç")){home();return}
-    if(!db.mine.includes(s)){db.mine.unshift(s);saveNow()}openStory(s,{});
-  }catch(e){home();toast("Link açılmadı. Tamamını kopyaladığından emin ol ve yeniden dene.")}
-}
-addEventListener("hashchange",route);
 
 /* ---------- Bildirim ---------- */
 let tt=0;function hush(){clearTimeout(tt);$("#toast").classList.remove("in");$("#toastBtn").tabIndex=-1}
