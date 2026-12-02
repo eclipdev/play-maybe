@@ -178,7 +178,7 @@ function joinForm(p){
 /* ---------- Paylaş ---------- */
 async function ensureRoom(){
   if(!db.name&&!await askName("Ekibin seni bu adla görecek.","Devam et"))return false;if(!S)return false;if(!Ortak.var||S.room)return true;
-  const s=S,base=toFlat(S);try{const r=await Ortak.share(S),t=db.mine.find(x=>x.id===s.id);if(t){Object.assign(t,r,{base});saveNow()}if(S===t){link();history.replaceState(null,"","#b="+r.room);return true}}catch(e){toast("Link oluşmadı. Bağlantını kontrol edip yeniden dene.")}return false}
+  const s=S,base=toFlat(S);try{const r=await Ortak.share(S),t=db.mine.find(x=>x.id===s.id);if(t){ours.add(t.id);Object.assign(t,r,{base});saveNow();ours.delete(t.id)}if(S===t){link();history.replaceState(null,"","#b="+r.room);return true}}catch(e){toast("Link oluşmadı. Bağlantını kontrol edip yeniden dene.")}return false}
 function vPaylas(){
   const p=S.post,i=sheet.in&&sheet.in.id===S.id?sheet.in:null;
   return`${Ortak.var?`<ul>${row_("Birlikte yazın","Linki açan herkes bu kurguyu seninle yazar.",`<button class="btn main" type="button" data-s="lnk" data-k="b">Linki kopyala</button>`)}${row_("Yalnızca oynasınlar","Açanlar oynar ve “Ben olsam…” diye fikir bırakır.",`<button class="btn" type="button" data-s="lnk" data-k="o">Linki kopyala</button>`)}</ul>`:`<p class="sub">Birlikte yazma ve oynama linkleri web sürümünde açılır. Burada topluluğu yalnızca sen görürsün.</p>`}

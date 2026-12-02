@@ -52,14 +52,21 @@ const STARTERS=["Bir kasabada herkes aynı rüyayı görüyor, sen hariç.","Oku
 let db={mine:[SEVEN()],ideas:{},me:uid()+uid(),posts:{},seen:{}};
 try{const j=JSON.parse(localStorage.getItem("playmaybe1")||localStorage.getItem("playforge2")||"null");if(j&&Array.isArray(j.mine)){if(!localStorage.getItem("playmaybe1")){const o=j.mine.find(x=>x.id==="yedigun");if(o){o.id=uid();o.title=cut((o.title||"7 Days to Pay")+", önceki",60)}j.mine.unshift(SEVEN())}db=Object.assign(db,j)}}catch(e){}
 db.mine.forEach(tidy);
-let sv=0;
-const saveNow=()=>{clearTimeout(sv);try{localStorage.setItem("playmaybe1",JSON.stringify(db))}catch(e){}};
+let sv=0,S=null;
+/* Site iki sekmede açıksa her sekme yalnızca kendi açık kurgusunu yazar, diğerlerini kayıttaki halinden alır. */
+const known=new Set(db.mine.map(s=>s.id)),ours=new Set();
+function mergeTabs(){let o;try{o=JSON.parse(localStorage.getItem("playmaybe1")||"null")}catch(e){}if(!o||!Array.isArray(o.mine))return;
+  const theirs=new Map(o.mine.map(s=>[s.id,s])),mineIds=new Set(db.mine.map(s=>s.id));
+  db.mine=db.mine.filter(s=>s===S||theirs.has(s.id)||!known.has(s.id)).map(s=>s===S||ours.has(s.id)||!theirs.has(s.id)?s:tidy(theirs.get(s.id)));
+  for(const s of o.mine)if(!mineIds.has(s.id)&&!known.has(s.id))db.mine.push(tidy(s));
+  if(!db.name&&o.name)db.name=o.name;db.posts={...o.posts,...db.posts};db.mine.forEach(s=>known.add(s.id))}
+const saveNow=()=>{clearTimeout(sv);try{mergeTabs();localStorage.setItem("playmaybe1",JSON.stringify(db));db.mine.forEach(s=>known.add(s.id))}catch(e){}};
 const save=()=>{clearTimeout(sv);sv=setTimeout(saveNow,200);if(S&&S.room)Ortak.push()};
 addEventListener("pagehide",saveNow);
 
 /* ---------- Kurgu ---------- */
 let people=[];
-let S=null,at=null,tree=false,play=null,linking=null,ai=null,sugs=[];
+let at=null,tree=false,play=null,linking=null,ai=null,sugs=[];
 const opts=s=>s.options.filter(o=>o.text.trim());
 const parentOf=id=>{id=S.scenes[id]?.altOf||id;for(const s of Object.values(S.scenes))for(const o of s.options)if(o.to===id)return{s,o};return null};
 const ends=s=>Kontrol.main(s).filter(x=>x.end).length;
@@ -328,7 +335,7 @@ function open(s,o){
   if(r&&!calm.matches&&!document.hidden){const c=L.pos[at];cam.x.x=c.x+CW/2-(r.left+r.width/2-vw()/2);cam.y.x=c.y-r.top+vh()/2;draw(false);run()}
 }
 $("#mineList").onclick=e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.del){const i=db.mine.findIndex(x=>x.id===b.dataset.del),s=db.mine[i];db.mine.splice(i,1);save();const y=scrollY;home();scrollTo(0,y);toast(s.room?"Listenden kaldırıldı. Davet linkiyle yeniden açılır.":"Kurgu silindi.","Geri al",()=>{db.mine.splice(i,0,s);save();if(!S)home();hush()});return}
+  if(b.dataset.del){const i=db.mine.findIndex(x=>x.id===b.dataset.del),s=db.mine[i];db.mine.splice(i,1);save();const y=scrollY;home();scrollTo(0,y);toast(s.room?"Listenden kaldırıldı. Davet linkiyle yeniden açılır.":"Kurgu silindi.","Geri al",()=>{db.mine.splice(i,0,s);known.delete(s.id);save();if(!S)home();hush()});return}
   open(db.mine.find(x=>x.id===b.dataset.id),{})};
 $("#starters").onclick=e=>{const b=e.target.closest("button");if(b){$("#startText").value=STARTERS[b.dataset.s];$("#startText").focus()}};
 $("#startForm").onsubmit=e=>{e.preventDefault();const t=$("#startText").value.trim();if(!t){$("#startText").focus();toast("Önce bir cümle yaz.");return}
