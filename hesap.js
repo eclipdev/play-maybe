@@ -63,11 +63,11 @@ const Hesap = (() => {
   function draw() {
     if (S) return;
     const u = Ortak.var && Ortak.user();
-    btn.hidden = !Ortak.var; btn.classList.toggle("in", !!u);
+    btn.hidden = !Ortak.canGoogle && !u; btn.classList.toggle("in", !!u);
     const name = u && (db.name || u.name || u.email || "?");
     btn.textContent = u ? [...name][0].toLocaleUpperCase("tr") : "Giriş yap";
     btn.setAttribute("aria-label", u ? "Hesap: " + name : "Giriş yap");
-    hint.hidden = !Ortak.var || !!u;
+    hint.hidden = !Ortak.canGoogle || !!u;
     if (!hint.hidden && !hint.firstChild) hint.innerHTML = 'Yalnızca bu cihazda duruyorlar. <button class="lnk" type="button" id="hintIn">Giriş yaparsan</button> telefonunda da açılır.';
     if (u) menu.innerHTML = `<p><b>${esc(name)}</b><small>${esc(u.email)}</small><small id="accSt">${esc(state)}</small></p><button type="button" role="menuitem" data-h="ad">Adını değiştir</button><button type="button" role="menuitem" data-h="cik">Çıkış yap</button><button type="button" role="menuitem" data-h="sil">Hesabımı sil</button>`;
   }

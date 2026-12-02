@@ -177,6 +177,7 @@ const Ortak = (() => {
 
   return {
     var: !!C,
+    canGoogle: !!(C && C.googleGiris),
     preload: () => { if (C && C.authDomain) loadSDK().catch(() => {}); },
     googleIn,
     user: () => { const s = C && store.get(); return s && s.google || null; },
