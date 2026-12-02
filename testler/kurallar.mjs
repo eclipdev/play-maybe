@@ -58,5 +58,15 @@ check("bildirim kaydi", await call(X, "PUT", `reports/${P}/${X.uid}`, true), tru
 check("ikinci bildirim sayilmaz", await call(X, "PUT", `vitrin/${P}/r`, { ".sv": { increment: 1 } }), false);
 check("yabanci vitrinden kaldiramaz", await call(X, "DELETE", "vitrin/" + P), false);
 check("uye vitrinden kaldirir", await call(B, "DELETE", "vitrin/" + P), true);
+// Hesap: Google ile giren yalnızca kendi kurgularına ulaşır
+const google = async sub => { const j = await (await fetch(AUTH.replace("signUp", "signInWithIdp"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requestUri: "http://localhost", returnSecureToken: true, postBody: "providerId=google.com&id_token=" + encodeURIComponent(JSON.stringify({ sub, email: sub + "@ornek.test", email_verified: true })) }) })).json(); return { uid: j.localId, t: j.idToken }; };
+const G = await google("g1"), H = await google("g2");
+check("hesaba kaydetme", await call(G, "PATCH", "users/" + G.uid, { "docs/s1": "{}", "index/s1": { t: 5 } }), true);
+check("hesabini okuma", await call(G, "GET", "users/" + G.uid + "/index"), true);
+check("baskasinin hesabi okunamaz", await call(H, "GET", "users/" + G.uid + "/index"), false);
+check("baskasinin hesabina yazilamaz", await call(H, "PUT", "users/" + G.uid + "/docs/s1", "x"), false);
+check("anonim hesaba kaydedemez", await call(A, "PUT", "users/" + A.uid + "/docs/s1", "x"), false);
+check("hesap listelenemez", await call(G, "GET", "users"), false);
+check("hesabini silme", await call(G, "DELETE", "users/" + G.uid), true);
 console.log(bad ? bad + " test kaldi" : "hepsi gecti");
 process.exit(bad ? 1 : 0);

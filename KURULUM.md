@@ -5,8 +5,11 @@ Düz HTML sitesi, derleme yok. Canlı adres: https://eclipdev.github.io/play-may
 ## Kurulu olanlar (2 Aralık 2026)
 
 - **GitHub Pages:** `eclipdev/play-maybe` deposunun `main` dalı. Yüklenen her değişiklik bir iki dakikada yayına girer.
-- **Firebase:** `play-maybe` projesi, ücretsiz Spark planı. Realtime Database Belçika'da (`europe-west1`), yalnızca anonim giriş açık. Analytics ve Gemini kapalı.
+- **Firebase:** `play-maybe` projesi, ücretsiz Spark planı. Realtime Database Belçika'da (`europe-west1`), anonim ve Google girişi açık. Analytics ve Gemini kapalı.
 - **Kurallar:** `database.rules.json` değişirse Firebase konsolunda **Realtime Database → Rules** bölümüne yeniden yapıştırılıp **Publish** denir. Kendiliğinden yüklenmez.
+
+- **Yayınlama:** Değişiklikten sonra `python surum.py` çalıştırılır, sonra yüklenir. Bu adım atlanırsa ziyaretçiler birkaç dakika eski dosyaları görebilir.
+- **Google girişi:** Yeni bir alan adı eklenince Firebase konsolunda **Authentication → Settings → Authorized domains** listesine de yazılmalı, yoksa giriş penceresi açılmaz.
 
 ## Alan adı: playmaybe.com
 

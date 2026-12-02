@@ -49,9 +49,11 @@ const OTHERS=[
     g:["Sabah kulede kimse bulunmuyor. Bantta yalnızca senin sesin var.","son"]})];
 const STARTERS=["Bir kasabada herkes aynı rüyayı görüyor, sen hariç.","Okulun bodrumunda, haritada olmayan bir kapı buluyorsun.","Babanın eski telefonuna yarının tarihiyle bir mesaj geliyor."];
 
-let db={mine:[SEVEN()],ideas:{},me:uid()+uid(),posts:{},seen:{}};
+let db={mine:[SEVEN()],ideas:{},me:uid()+uid(),posts:{},seen:{},gone:{}};
 try{const j=JSON.parse(localStorage.getItem("playmaybe1")||localStorage.getItem("playforge2")||"null");if(j&&Array.isArray(j.mine)){if(!localStorage.getItem("playmaybe1")){const o=j.mine.find(x=>x.id==="yedigun");if(o){o.id=uid();o.title=cut((o.title||"7 Days to Pay")+", önceki",60)}j.mine.unshift(SEVEN())}db=Object.assign(db,j)}}catch(e){}
 db.mine.forEach(tidy);
+/* Hesaptan önce yazılmış kurgular da ilk girişte hesaba gitsin; dokunulmamış örnek gitmesin. */
+{const t=s=>Object.values(s.scenes).map(x=>x.text+x.options.map(o=>o.text).join()).join(),e=t(SEVEN());for(const s of db.mine)if(!s.m&&(s.id!=="yedigun"||s.room||t(s)!==e))s.m=Date.now()}
 let sv=0,S=null;
 /* Site iki sekmede açıksa her sekme yalnızca kendi açık kurgusunu yazar, diğerlerini kayıttaki halinden alır. */
 const known=new Set(db.mine.map(s=>s.id)),ours=new Set();
@@ -59,9 +61,10 @@ function mergeTabs(){let o;try{o=JSON.parse(localStorage.getItem("playmaybe1")||
   const theirs=new Map(o.mine.map(s=>[s.id,s])),mineIds=new Set(db.mine.map(s=>s.id));
   db.mine=db.mine.filter(s=>s===S||theirs.has(s.id)||!known.has(s.id)).map(s=>s===S||ours.has(s.id)||!theirs.has(s.id)?s:tidy(theirs.get(s.id)));
   for(const s of o.mine)if(!mineIds.has(s.id)&&!known.has(s.id))db.mine.push(tidy(s));
-  if(!db.name&&o.name)db.name=o.name;db.posts={...o.posts,...db.posts};db.mine.forEach(s=>known.add(s.id))}
-const saveNow=()=>{clearTimeout(sv);try{mergeTabs();localStorage.setItem("playmaybe1",JSON.stringify(db));db.mine.forEach(s=>known.add(s.id))}catch(e){}};
-const save=()=>{clearTimeout(sv);sv=setTimeout(saveNow,200);if(S&&S.room)Ortak.push()};
+  if(!db.name&&o.name)db.name=o.name;db.posts={...o.posts,...db.posts};db.gone={...o.gone,...db.gone};db.mine.forEach(s=>known.add(s.id))}
+let full_=false;
+const saveNow=()=>{clearTimeout(sv);try{mergeTabs();localStorage.setItem("playmaybe1",JSON.stringify(db));db.mine.forEach(s=>known.add(s.id));full_=false}catch(e){if(!full_){full_=true;setTimeout(()=>toast("Tarayıcı kaydedemiyor. Gizli pencereyi kapat ya da yer aç, yoksa yazdıkların kaybolur."),0)}}};
+const save=()=>{clearTimeout(sv);sv=setTimeout(saveNow,200);if(S){S.m=Date.now();Hesap.later();if(S.room)Ortak.push()}};
 addEventListener("pagehide",saveNow);
 
 /* ---------- Kurgu ---------- */
@@ -237,7 +240,7 @@ function zoom(v){if(v)document.activeElement?.blur?.();tree=v;if(!v)paint(at);C.
 
 /* ---------- İşlemler ---------- */
 let undo=null;const remember=()=>{const u=undo={b:toFlat(S),at};queueMicrotask(()=>{if(S)u.a=toFlat(S)})};
-function swap(f){const i=db.mine.indexOf(S);S=fromFlat(f,{id:S.id,room:S.room,pub:S.pub,base:S.base,post:S.post});if(i>=0)db.mine[i]=S;applyTheme()}
+function swap(f){const i=db.mine.indexOf(S);S=fromFlat(f,{id:S.id,room:S.room,pub:S.pub,base:S.base,post:S.post,m:S.m,sm:S.sm,ok:S.ok});if(i>=0)db.mine[i]=S;applyTheme()}
 function revert(){if(!undo||!S)return;const f=toFlat(S),d=flatDiff(undo.a,undo.b);for(const k in d)if(d[k]===null)delete f[k];else f[k]=d[k];swap(f);at=S.scenes[undo.at]?undo.at:S.start;undo=null;gc();save();sync();for(const k in S.scenes)paint(k);marks();relayout();hush()}
 function follow(s,o){if(!o.text.trim())return;if(!o.to){const n=blankScene();S.scenes[n.id]=n;o.to=n.id;save();sync()}goTo(o.to,{force:true})}
 $("#world").addEventListener("input",e=>{const t=e.target,id=t.closest(".card")?.dataset.id,s=id&&S.scenes[id];if(!s||play)return;
@@ -289,7 +292,7 @@ $("#bar").onclick=e=>{const b=e.target.closest("[data-b]")?.dataset.b;if(!b)retu
   else if(b==="again")startPlay();
   else if(b==="stop"){if(play.other)home();else{play=null;tree=false;for(const k in S.scenes)paint(k);marks();relayout()}}};
 function startPlay(){openSheet(null);play={path:[S.start],other:play?play.other:false,post:play?play.post:null};at=S.start;tree=false;linking=null;C.q=[];for(const k in S.scenes)paint(k);marks();relayout()}
-function fork(){const s=clone(S);s.id=uid();delete s.room;delete s.pub;delete s.base;delete s.post;s.title=cut(S.title,40)+", benim sürümüm";db.mine.unshift(s);save();open(s,{});toast("Kopyası artık senin. İstediğin yeri değiştir.")}
+function fork(){const s=clone(S);s.id=uid();for(const k of["room","pub","base","post","m","sm","ok"])delete s[k];s.m=Date.now();s.title=cut(S.title,40)+", benim sürümüm";db.mine.unshift(s);save();open(s,{});toast("Kopyası artık senin. İstediğin yeri değiştir.")}
 addEventListener("keydown",e=>{if(e.key==="Escape"&&S&&tree&&!play){linking=null;zoom(false)}});
 
 /* ---------- Sürükleme: birebir takip, bırakınca hızını korur ---------- */
@@ -322,7 +325,7 @@ function home(){
   $("#starters").innerHTML=STARTERS.map((t,i)=>`<button class="row" type="button" data-s="${i}">${esc(t)}</button>`).join("");
   const row=s=>`<button class="row" type="button" data-id="${esc(s.id)}">${thumb(s)}<span style="min-width:0"><b>${esc(s.title||"Adsız kurgu")}</b><small>${info(s)}</small></span></button>`;
   $("#mineList").innerHTML=db.mine.length?db.mine.map(s=>`<li>${row(s)}<button class="x" type="button" data-del="${esc(s.id)}" aria-label="${esc(s.title||"Adsız kurgu")} kurgusunu sil">${X}</button></li>`).join(""):`<li class="sub" style="padding:10px 12px;margin:0">Henüz yok. Yukarıya yazdığın ilk cümleyle başlar.</li>`;
-  applyTheme();openSheet(null);drawCommunity();
+  applyTheme();openSheet(null);drawCommunity();Hesap.draw();
   scrollTo(0,0);
 }
 function open(s,o){
@@ -335,11 +338,11 @@ function open(s,o){
   if(r&&!calm.matches&&!document.hidden){const c=L.pos[at];cam.x.x=c.x+CW/2-(r.left+r.width/2-vw()/2);cam.y.x=c.y-r.top+vh()/2;draw(false);run()}
 }
 $("#mineList").onclick=e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.del){const i=db.mine.findIndex(x=>x.id===b.dataset.del),s=db.mine[i];db.mine.splice(i,1);save();const y=scrollY;home();scrollTo(0,y);toast(s.room?"Listenden kaldırıldı. Davet linkiyle yeniden açılır.":"Kurgu silindi.","Geri al",()=>{db.mine.splice(i,0,s);known.delete(s.id);save();if(!S)home();hush()});return}
+  if(b.dataset.del){const i=db.mine.findIndex(x=>x.id===b.dataset.del),s=db.mine[i];db.mine.splice(i,1);if(s.sm)db.gone[s.id]=Date.now();save();Hesap.later();const y=scrollY;home();scrollTo(0,y);toast(s.room?"Listenden kaldırıldı. Davet linkiyle yeniden açılır.":"Kurgu silindi.","Geri al",()=>{db.mine.splice(i,0,s);known.delete(s.id);delete db.gone[s.id];if(s.sm){s.m=Date.now();delete s.sm}save();Hesap.later();if(!S)home();hush()});return}
   open(db.mine.find(x=>x.id===b.dataset.id),{})};
 $("#starters").onclick=e=>{const b=e.target.closest("button");if(b){$("#startText").value=STARTERS[b.dataset.s];$("#startText").focus()}};
 $("#startForm").onsubmit=e=>{e.preventDefault();const t=$("#startText").value.trim();if(!t){$("#startText").focus();toast("Önce bir cümle yaz.");return}
-  const n=blankScene();n.text=t.slice(0,600);if(db.name)n.by=db.name;const s={id:uid(),title:"",start:n.id,scenes:{[n.id]:n},plan:{},theme:""};db.mine.unshift(s);save();$("#startText").value="";open(s,{from:$("#startForm")});if(fine)cards.get(at).full.querySelector(".opt textarea").focus({preventScroll:true})};
+  const n=blankScene();n.text=t.slice(0,600);if(db.name)n.by=db.name;const s={id:uid(),title:"",start:n.id,scenes:{[n.id]:n},plan:{},theme:"",m:Date.now()};db.mine.unshift(s);save();Hesap.later();$("#startText").value="";open(s,{from:$("#startForm")});if(fine)cards.get(at).full.querySelector(".opt textarea").focus({preventScroll:true})};
 $("#startText").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&fine){e.preventDefault();$("#startForm").requestSubmit()}};
 $("#back").onclick=home;
 $("#title").oninput=e=>{S.title=e.target.value;save()};

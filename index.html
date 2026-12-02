@@ -7,6 +7,7 @@
 <meta name="description" content="Oyun fikrini bir cümleyle başlat, ekibinle dallandır, oynat ve somut bir plana dök.">
 <link rel="icon" href="pascal.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="pascal.png">
+<link rel="manifest" href="site.webmanifest">
 <meta property="og:title" content="Play Maybe">
 <meta property="og:description" content="Oyun fikrini ekibinle dallandır, oynat ve plana dök.">
 <meta property="og:image" content="https://eclipdev.github.io/play-maybe/pascal.png">
@@ -15,13 +16,13 @@
 <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="stil.css">
-<link rel="stylesheet" href="ekler.css">
+<link rel="stylesheet" href="stil.css?v=970eeb89">
+<link rel="stylesheet" href="ekler.css?v=5b7a79a2">
 </head>
 <body>
 
 <main id="home">
-  <p class="brand"><img src="pascal.svg" width="26" height="26" alt="">Play Maybe</p>
+  <div class="headrow"><p class="brand"><img src="pascal.svg" width="26" height="26" alt="">Play Maybe</p><button class="btn" type="button" id="accBtn" aria-haspopup="menu" aria-expanded="false" hidden></button><div id="accMenu" role="menu" aria-label="Hesap" inert></div></div>
   <h1 id="h1">Oyun nasıl başlıyor?</h1>
   <p class="sub">Bir iki cümle yeter. Sonrasını adım adım kurarsın.</p>
   <form class="startbox" id="startForm">
@@ -36,11 +37,12 @@
   </form>
   <div class="starters" id="starters"></div>
   <h2 class="sec">Kurguların</h2>
+  <p class="sub" id="accHint" hidden></p>
   <ul class="list" id="mineList"></ul>
   <h2 class="sec">Topluluk</h2>
   <p class="sub" style="margin:0 0 6px">Başkalarının kurgularını oyna, “Ben olsam…” de, beğendiğin ekibe katıl.</p>
   <ul class="list" id="otherList"></ul>
-  <p class="note">“Örnek ekip” kurguları ile Deniz ve Ece örnektir. Paylaşmadığın kurgular yalnızca bu tarayıcıda kalır. <a href="gizlilik.html">Gizlilik ve topluluk kuralları</a></p>
+  <p class="note">“Örnek ekip” kurguları ile Deniz ve Ece örnektir. <a href="gizlilik.html">Gizlilik ve topluluk kuralları</a></p>
 </main>
 
 <div id="editor" hidden>
@@ -54,10 +56,11 @@
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 <div id="toast" role="status"><span id="toastText"></span><button type="button" id="toastBtn" hidden></button></div>
 
-<script src="ayar.js"></script>
-<script src="ortak.js"></script>
-<script src="kontrol.js"></script>
-<script src="uygulama.js"></script>
-<script src="ekler.js"></script>
+<script src="ayar.js?v=3a32a8b5"></script>
+<script src="ortak.js?v=5088c4f8"></script>
+<script src="kontrol.js?v=1306694b"></script>
+<script src="uygulama.js?v=d712a7a7"></script>
+<script src="hesap.js?v=1cdf3be4"></script>
+<script src="ekler.js?v=d33dbb00"></script>
 </body>
 </html>

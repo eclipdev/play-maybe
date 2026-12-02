@@ -178,7 +178,7 @@ function joinForm(p){
 /* ---------- Paylaş ---------- */
 async function ensureRoom(){
   if(!db.name&&!await askName("Ekibin seni bu adla görecek.","Devam et"))return false;if(!S)return false;if(!Ortak.var||S.room)return true;
-  const s=S,base=toFlat(S);try{const r=await Ortak.share(S),t=db.mine.find(x=>x.id===s.id);if(t){ours.add(t.id);Object.assign(t,r,{base});saveNow();ours.delete(t.id)}if(S===t){link();history.replaceState(null,"","#b="+r.room);return true}}catch(e){toast("Link oluşmadı. Bağlantını kontrol edip yeniden dene.")}return false}
+  const s=S,base=toFlat(S);try{const r=await Ortak.share(S),t=db.mine.find(x=>x.id===s.id);if(t){ours.add(t.id);Object.assign(t,r,{base,m:Date.now()});Hesap.later();saveNow();ours.delete(t.id)}if(S===t){link();history.replaceState(null,"","#b="+r.room);return true}}catch(e){toast("Link oluşmadı. Bağlantını kontrol edip yeniden dene.")}return false}
 function vPaylas(){
   const p=S.post,i=sheet.in&&sheet.in.id===S.id?sheet.in:null;
   return`${Ortak.var?`<ul>${row_("Birlikte yazın","Linki açan herkes bu kurguyu seninle yazar.",`<button class="btn main" type="button" data-s="lnk" data-k="b">Linki kopyala</button>`)}${row_("Yalnızca oynasınlar","Açanlar oynar ve “Ben olsam…” diye fikir bırakır.",`<button class="btn" type="button" data-s="lnk" data-k="o">Linki kopyala</button>`)}</ul>`:`<p class="sub">Birlikte yazma ve oynama linkleri web sürümünde açılır. Burada topluluğu yalnızca sen görürsün.</p>`}
@@ -191,8 +191,8 @@ async function incoming(){if(!S||!S.post)return;const s=S,id=pubId();try{const[s
 const postData=()=>({title:S.title||"Adsız kurgu",line:Kontrol.short(S.scenes[S.start].text,180),by:db.name||"Adsız",want:S.post.want,note:S.post.note||"",...(S.post.t?{t:S.post.t}:{})});
 let pt=0;const syncPost=()=>{clearTimeout(pt);pt=setTimeout(()=>{if(S&&S.post)Meydan.post(pubId(),postData()).catch(()=>toast("Topluluk kaydı güncellenemedi."))},500)};
 async function togglePost(on){
-  if(on){const e=Kontrol.check(S).find(x=>x.level==="hata");if(!await ensureRoom()){drawSheet();return}S.post={want:"oyna",note:"",t:Date.now()};try{await Meydan.post(pubId(),postData());saveNow();toast(e?"Toplulukta göründü. Yarım yolları da tamamlarsan oynayan sıkışmaz.":"Kurgun toplulukta göründü.")}catch(x){delete S.post;toast("Toplulukta gösterilemedi. Bağlantını kontrol et.")}}
-  else{const p=S.post;delete S.post;try{await Meydan.unpost(pubId());saveNow();toast("Topluluktan kaldırıldı.")}catch(x){S.post=p;toast("Kaldırılamadı. Bağlantını kontrol et.")}}
+  if(on){const e=Kontrol.check(S).find(x=>x.level==="hata");if(!await ensureRoom()){drawSheet();return}S.post={want:"oyna",note:"",t:Date.now()};S.m=Date.now();try{await Meydan.post(pubId(),postData());saveNow();toast(e?"Toplulukta göründü. Yarım yolları da tamamlarsan oynayan sıkışmaz.":"Kurgun toplulukta göründü.")}catch(x){delete S.post;toast("Toplulukta gösterilemedi. Bağlantını kontrol et.")}}
+  else{const p=S.post;delete S.post;S.m=Date.now();try{await Meydan.unpost(pubId());saveNow();toast("Topluluktan kaldırıldı.")}catch(x){S.post=p;toast("Kaldırılamadı. Bağlantını kontrol et.")}}
   drawSheet();incoming();
 }
 
@@ -252,14 +252,14 @@ async function draft(btn,o={}){
         const l=(Array.isArray(q)?q:[]).slice(0,3).map(x=>({q:s1(x.soru,160),o:(x.secenekler||[]).slice(0,4).map(y=>s1(y,90)).filter(Boolean)})).filter(x=>x.q&&x.o.length>1);if(l.length){a=await questions(l);if(a===null)return}}
       r=await askAI(`Bir oyun fikrini dallanan kısa bir hikâye taslağına çevir. ${o.photo?"Ekteki fotoğrafta elle yazılmış notlar var, fikri oradan oku. ":""}${DRAFT} ${RULE}\n${idea}\n${a?`Sorulara verilen yanıtlar:\n${a}\n`:""}Yalnızca JSON: ${SHAPE}`,{json:true,images:o.photo?[o.photo]:undefined})}
     else r=await askAI(`Bir oyun fikrini dallanan kısa bir hikâye taslağına çevireceksin. ${o.photo?"Fikir, ekleyeceğim fotoğraftaki elle yazılmış notlarda. ":""}Önce, cevabı hikâyenin yapısını değiştirecek en çok 3 kısa soru sor ve yanıtımı bekle. Yanıtlarımdan sonra yalnızca JSON yaz, başka hiçbir şey ekleme. ${DRAFT} ${RULE}\n${t?idea+"\n":""}JSON biçimi: ${SHAPE}`,{json:true,note:o.photo?"Kâğıdının fotoğrafını da sohbete ekle":"Araç önce birkaç soru soracak, yanıtla"});
-    const s=norm(r);if(db.name)for(const k in s.scenes)s.scenes[k].by=db.name;db.mine.unshift(s);$("#startText").value="";if(!S){open(s,{from:$("#startForm")});gc();sync();zoom(true)}save();toast("Taslak hazır. Bir sahneye dokunup değiştir.")});
+    const s=norm(r);if(db.name)for(const k in s.scenes)s.scenes[k].by=db.name;s.m=Date.now();db.mine.unshift(s);Hesap.later();$("#startText").value="";if(!S){open(s,{from:$("#startForm")});gc();sync();zoom(true)}save();toast("Taslak hazır. Bir sahneye dokunup değiştir.")});
 }
 $("#draftBtn").onclick=e=>draft(e.currentTarget);
 $("#photoBtn").onclick=e=>{if(ai)$("#photo").click();else draft(e.currentTarget,{photo:true})};
 $("#photo").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)draft($("#photoBtn"),{photo:f})};
 
 /* ---------- Açılış ---------- */
-{const h=location.hash;setCW();home();if(h){history.replaceState(null,"",h);route()}}
+{const h=location.hash;setCW();home();Hesap.sync();if(h){history.replaceState(null,"",h);route()}}
 document.fonts?.ready.then(()=>{if(S)cards.forEach(c=>c.full.querySelectorAll("textarea").forEach(grow))});
 (async()=>{try{ai=window.claude&&claude.use?await claude.use("sample"):null}catch(e){ai=null}
   if(ai){const l=await ai.limits().catch(()=>null);if(!(l&&l.images))$("#photoBtn").hidden=true}})();

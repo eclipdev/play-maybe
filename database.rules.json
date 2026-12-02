@@ -259,6 +259,37 @@
           ".validate": "newData.val() === true"
         }
       }
+    },
+    "users": {
+      "$u": {
+        ".read": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous'",
+        ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous'",
+        "me": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "index": {
+          "$s": {
+            ".validate": "$s.length <= 20 && newData.hasChild('t')",
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "d": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
+        },
+        "docs": {
+          "$s": {
+            ".validate": "$s.length <= 20 && newData.isString() && newData.val().length <= 400000"
+          }
+        },
+        "$x": {
+          ".validate": false
+        }
+      }
     }
   }
 }

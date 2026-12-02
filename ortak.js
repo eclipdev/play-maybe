@@ -69,7 +69,7 @@ const Ortak = (() => {
     const old = who || store.get();
     if (old && old.refresh) {
       const r = await fetch(C.tokenURL + "/v1/token?key=" + C.apiKey, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(old.refresh) });
-      if (r.ok) { const j = await r.json(); return { uid: j.user_id, token: j.id_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in - 300) * 1000 }; }
+      if (r.ok) { const j = await r.json(); return { uid: j.user_id, token: j.id_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in - 300) * 1000, google: old.google || null }; }
       if (r.status >= 500) throw new Error("oturum");
     }
     const r = await fetch(C.authURL + "/v1/accounts:signUp?key=" + C.apiKey, { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"returnSecureToken":true}' });
@@ -79,9 +79,33 @@ const Ortak = (() => {
   }
   async function auth() {
     if (who && who.exp > Date.now()) return who;
-    pending = pending || signIn().then(w => { who = w; store.set({ refresh: w.refresh }); return w; }).finally(() => { pending = null; });
+    pending = pending || signIn().then(w => { who = w; store.set({ refresh: w.refresh, google: w.google || null }); return w; }).finally(() => { pending = null; });
     return pending;
   }
+  /* Google girişi: Firebase'in giriş penceresi yalnızca pencere açılırken yüklenir, kalan her şey REST ile yürür. */
+  const SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
+  let sdk = null;
+  const loadSDK = () => sdk = sdk || Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-auth.js")]).then(([a, u]) => ({ u, auth: u.getAuth(a.initializeApp({ apiKey: C.apiKey, authDomain: C.authDomain })) })).catch(e => { sdk = null; throw e; });
+  /* expect: hesap silmede yanlış hesabın seçilmesini önler */
+  async function googleIn(expect) {
+    let w;
+    if (!C.authDomain) {
+      const r = await fetch(C.authURL + "/v1/accounts:signInWithIdp?key=" + C.apiKey, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requestUri: "http://localhost", returnSecureToken: true, postBody: "providerId=google.com&id_token=" + encodeURIComponent(JSON.stringify({ sub: "yerel-kullanici", email: "yerel@ornek.test", email_verified: true, name: "Yerel Kullanıcı" })) }) }), j = await r.json();
+      if (!r.ok) throw new Error("giris");
+      w = { uid: j.localId, token: j.idToken, refresh: j.refreshToken, exp: Date.now() + 3300000, google: { name: j.displayName || "", email: j.email || "" } };
+    } else {
+      const { u, auth } = await loadSDK(), p = new u.GoogleAuthProvider();
+      auth.languageCode = "tr"; p.setCustomParameters({ prompt: "select_account" });
+      await u.setPersistence(auth, u.inMemoryPersistence);
+      const x = (await u.signInWithPopup(auth, p)).user;
+      w = { uid: x.uid, token: await x.getIdToken(), refresh: x.refreshToken, exp: Date.now() + 3300000, google: { name: x.displayName || "", email: x.email || "" } };
+    }
+    if (expect && w.uid !== expect) throw new Error("baska-hesap");
+    who = w; store.set({ refresh: w.refresh, google: w.google });
+    return w.google;
+  }
+  addEventListener("storage", e => { if (e.key === "playmaybe-oturum") { who = null; typeof Hesap === "object" && Hesap.changed(); } });
+
   const url = (path, token, query) => C.databaseURL + "/" + path + ".json?" + (C.ns ? "ns=" + C.ns + "&" : "") + (query ? query + "&" : "") + "auth=" + token;
   async function call(method, path, body, opt) {
     const w = await auth();
@@ -153,6 +177,26 @@ const Ortak = (() => {
 
   return {
     var: !!C,
+    preload: () => { if (C && C.authDomain) loadSDK().catch(() => {}); },
+    googleIn,
+    user: () => { const s = C && store.get(); return s && s.google || null; },
+    signOut() { this.leave(); who = null; store.set(null); },
+    uid: async () => (await auth()).uid,
+    cloud: {
+      index: async () => await call("GET", "users/" + (await auth()).uid + "/index") || {},
+      doc: async id => call("GET", "users/" + (await auth()).uid + "/docs/" + id),
+      put: async (id, text, t) => call("PATCH", "users/" + (await auth()).uid, { ["docs/" + id]: text, ["index/" + id]: { t } }),
+      drop: async (id, t) => call("PATCH", "users/" + (await auth()).uid, { ["docs/" + id]: null, ["index/" + id]: { t, d: true } }),
+      me: async v => { const p = "users/" + (await auth()).uid + "/me", o = await call("GET", p); if (o) return o; await call("PUT", p, v); return v; },
+      wipe: async () => call("DELETE", "users/" + (await auth()).uid)
+    },
+    join2: async s => call("PUT", "rooms/" + s.room + "/members/" + (await auth()).uid, true),
+    async quit(s) { const w = await auth(); await call("DELETE", "rooms/" + s.room + "/here/" + w.uid).catch(() => {}); await call("DELETE", "rooms/" + s.room + "/members/" + w.uid).catch(() => {}); },
+    async deleteAccount() {
+      const w = await auth(), r = await fetch(C.authURL + "/v1/accounts:delete?key=" + C.apiKey, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken: w.token }) });
+      if (!r.ok) throw new Error("silme");
+      this.signOut();
+    },
 
     /* Yereldeki kurguyu paylaşılan odaya çevirir. */
     async share(s) {
