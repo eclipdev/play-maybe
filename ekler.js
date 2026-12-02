@@ -156,7 +156,7 @@ async function playPost(pub,post){
   else{s=await Meydan.fetchPlay(pub);if(!s)throw 0;s.id="o"+pub.slice(0,8);if(!Ortak.var){delete s.pub;delete s.room}}
   tidy(s);for(const k in s.scenes)if(s.scenes[k].altOf)delete s.scenes[k];
   if(!post&&Ortak.var)post=(await Meydan.posts().catch(()=>[])).find(p=>p.pub===pub)||{pub,want:"oyna"};
-  open(s,{play:true,post});gc();sync();relayout({snap:true});
+  openStory(s,{play:true,post});gc();sync();relayout({snap:true});
 }
 $("#otherList").onclick=async e=>{const b=e.target.closest("[data-p]");if(!b)return;try{await playPost(b.dataset.p)}catch(x){toast("Bu kurgu açılmadı. Kaldırılmış olabilir.")}};
 function endExtra(s){
@@ -252,7 +252,7 @@ async function draft(btn,o={}){
         const l=(Array.isArray(q)?q:[]).slice(0,3).map(x=>({q:s1(x.soru,160),o:(x.secenekler||[]).slice(0,4).map(y=>s1(y,90)).filter(Boolean)})).filter(x=>x.q&&x.o.length>1);if(l.length){a=await questions(l);if(a===null)return}}
       r=await askAI(`Bir oyun fikrini dallanan kısa bir hikâye taslağına çevir. ${o.photo?"Ekteki fotoğrafta elle yazılmış notlar var, fikri oradan oku. ":""}${DRAFT} ${RULE}\n${idea}\n${a?`Sorulara verilen yanıtlar:\n${a}\n`:""}Yalnızca JSON: ${SHAPE}`,{json:true,images:o.photo?[o.photo]:undefined})}
     else r=await askAI(`Bir oyun fikrini dallanan kısa bir hikâye taslağına çevireceksin. ${o.photo?"Fikir, ekleyeceğim fotoğraftaki elle yazılmış notlarda. ":""}Önce, cevabı hikâyenin yapısını değiştirecek en çok 3 kısa soru sor ve yanıtımı bekle. Yanıtlarımdan sonra yalnızca JSON yaz, başka hiçbir şey ekleme. ${DRAFT} ${RULE}\n${t?idea+"\n":""}JSON biçimi: ${SHAPE}`,{json:true,note:o.photo?"Kâğıdının fotoğrafını da sohbete ekle":"Araç önce birkaç soru soracak, yanıtla"});
-    const s=norm(r);if(db.name)for(const k in s.scenes)s.scenes[k].by=db.name;s.m=Date.now();db.mine.unshift(s);Hesap.later();$("#startText").value="";if(!S){open(s,{from:$("#startForm")});gc();sync();zoom(true)}save();toast("Taslak hazır. Bir sahneye dokunup değiştir.")});
+    const s=norm(r);if(db.name)for(const k in s.scenes)s.scenes[k].by=db.name;s.m=Date.now();db.mine.unshift(s);Hesap.later();$("#startText").value="";if(!S){openStory(s,{from:$("#startForm")});gc();sync();zoom(true)}save();toast("Taslak hazır. Bir sahneye dokunup değiştir.")});
 }
 $("#draftBtn").onclick=e=>draft(e.currentTarget);
 $("#photoBtn").onclick=e=>{if(ai)$("#photo").click();else draft(e.currentTarget,{photo:true})};

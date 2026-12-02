@@ -42,7 +42,7 @@ const Hesap = (() => {
       }
       const i = db.mine.indexOf(db.mine.find(x => x.id === id)), open_ = S && S.id === id && !play;
       db.mine[i] = s; ours.add(id); changed = true;
-      if (open_) { const was = at; open(s, {}); if (S.scenes[was] && was !== at) goTo(was, { focus: false, snap: true }); }
+      if (open_) { const was = at; openStory(s, {}); if (S.scenes[was] && was !== at) goTo(was, { focus: false, snap: true }); }
     }
     for (const s of [...db.mine]) if (s.m && !idx[s.id] && !db.gone[s.id]) await put(s);
     saveNow(); ours.clear();

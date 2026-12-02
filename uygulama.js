@@ -292,7 +292,7 @@ $("#bar").onclick=e=>{const b=e.target.closest("[data-b]")?.dataset.b;if(!b)retu
   else if(b==="again")startPlay();
   else if(b==="stop"){if(play.other)home();else{play=null;tree=false;for(const k in S.scenes)paint(k);marks();relayout()}}};
 function startPlay(){openSheet(null);play={path:[S.start],other:play?play.other:false,post:play?play.post:null};at=S.start;tree=false;linking=null;C.q=[];for(const k in S.scenes)paint(k);marks();relayout()}
-function fork(){const s=clone(S);s.id=uid();for(const k of["room","pub","base","post","m","sm","ok"])delete s[k];s.m=Date.now();s.title=cut(S.title,40)+", benim sürümüm";db.mine.unshift(s);save();open(s,{});toast("Kopyası artık senin. İstediğin yeri değiştir.")}
+function fork(){const s=clone(S);s.id=uid();for(const k of["room","pub","base","post","m","sm","ok"])delete s[k];s.m=Date.now();s.title=cut(S.title,40)+", benim sürümüm";db.mine.unshift(s);save();openStory(s,{});toast("Kopyası artık senin. İstediğin yeri değiştir.")}
 addEventListener("keydown",e=>{if(e.key==="Escape"&&S&&tree&&!play){linking=null;zoom(false)}});
 
 /* ---------- Sürükleme: birebir takip, bırakınca hızını korur ---------- */
@@ -328,7 +328,7 @@ function home(){
   applyTheme();openSheet(null);drawCommunity();Hesap.draw();
   scrollTo(0,0);
 }
-function open(s,o){
+function openStory(s,o){
   const r=o.from?.getBoundingClientRect();setCW();wipe();
   Ortak.leave();people=[];net(true);
   S=s;tree=false;linking=null;play=o.play?{path:[s.start],other:true,post:o.post||null}:null;at=s.start;undo=null;
@@ -339,10 +339,10 @@ function open(s,o){
 }
 $("#mineList").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.del){const i=db.mine.findIndex(x=>x.id===b.dataset.del),s=db.mine[i];db.mine.splice(i,1);if(s.sm)db.gone[s.id]=Date.now();save();Hesap.later();const y=scrollY;home();scrollTo(0,y);toast(s.room?"Listenden kaldırıldı. Davet linkiyle yeniden açılır.":"Kurgu silindi.","Geri al",()=>{db.mine.splice(i,0,s);known.delete(s.id);delete db.gone[s.id];if(s.sm){s.m=Date.now();delete s.sm}save();Hesap.later();if(!S)home();hush()});return}
-  open(db.mine.find(x=>x.id===b.dataset.id),{})};
+  openStory(db.mine.find(x=>x.id===b.dataset.id),{})};
 $("#starters").onclick=e=>{const b=e.target.closest("button");if(b){$("#startText").value=STARTERS[b.dataset.s];$("#startText").focus()}};
 $("#startForm").onsubmit=e=>{e.preventDefault();const t=$("#startText").value.trim();if(!t){$("#startText").focus();toast("Önce bir cümle yaz.");return}
-  const n=blankScene();n.text=t.slice(0,600);if(db.name)n.by=db.name;const s={id:uid(),title:"",start:n.id,scenes:{[n.id]:n},plan:{},theme:"",m:Date.now()};db.mine.unshift(s);save();Hesap.later();$("#startText").value="";open(s,{from:$("#startForm")});if(fine)cards.get(at).full.querySelector(".opt textarea").focus({preventScroll:true})};
+  const n=blankScene();n.text=t.slice(0,600);if(db.name)n.by=db.name;const s={id:uid(),title:"",start:n.id,scenes:{[n.id]:n},plan:{},theme:"",m:Date.now()};db.mine.unshift(s);save();Hesap.later();$("#startText").value="";openStory(s,{from:$("#startForm")});if(fine)cards.get(at).full.querySelector(".opt textarea").focus({preventScroll:true})};
 $("#startText").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&fine){e.preventDefault();$("#startForm").requestSubmit()}};
 $("#back").onclick=home;
 $("#title").oninput=e=>{S.title=e.target.value;save()};
@@ -388,7 +388,7 @@ async function route(){
     let s=db.mine.find(x=>x.room===v);
     if(!s){s=await Ortak.fetchRoom(v);if(!s)throw 0;s.id=uid();s.base=toFlat(s)}
     if(!db.name&&!await askName(`“${s.title||"Adsız kurgu"}” ekibi seni bu adla görecek.`,"Kurguyu aç")){home();return}
-    if(!db.mine.includes(s)){db.mine.unshift(s);saveNow()}open(s,{});
+    if(!db.mine.includes(s)){db.mine.unshift(s);saveNow()}openStory(s,{});
   }catch(e){home();toast("Link açılmadı. Tamamını kopyaladığından emin ol ve yeniden dene.")}
 }
 addEventListener("hashchange",route);
