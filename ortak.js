@@ -29,6 +29,8 @@ function toFlat(s) {
       }
     };
   if (s.theme) f.theme = s.theme;
+  if (s.cn) f.cn = s.cn;
+  if (s.cn && s.cs) f.cs = s.cs;
   for (const k in s.plan || {}) {
     const { text, who, done } = s.plan[k];
     put("plan/" + k + "/", { text, who, done }, []);
@@ -41,7 +43,11 @@ function toFlat(s) {
     let n = Math.max(-1, ...c.options.map(o => o.n ?? -1));
     for (const o of c.options) {
       if (o.n == null) o.n = ++n;
-      put(p + "options/" + o.id + "/", { text: o.text, n: o.n, to: o.to, by: o.by }, ["text"]);
+      put(
+        p + "options/" + o.id + "/",
+        { text: o.text, n: o.n, to: o.to, by: o.by, d: o.d || null, min: o.min ?? null },
+        ["text"],
+      );
     }
     for (const i of c.ideas) {
       put(p + "ideas/" + i.id + "/", { text: i.text, by: i.by || "" }, ["text", "by"]);
@@ -87,7 +93,16 @@ function fromFlat(f, keep) {
     for (const o of scenes[k].options) if (o.to && !scenes[o.to]) o.to = null;
     if (scenes[k].altOf && !scenes[scenes[k].altOf]) delete scenes[k].altOf;
   }
-  return { ...keep, title: t.title || "", start: t.start, theme: t.theme || "", plan: t.plan || {}, scenes };
+  return {
+    ...keep,
+    title: t.title || "",
+    start: t.start,
+    theme: t.theme || "",
+    cn: t.cn || "",
+    cs: t.cs || 0,
+    plan: t.plan || {},
+    scenes,
+  };
 }
 
 const flatDiff = (from, to) => {
@@ -370,7 +385,7 @@ const Ortak = (() => {
           if (o[k] !== null && typeof o[k] === "object") walk(o[k], p + "/" + k);
           else f[p + "/" + k] = o[k];
       };
-    if (t.theme) f.theme = t.theme;
+    for (const k of ["theme", "cn", "cs"]) if (t[k]) f[k] = t[k];
     walk(t.scenes || {}, "scenes");
     walk(t.plan || {}, "plan");
     return f;
@@ -464,7 +479,8 @@ const Ortak = (() => {
     owns: async room => (await call("GET", "rooms/" + room + "/owner")) === (await auth()).uid,
     claim: async room => call("PUT", "rooms/" + room + "/owner", (await auth()).uid),
     lock: (room, on) => call("PUT", "rooms/" + room + "/closed", on ? true : null),
-    kick: (room, u) => call("PATCH", "rooms/" + room, { ["members/" + u]: null, ["here/" + u]: null, closed: true }),
+    kick: (room, u) =>
+      call("PATCH", "rooms/" + room, { ["members/" + u]: null, ["here/" + u]: null, ["ses/" + u]: null, closed: true }),
     async destroy(s) {
       if (R && R.id === s.room) {
         R.shadow = null;
@@ -542,12 +558,68 @@ const Ortak = (() => {
       return fromFlat(remoteFlat(t), { pub });
     },
 
+    /* Sesli konuşmanın tanışma kayıtları: bkz. ses.js */
+    ses: {
+      at: async (room, p) => "rooms/" + room + "/ses/" + (await auth()).uid + (p ? "/" + p : ""),
+      async join(room, v) {
+        await call("PUT", await this.at(room), v);
+      },
+      async set(room, p, v) {
+        await call("PUT", await this.at(room, p), v).catch(() => {});
+      },
+      drop: (room, u) => call("DELETE", "rooms/" + room + "/ses/" + u).catch(() => {}),
+      out(room) {
+        if (who)
+          fetch(url("rooms/" + room + "/ses/" + who.uid, who.token), { method: "DELETE", keepalive: true }).catch(
+            () => {},
+          );
+      },
+    },
+    /* Yalnızca anahtarlar gelir, içerik indirilmez: "yeni" işaretleri için yeter. */
+    keys: async path => Object.keys((await call("GET", path, undefined, { query: "shallow=true" })) || {}),
+    postOf: pub => call("GET", "vitrin/" + pub),
+    banned: pub => call("GET", "yasak/" + pub),
+    /* Eclip hesabının inceleme işlemleri */
+    async flagged() {
+      const [posts, t] = await Promise.all([this.posts(true), call("GET", "sikayet")]),
+        talk = [];
+      for (const pub in t || {})
+        for (const id in t[pub]) {
+          const c = await call("GET", "plays/" + pub + "/talk/" + id);
+          if (c) talk.push({ ...c, pub, id, n: Object.keys(t[pub][id]).length });
+          else await call("DELETE", "sikayet/" + pub + "/" + id);
+        }
+      return { posts: posts.filter(p => p.r), talk };
+    },
+    clearPost: pub => call("DELETE", "vitrin/" + pub + "/r"),
+    ban: pub => call("PATCH", "", { ["yasak/" + pub]: true, ["vitrin/" + pub]: null }),
+    unban: pub => call("DELETE", "yasak/" + pub),
+    bans: async () => Object.keys((await call("GET", "yasak")) || {}),
+    clearComment: (pub, id) =>
+      call("PATCH", "", { ["plays/" + pub + "/talk/" + id + "/r"]: null, ["sikayet/" + pub + "/" + id]: null }),
+    cutComment: (pub, id) =>
+      call("PATCH", "", { ["plays/" + pub + "/talk/" + id]: null, ["sikayet/" + pub + "/" + id]: null }),
+    fault(at) {
+      fetch(
+        C.databaseURL +
+          "/hata/" +
+          new Date().toLocaleDateString("sv") +
+          "/" +
+          at +
+          ".json" +
+          (C.ns ? "?ns=" + C.ns : ""),
+        { method: "PUT", body: '{".sv":{"increment":1}}', keepalive: true },
+      ).catch(() => {});
+    },
+    faults: async from =>
+      (await call("GET", "hata", undefined, { query: 'orderBy="$key"&startAt="' + from + '"' })) || {},
+
     /* Topluluk: yayınlanan kurgular, bitirenler, beğenenler ve katılmak isteyenler */
-    async posts() {
+    async posts(all) {
       const t = await call("GET", "vitrin", undefined, { query: 'orderBy="t"&limitToLast=100' });
       return Object.entries(t || {})
         .map(([pub, p]) => ({ pub, ...p, plays: p.n || 0 }))
-        .filter(p => (p.r || 0) < 3)
+        .filter(p => all || (p.r || 0) < 3)
         .sort((a, b) => b.t - a.t);
     },
     post: (pub, p) =>
@@ -603,6 +675,7 @@ const Ortak = (() => {
     async reportComment(pub, id) {
       const w = await auth();
       await call("PUT", "plays/" + pub + "/talk/" + id + "/r/" + w.uid, true);
+      await call("PUT", "sikayet/" + pub + "/" + id + "/" + w.uid, true);
     },
     async report(pub) {
       const w = await auth();
@@ -684,9 +757,10 @@ const Ortak = (() => {
             const h = t.here[u],
               p = (r.seen = r.seen || {});
             if (!p[u] || p[u].t !== h.t) p[u] = { t: h.t, at: p[u] ? now : Math.min(now, h.t) };
-            if (u !== r.uid && now - p[u].at < 50000) list.push({ uid: u, name: h.name, at: h.at });
+            if (u !== r.uid && now - p[u].at < 50000) list.push({ uid: u, name: h.name, at: h.at, w: h.w || null });
           }
           r.list(list);
+          r.ses(t.ses || {});
           push();
         },
         (up, gone) => R === r && r.state(up, gone),
@@ -698,9 +772,12 @@ const Ortak = (() => {
       if (!R || !R.uid) return;
       if (at) R.at = at;
       const r = R;
-      call("PUT", "rooms/" + r.id + "/here/" + r.uid, { name: r.name(), at: r.at, t: { ".sv": "timestamp" } }).catch(
-        () => {},
-      );
+      call("PUT", "rooms/" + r.id + "/here/" + r.uid, {
+        name: r.name(),
+        at: r.at,
+        w: r.writing(),
+        t: { ".sv": "timestamp" },
+      }).catch(() => {});
     },
     push() {
       if (R) {

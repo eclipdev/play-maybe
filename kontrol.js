@@ -169,6 +169,29 @@ const Kontrol = (() => {
         `${stuck.length} sahne birbirine dönüyor ve hiçbir sona çıkmıyor.`,
         stuck[0].id,
       );
+    if (st.cn) {
+      const c = counter(st),
+        f = x => x.toLocaleString("tr");
+      for (const [id, v] of c.stuck)
+        add(
+          "hata",
+          "sayac" + id,
+          "Oyuncu burada takılabilir",
+          `${st.cn} ${f(v)} iken bu sahnedeki bütün seçenekler kapalı. Birini koşulsuz bırak.`,
+          id,
+        );
+      if (c.whole)
+        for (const s of list)
+          for (const x of opts(s))
+            if (x.min != null && !c.opened.has(x.id))
+              add(
+                "öneri",
+                "kapali" + x.id,
+                "Bu seçenek hiç açılmıyor",
+                `“${short(x.text, 30)}” için en az ${f(x.min)} ${st.cn} gerekiyor ama oyuncu buraya o kadarla gelemiyor.`,
+                s.id,
+              );
+    }
     const n = names(st),
       done = new Set();
     for (const a of n)
@@ -204,6 +227,28 @@ const Kontrol = (() => {
         one[0].id,
       );
     return r;
+  }
+
+  /* Sayaçlı kurguda oyuncunun gerçekten gelebileceği her durumu dener. */
+  function counter(st, cap = 4000) {
+    const stuck = new Map(),
+      opened = new Set(),
+      seen = new Set(),
+      q = [[st.start, st.cs || 0]];
+    while (q.length && seen.size < cap) {
+      const [id, v] = q.pop(),
+        k = id + "|" + v,
+        s = st.scenes[id];
+      if (!s || seen.has(k)) continue;
+      seen.add(k);
+      if (s.end) continue;
+      const o = opts(s),
+        can = o.filter(x => x.min == null || v >= x.min);
+      can.forEach(x => opened.add(x.id));
+      if (o.length && !can.length && !stuck.has(id)) stuck.set(id, v);
+      for (const x of can) if (x.to) q.push([x.to, v + (x.d || 0)]);
+    }
+    return { stuck, opened, whole: !q.length };
   }
 
   /* En kısa ve en uzun oyun, seçim sayısıyla. Döngüler en uzun yola katılmaz. */
@@ -279,6 +324,14 @@ const Kontrol = (() => {
       no = new Map(m.map((s, i) => [s.id, i + 1]));
     return { m, no };
   };
+  const effect = (st, o) =>
+    st.cn
+      ? [o.d ? `${st.cn} ${o.d > 0 ? "+" : ""}${o.d}` : "", o.min != null ? `en az ${o.min} ${st.cn}` : ""]
+          .filter(Boolean)
+          .join(", ")
+      : "";
+  const more = (st, o, d, m) =>
+    st.cn ? { ...(o.d ? { [d]: o.d } : {}), ...(o.min != null ? { [m]: o.min } : {}) } : {};
   function doc(st) {
     const { m, no } = order(st),
       k = stats(st),
@@ -298,7 +351,10 @@ const Kontrol = (() => {
             (opts(s).length
               ? "\n" +
                 opts(s)
-                  .map(o => `- ${o.text.trim()} → ${o.to && no.has(o.to) ? "Sahne " + no.get(o.to) : "yazılmadı"}`)
+                  .map(
+                    o =>
+                      `- ${o.text.trim()} → ${o.to && no.has(o.to) ? "Sahne " + no.get(o.to) : "yazılmadı"}${effect(st, o) && ` (${effect(st, o)})`}`,
+                  )
                   .join("\n") +
                 "\n"
               : ""),
@@ -314,7 +370,15 @@ const Kontrol = (() => {
         .join("")
     );
   }
+  /* Harlowe'da sayaç $sayac değişkenidir: koşul (if:), değişim (set:) ile yazılır. */
   function twee(st) {
+    const link = o => {
+      const a =
+        st.cn && o.d
+          ? `(link: "${o.text.trim().replace(/["\\]/g, "'")}")[(set: $sayac to it + ${o.d})(go-to: "${p(o.to)}")]`
+          : `[[${safe(o.text)}->${p(o.to)}]]`;
+      return st.cn && o.min != null ? `(if: $sayac >= ${o.min})[${a}]` : a;
+    };
     const { m, no } = order(st),
       p = id => "Sahne " + no.get(id),
       safe = t =>
@@ -330,13 +394,14 @@ const Kontrol = (() => {
       );
     return (
       `:: StoryTitle\n${st.title || "Adsız kurgu"}\n\n:: StoryData\n${JSON.stringify({ ifid: hex(), format: "Harlowe", "format-version": "3.3.9", start: p(st.start) }, null, 2)}\n\n` +
+      (st.cn ? `:: Kurulum [startup]\n(set: $sayac to ${st.cs || 0})\n\n` : "") +
       m
         .map(
           s =>
-            `:: ${p(s.id)}${s.end ? " [son]" : ""}\n${s.text.replace(/^::/gm, " ::").trim()}\n` +
+            `:: ${p(s.id)}${s.end ? " [son]" : ""}\n${st.cn ? `${st.cn}: (print: $sayac)\n\n` : ""}${s.text.replace(/^::/gm, " ::").trim()}\n` +
             opts(s)
               .filter(o => no.has(o.to))
-              .map(o => `\n[[${safe(o.text)}->${p(o.to)}]]`)
+              .map(o => "\n" + link(o))
               .join(""),
         )
         .join("\n\n") +
@@ -349,12 +414,17 @@ const Kontrol = (() => {
     return {
       title: st.title || "",
       start: id(st.start),
+      ...(st.cn ? { counter: { name: st.cn, start: st.cs || 0 } } : {}),
       scenes: m.map(s => ({
         id: id(s.id),
         text: s.text.trim(),
         gameplay: (s.how || "").trim(),
         isEnding: !!s.end,
-        choices: opts(s).map(o => ({ text: o.text.trim(), next: no.has(o.to) ? id(o.to) : null })),
+        choices: opts(s).map(o => ({
+          text: o.text.trim(),
+          next: no.has(o.to) ? id(o.to) : null,
+          ...more(st, o, "change", "requires"),
+        })),
       })),
     };
   }
@@ -363,16 +433,17 @@ const Kontrol = (() => {
     JSON.stringify({
       title: st.title || "",
       start: st.start,
+      ...(st.cn ? { sayac: { ad: st.cn, baslangic: st.cs || 0 } } : {}),
       scenes: (ids ? ids.map(i => st.scenes[i]) : main(st)).map(s => ({
         id: s.id,
         text: s.text,
         ...(s.how ? { oynanis: s.how } : {}),
         ...(s.by ? { yazan: s.by } : {}),
         ...(s.end ? { end: true } : {}),
-        options: opts(s).map(o => ({ text: o.text, to: o.to })),
+        options: opts(s).map(o => ({ text: o.text, to: o.to, ...more(st, o, "degisim", "enAz") })),
       })),
     });
 
-  return { opts, short, main, alts, names, check, stats, tasks, team, doc, twee, data, compact };
+  return { opts, short, main, alts, names, check, stats, counter, tasks, team, doc, twee, data, compact };
 })();
 if (typeof module !== "undefined") module.exports = Kontrol;

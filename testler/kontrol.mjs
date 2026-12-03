@@ -112,6 +112,38 @@ ok(
 ok("belge", K.doc(ad).includes("### Sahne 3 (son)") && K.doc(ad).includes("[x]"));
 ok("twine", /:: StoryData\n\{[\s\S]*"start": "Sahne 1"/.test(K.twee(ad)) && K.twee(ad).includes("[[Git->Sahne 2]]"));
 ok("motor verisi", K.data(ad).scenes[0].choices[0].next === "scene_2" && K.data(ad).scenes[2].isEnding);
+// Sayaç: ulaşılamayan seçenek, takılma ve dışa aktarma
+const say = (min, bas = 0) => {
+  const s = st(
+    sc("a", "Bir.", [["Calis", "b"]]),
+    sc("b", "Iki.", [
+      ["Ode", "c"],
+      ["Kac", "d"],
+    ]),
+    sc("c", "Bitti.", "son"),
+    sc("d", "Kactin.", "son"),
+  );
+  s.cn = "Para";
+  s.cs = bas;
+  s.scenes.a.options[0].d = 500;
+  s.scenes.b.options[0].min = min;
+  return s;
+};
+ok("sayac yetince sorun yok", !K.check(say(500)).some(x => x.key.startsWith("sayac") || x.key.startsWith("kapali")));
+ok("hic acilmayan secenek", has(say(501), "Bu seçenek hiç"));
+const tik = say(501);
+tik.scenes.b.options.pop();
+ok("oyuncu takilir", has(tik, "Oyuncu burada takılabilir"));
+const don = say(5000);
+don.scenes.b.options[1].to = "a";
+ok("donerek biriktirme acilir", !has(don, "Bu seçenek hiç") && !has(don, "Oyuncu burada takılabilir"));
+ok(
+  "sayac twine",
+  K.twee(say(500)).includes("(set: $sayac to 0)") &&
+    K.twee(say(500)).includes('(link: "Calis")[(set: $sayac to it + 500)(go-to: "Sahne 2")]') &&
+    K.twee(say(500)).includes("(if: $sayac >= 500)[[[Ode->Sahne 3]]]"),
+);
+ok("sayac verisi", K.data(say(500)).counter.name === "Para" && K.data(say(500)).scenes[1].choices[0].requires === 500);
 // Ortak katman: düzleştir ve geri çevir
 const c = vm.createContext({ window: {}, addEventListener() {}, crypto, console });
 vm.runInContext(
@@ -124,11 +156,18 @@ dal.scenes.b.log = [{ id: "l1", t: 5, by: "", text: "Eski" }];
 dal.scenes.b.ideas = [{ id: "i1", text: "Kac", by: "Ali", votes: { u2: true } }];
 dal.plan = { t1: { text: "Is", done: true } };
 dal.theme = "gece";
+dal.cn = "Para";
+dal.cs = 5;
+dal.scenes.a.options[0].d = -3;
+dal.scenes.a.options[0].min = 0;
 const f = c.T.toFlat(dal),
   g = c.T.toFlat(c.T.fromFlat(f, {}));
 ok(
   "esitleme kayipsiz",
-  JSON.stringify(Object.entries(f).sort()) === JSON.stringify(Object.entries(g).sort()) && Object.keys(f).length > 15,
+  JSON.stringify(Object.entries(f).sort()) === JSON.stringify(Object.entries(g).sort()) &&
+    Object.keys(f).length > 15 &&
+    f.cs === 5 &&
+    Object.values(f).includes(-3),
 );
 console.log(bad ? bad + " test kaldi" : "hepsi gecti");
 process.exit(bad ? 1 : 0);

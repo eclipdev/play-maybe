@@ -29,7 +29,7 @@ async function ensureRoom() {
 function vPaylas() {
   const p = S.post,
     i = sheet.in && sheet.in.id === S.id ? sheet.in : null;
-  return `${Ortak.var ? `<ul>${row_("Birlikte yazın", crew && crew.closed ? "Yeni girişler kapalı. Link yalnızca ekiptekilerde çalışır." : "Linki açan herkes bu kurguyu seninle yazar.", `<button class="btn main" type="button" data-s="lnk" data-k="b">Linki kopyala</button>`)}${row_("Yalnızca oynasınlar", "Açanlar oynar ve “Ben olsam…” diye fikir bırakır.", `<button class="btn" type="button" data-s="lnk" data-k="o">Linki kopyala</button>`)}</ul>` : `<p class="sub">Birlikte yazma ve oynama linkleri web sürümünde açılır. Burada topluluğu yalnızca sen görürsün.</p>`}${vEkip()}
+  return `${Ortak.var ? `<ul>${row_("Birlikte yazın", crew && crew.closed ? "Yeni girişler kapalı. Link yalnızca ekiptekilerde çalışır." : "Linki açan herkes bu kurguyu seninle yazar, isterseniz sesli konuşursunuz.", `<button class="btn main" type="button" data-s="lnk" data-k="b">Linki kopyala</button>`)}${row_("Yalnızca oynasınlar", "Açanlar oynar ve “Ben olsam…” diye fikir bırakır.", `<button class="btn" type="button" data-s="lnk" data-k="o">Linki kopyala</button>`)}</ul>` : `<p class="sub">Birlikte yazma ve oynama linkleri web sürümünde açılır. Burada topluluğu yalnızca sen görürsün.</p>`}${vEkip()}
   <h3>Topluluk</h3><label class="sw"><input type="checkbox" id="pubOn" data-s="pub"${p ? " checked" : ""}><span>Toplulukta göster<small>Kapalıyken kurguyu yalnızca linki olanlar görür.${Ortak.var ? ` Açınca <a href="gizlilik.html" target="_blank" rel="noopener">topluluk kuralları</a> geçerli olur.` : ""}</small></span></label>
   ${
     p
@@ -42,7 +42,7 @@ function vPaylas() {
           )}</select><label class="fl" for="pnote">Kısa not</label><input class="field" id="pnote" data-s="note" maxlength="90" placeholder="Örneğin: Çizer ve ses tasarımcısı arıyoruz." value="${esc(p.note || "")}">
   <h3>Gelenler</h3>${
     i
-      ? `<p class="sub">${i.st.total ? `${i.st.total} kişi bitirdi${i.st.likes ? `, ${i.st.likes} kişi devamını istiyor` : ""}.` : "Henüz bitiren olmadı."}</p>${
+      ? `<ul>${row_(i.talk ? `${i.talk} yorum` : "Henüz yorum yok", "", `<button class="btn" type="button" data-s="talk">Yorumları aç</button>`)}</ul><p class="sub">${i.st.total ? `${i.st.total} kişi bitirdi${i.st.likes ? `, ${i.st.likes} kişi devamını istiyor` : ""}.` : "Henüz bitiren olmadı."}</p>${
           i.st.total
             ? `<ul class="ends">${Kontrol.main(S)
                 .filter(s => s.end)
@@ -60,14 +60,31 @@ function vPaylas() {
 }
 const pubId = () => (Ortak.var ? S.pub : S.id);
 async function incoming() {
-  if (!S || !S.post) return;
+  if (!S || !(S.post || S.pub)) return;
   const s = S,
     id = pubId();
   try {
-    const [st, joins] = await Promise.all([Meydan.stats(id), Meydan.joins(id)]);
-    sheet.in = { id: s.id, st, joins };
+    /* Ekipten biri yayınlamış ya da kaldırmış olabilir: doğrusu sunucudaki kayıt. */
+    if (Ortak.var) {
+      const p = await Ortak.postOf(id),
+        had = s.post;
+      if (p) s.post = { want: p.want, note: p.note || "", t: p.t };
+      else if (had && Date.now() - had.t > 8000) delete s.post;
+      if (!!had !== !!s.post) saveNow();
+    }
+    if (!s.post) {
+      if (S === s) drawSheet();
+      return;
+    }
+    const [st, joins, talk] = await Promise.all([Meydan.stats(id), Meydan.joins(id), Meydan.comments(id)]);
+    sheet.in = { id: s.id, st, joins, talk: talk.length };
+    Yeni.mark(
+      s,
+      "join",
+      joins.map(j => j.id),
+    );
   } catch (e) {
-    sheet.in = { id: s.id, st: { total: 0, likes: 0, ends: {} }, joins: [] };
+    sheet.in = { id: s.id, st: { total: 0, likes: 0, ends: {} }, joins: [], talk: 0 };
   }
   if (S === s || S?.id === s.id) drawSheet();
 }
@@ -102,7 +119,12 @@ async function togglePost(on) {
       toast(e ? "Toplulukta göründü. Yarım yolları da tamamlarsan oynayan sıkışmaz." : "Kurgun toplulukta göründü.");
     } catch (x) {
       delete S.post;
-      toast("Toplulukta gösterilemedi. Bağlantını kontrol et.");
+      const no = Ortak.var && (await Ortak.banned(S.pub).catch(() => null));
+      toast(
+        no
+          ? "Bu kurgu topluluk kurallarına uymadığı için kaldırıldı. Yanlışsa bize yaz."
+          : "Toplulukta gösterilemedi. Bağlantını kontrol et.",
+      );
     }
   } else {
     const p = S.post;
@@ -194,7 +216,8 @@ SH.addEventListener("click", async e => {
       return;
     }
     copy(u, b);
-  } else if (a === "cpjoin") {
+  } else if (a === "talk") go("#t=" + pubId());
+  else if (a === "cpjoin") {
     const j = sheet.in.joins.find(x => x.id === k);
     copy(j.contact, b);
   } else if (a === "djoin") {

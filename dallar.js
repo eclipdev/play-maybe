@@ -33,6 +33,10 @@ function cardMore(s) {
     b.push(
       `<button class="btn" type="button" data-a="log"${s.log.length ? "" : " disabled"}>${s.log.length ? `Önceki halleri (${s.log.length})` : "Önceki hali yok"}</button>`,
     );
+    if (!s.end)
+      b.push(
+        `<button class="btn" type="button" data-a="sayac">${S.cn ? `Sayaç: ${esc(S.cn)}` : "Sayaç ekle"}</button>`,
+      );
     if (s.altOf) b.push(`<button class="btn" type="button" data-a="delbranch">Bu dalı sil</button>`);
   }
   return `<span class="morew">${b.join("")}</span>`;
@@ -85,7 +89,8 @@ function adopt(b) {
 }
 async function cardAction(a, s, btn) {
   const id = s.id;
-  if (a === "hal") {
+  if (a === "sayac") cntSetup();
+  else if (a === "hal") {
     if (btn.dataset.h !== id) goTo(btn.dataset.h, { focus: false });
   } else if (a === "vote") {
     if (s.votes[db.me]) delete s.votes[db.me];

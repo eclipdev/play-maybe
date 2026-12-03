@@ -48,6 +48,7 @@ $("#world").addEventListener("input", e => {
     s = id && S.scenes[id];
   if (!s || play) return;
   if (t.classList.contains("text")) {
+    penTouch(id);
     const had = !!s.text.trim();
     s.text = t.value;
     if (db.name) s.by = db.name;
@@ -209,9 +210,13 @@ $("#world").addEventListener("click", e => {
     marks();
     relayout({ keep: true });
   } else if (a === "pick") {
-    play.path = play.path.slice(0, play.path.lastIndexOf(id) + 1).concat(o.to);
+    const i = play.path.lastIndexOf(id);
+    if (shut(o, valAt(i))) return;
+    play.path = play.path.slice(0, i + 1).concat(o.to);
+    play.vals = play.vals.slice(0, i + 1).concat(valAt(i) + ((S.cn && o.d) || 0));
     goTo(o.to);
-  } else if (a === "reveal") zoom(true);
+  } else if (a === "cnt") cntOption(s, o);
+  else if (a === "reveal") zoom(true);
   else if (a === "again") startPlay();
   else if (a === "fork") fork();
   else cardAction(a, s, b);
@@ -267,7 +272,8 @@ $("#bar").onclick = e => {
 };
 function startPlay() {
   openSheet(null);
-  play = { path: [S.start], other: play ? play.other : false, post: play ? play.post : null };
+  hush();
+  play = playNew(S, play ? play.other : false, play ? play.post : null);
   at = S.start;
   tree = false;
   linking = null;
@@ -442,6 +448,7 @@ function wipe() {
 function home(p) {
   if (PAGES[p]) page = p;
   const was = !!S;
+  Ses.room(null);
   saveNow();
   Ortak.leave();
   people = [];
@@ -473,6 +480,8 @@ function home(p) {
   openSheet(null);
   showPage();
   Hesap.draw();
+  Yeni.paint();
+  Yeni.scan();
   scrollTo(0, 0);
 }
 function openStory(s, o) {
@@ -487,7 +496,7 @@ function openStory(s, o) {
   S = s;
   tree = false;
   linking = null;
-  play = o.play ? { path: [s.start], other: true, post: o.post || null } : null;
+  play = o.play ? playNew(s, true, o.post || null) : null;
   at = s.start;
   undo = null;
   $("#home").hidden = $("#nav").hidden = true;
@@ -503,7 +512,10 @@ function openStory(s, o) {
   marks();
   relayout({ snap: true });
   faces();
+  Ses.room(play ? null : S.room);
   if (!play && S.room) link();
+  Yeni.paint();
+  if (!play) Yeni.tell();
   setHash(
     play ? "#o=" + (play.post ? play.post.pub : S.pub) : S.room ? "#b=" + S.room : "#k=" + S.id,
     /^#[kbo]=/.test(location.hash),

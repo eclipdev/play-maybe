@@ -126,6 +126,7 @@ function detach() {
   if (!S || !S.room) return;
   for (const k of ["room", "pub", "base", "post"]) delete S[k];
   crew = null;
+  Ses.room(null);
   save();
   setHash("#k=" + S.id, true);
   drawSheet();
@@ -133,7 +134,15 @@ function detach() {
 }
 
 /* ---------- Yedek ---------- */
-const pure = s => ({ title: s.title, start: s.start, theme: s.theme || "", plan: s.plan || {}, scenes: s.scenes });
+const pure = s => ({
+  title: s.title,
+  start: s.start,
+  theme: s.theme || "",
+  cn: s.cn || "",
+  cs: s.cs || 0,
+  plan: s.plan || {},
+  scenes: s.scenes,
+});
 const DAYS = "pm-gun-",
   daysOf = id => {
     try {
@@ -170,6 +179,7 @@ function readStory(j) {
   const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : ""),
     ok = k => typeof k === "string" && /^[a-z0-9]{1,20}$/i.test(k),
     arr = v => (Array.isArray(v) ? v : []),
+    big = v => (Number.isFinite(v) ? Math.max(-1e9, Math.min(1e9, Math.round(v))) : 0),
     scenes = {};
   if (!j || typeof j !== "object" || !j.scenes || typeof j.scenes !== "object") throw 0;
   for (const k of Object.keys(j.scenes).slice(0, 2000)) {
@@ -193,6 +203,8 @@ function readStory(j) {
           text: str(o.text, 90),
           to: ok(o.to) ? o.to : null,
           ...(o.by ? { by: str(o.by, 24) } : {}),
+          ...(big(o.d) ? { d: big(o.d) } : {}),
+          ...(Number.isFinite(o.min) ? { min: big(o.min) } : {}),
         })),
       ideas: arr(c.ideas)
         .filter(i => i && ok(i.id) && i.text)
@@ -229,6 +241,8 @@ function readStory(j) {
     title: str(j.title, 60),
     start: j.start,
     theme: str(j.theme, 12),
+    cn: str(j.cn, 16),
+    cs: big(j.cs),
     plan,
     scenes,
     m: Date.now(),
@@ -287,6 +301,10 @@ const SAY = {
   aikopya: "Kopyalanan yapay zekâ talimatı",
   aiyanit: "Geri getirilen yanıt",
   cikti: "Dışa aktarma",
+  sayac: "Sayaç ekleyen",
+  ses: "Sesli konuşmaya katılma",
+  sesbag: "Kurulan ses bağlantısı",
+  sesyok: "Kurulamayan ses bağlantısı",
 };
 /* once: bu tarayıcıda yalnızca bir kez sayılır. Sunucuya yalnızca sayacın adı gider. */
 function say(name, once) {
@@ -321,30 +339,4 @@ function visit_() {
   say("gun");
   if (n >= 1) say("donus1", 1);
   if (n >= 7) say("donus7", 1);
-}
-const isAdmin = () => Ortak.var && (Ortak.user() || {}).email === Ortak.admin;
-async function drawNums() {
-  const box = $("#numBox");
-  if (!isAdmin()) {
-    box.innerHTML = `<p class="sub">Bu sayfa yalnızca Eclip hesabıyla açılır.</p>`;
-    return;
-  }
-  box.innerHTML = `<p class="sub">Yükleniyor…</p>`;
-  try {
-    const t = await Ortak.nums(new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10)),
-      sum = {};
-    for (const d in t) for (const k in t[d]) sum[k] = (sum[k] || 0) + t[d][k];
-    const top = sum.ilk || 0,
-      part = k =>
-        top && ["kurgu", "sahne5", "davet", "donus1", "donus7"].includes(k)
-          ? `%${Math.round((100 * (sum[k] || 0)) / top)}`
-          : "";
-    box.innerHTML = `<p class="sub">Son 30 gün. Yüzdeler ilk kez gelenlere göre. Sayaçlar kişi değil tarayıcı sayar.</p><table class="nums"><tbody>${Object.entries(
-      SAY,
-    )
-      .map(([k, n]) => `<tr><th scope="row">${n}</th><td>${part(k)}</td><td>${sum[k] || 0}</td></tr>`)
-      .join("")}</tbody></table>`;
-  } catch (e) {
-    box.innerHTML = `<p class="sub">Sayılar okunamadı. Bağlantını kontrol et.</p>`;
-  }
 }

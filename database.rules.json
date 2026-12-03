@@ -32,6 +32,9 @@
             "t": {
               ".validate": "newData.isNumber()"
             },
+            "w": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
             "$x": {
               ".validate": false
             }
@@ -95,6 +98,12 @@
                 "n": {
                   ".validate": "newData.isNumber()"
                 },
+                "d": {
+                  ".validate": "newData.isNumber() && newData.val() >= -1000000000 && newData.val() <= 1000000000"
+                },
+                "min": {
+                  ".validate": "newData.isNumber() && newData.val() >= -1000000000 && newData.val() <= 1000000000"
+                },
                 "$x": {
                   ".validate": false
                 }
@@ -149,6 +158,52 @@
         },
         "closed": {
           ".validate": "newData.isBoolean()"
+        },
+        "cn": {
+          ".validate": "newData.isString() && newData.val().length <= 16"
+        },
+        "cs": {
+          ".validate": "newData.isNumber() && newData.val() >= -1000000000 && newData.val() <= 1000000000"
+        },
+        "ses": {
+          "$u": {
+            ".validate": "$u === auth.uid && newData.hasChildren(['n', 't', 'm']) && root.child('rooms/' + $r + '/members/' + auth.uid).exists()",
+            "n": {
+              ".validate": "newData.isString() && newData.val().length <= 24"
+            },
+            "t": {
+              ".validate": "newData.val() === now || newData.val() === data.val()"
+            },
+            "m": {
+              ".validate": "newData.isBoolean()"
+            },
+            "to": {
+              "$p": {
+                ".validate": "newData.hasChildren(['k', 'a', 'b', 'id', 'sdp'])",
+                "k": {
+                  ".validate": "newData.val() === 'offer' || newData.val() === 'answer'"
+                },
+                "a": {
+                  ".validate": "newData.isString() && newData.val().length <= 24"
+                },
+                "b": {
+                  ".validate": "newData.isString() && newData.val().length <= 24"
+                },
+                "id": {
+                  ".validate": "newData.isString() && newData.val().length <= 24"
+                },
+                "sdp": {
+                  ".validate": "newData.isString() && newData.val().length <= 16000"
+                },
+                "$x": {
+                  ".validate": false
+                }
+              }
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
         }
       }
     },
@@ -221,7 +276,7 @@
         "talk": {
           ".read": "auth != null && $p.length >= 20",
           "$c": {
-            ".write": "auth != null && ((!data.exists() && newData.exists() && auth.token.firebase.sign_in_provider !== 'anonymous' && newData.child('uid').val() === auth.uid && root.child('vitrin/' + $p).exists()) || (!newData.exists() && (data.child('uid').val() === auth.uid || root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists())))",
+            ".write": "(auth != null && ((!data.exists() && newData.exists() && auth.token.firebase.sign_in_provider !== 'anonymous' && newData.child('uid').val() === auth.uid && root.child('vitrin/' + $p).exists()) || (!newData.exists() && (data.child('uid').val() === auth.uid || root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists())))) || (auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true && !newData.exists())",
             ".validate": "$c.length <= 20 && newData.hasChildren(['uid', 'by', 'text', 't'])",
             "uid": {
               ".validate": "newData.isString()"
@@ -239,7 +294,8 @@
               "$u": {
                 ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && data.parent().parent().child('text').exists() && newData.val() === true",
                 ".validate": "newData.val() === true"
-              }
+              },
+              ".write": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true && !newData.exists()"
             },
             "$x": {
               ".validate": false
@@ -250,9 +306,11 @@
     },
     "vitrin": {
       ".read": "auth != null",
-      ".indexOn": ["t"],
+      ".indexOn": [
+        "t"
+      ],
       "$p": {
-        ".write": "auth != null && root.child('pubs/' + $p).exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists()",
+        ".write": "(auth != null && root.child('pubs/' + $p).exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists() && !root.child('yasak/' + $p).exists()) || (auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true && !newData.exists())",
         ".validate": "newData.hasChildren(['title', 'by', 'want', 't'])",
         "title": {
           ".validate": "newData.isString() && newData.val().length <= 60"
@@ -277,7 +335,7 @@
           ".validate": "newData.isNumber()"
         },
         "r": {
-          ".write": "auth != null && root.child('vitrin/' + $p + '/t').exists() && newData.val() === (data.exists() ? data.val() : 0) + 1 && !root.child('reports/' + $p + '/' + auth.uid).exists()",
+          ".write": "(auth != null && root.child('vitrin/' + $p + '/t').exists() && newData.val() === (data.exists() ? data.val() : 0) + 1 && !root.child('reports/' + $p + '/' + auth.uid).exists()) || (auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true && !newData.exists())",
           ".validate": "newData.isNumber()"
         },
         "$x": {
@@ -330,7 +388,37 @@
         ".validate": "$d.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)",
         "$e": {
           ".write": "newData.val() === (data.exists() ? data.val() : 0) + 1",
-          ".validate": "newData.isNumber() && $e.matches(/^(ilk|kurgu|sahne5|davet|katildi|topluluk|donus1|donus7|gun|oyna|bitir|aikopya|aiyanit|cikti)$/)"
+          ".validate": "newData.isNumber() && $e.matches(/^(ilk|kurgu|sahne5|davet|katildi|topluluk|donus1|donus7|gun|oyna|bitir|aikopya|aiyanit|cikti|ses|sesbag|sesyok|sayac)$/)"
+        }
+      }
+    },
+    "yasak": {
+      ".read": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true",
+      "$p": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true",
+        ".validate": "$p.length >= 20 && newData.val() === true"
+      }
+    },
+    "sikayet": {
+      ".read": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true",
+      "$p": {
+        "$c": {
+          ".write": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true && !newData.exists()",
+          "$u": {
+            ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('plays/' + $p + '/talk/' + $c + '/text').exists() && newData.val() === true",
+            ".validate": "newData.val() === true"
+          }
+        }
+      }
+    },
+    "hata": {
+      ".read": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true",
+      "$d": {
+        ".validate": "$d.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)",
+        "$e": {
+          ".write": "newData.val() === (data.exists() ? data.val() : 0) + 1",
+          ".validate": "newData.isNumber() && $e.matches(/^[a-z]{2,12}-[0-9]{1,4}$/)"
         }
       }
     }

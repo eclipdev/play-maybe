@@ -16,8 +16,8 @@
 <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="stil.css?v=6b1f62fd">
-<link rel="stylesheet" href="ekler.css?v=f65df4cf">
+<link rel="stylesheet" href="stil.css?v=297b8d12">
+<link rel="stylesheet" href="ekler.css?v=e8dc8206">
 </head>
 <body>
 
@@ -66,12 +66,16 @@
     <h1>Kullanım sayıları</h1>
     <div id="numBox"></div>
   </section>
+  <section id="p-bildirilen" hidden>
+    <h1>Bildirilenler</h1>
+    <div id="flagBox"></div>
+  </section>
   <p class="note">“Örnek ekip” kurguları ile Deniz ve Ece örnektir. <a href="gizlilik.html">Gizlilik ve topluluk kuralları</a></p>
 </main>
 
 <div id="editor" hidden>
   <div id="stage"><div id="world"><svg id="edges" aria-hidden="true"></svg><button class="cat" id="pascal" type="button" aria-label="Pascal'ı sev" title="Pascal"><canvas width="34" height="22"></canvas></button></div></div>
-  <div class="top"><button class="btn glass" type="button" id="back">Kurgularım</button><input id="title" class="glass" maxlength="60" aria-label="Kurgunun adı"><button class="btn glass" type="button" id="themeBtn" aria-haspopup="menu" aria-expanded="false"><i></i></button><span class="gap"></span><div id="people" aria-live="polite"></div><button class="btn glass" type="button" id="shareBtn">Paylaş</button></div>
+  <div class="top"><button class="btn glass" type="button" id="back">Kurgularım</button><input id="title" class="glass" maxlength="60" aria-label="Kurgunun adı"><button class="btn glass" type="button" id="themeBtn" aria-haspopup="menu" aria-expanded="false"><i></i></button><span class="gap"></span><div id="voice" role="group" aria-label="Sesli konuşma" hidden></div><div id="people" aria-live="polite"></div><button class="btn glass" type="button" id="shareBtn">Paylaş</button></div>
   <div id="net" class="glass" role="status" hidden>Bağlantı yok. Yazdıkların bu cihazda duruyor, bağlanınca gönderilecek.</div>
   <div id="themes" class="glass" role="menu" aria-label="Tema" inert></div>
   <div class="bar glass" id="bar"></div>
@@ -80,23 +84,27 @@
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 <div id="toast" role="status"><span id="toastText"></span><button type="button" id="toastBtn" hidden></button></div>
 
-<script src="ayar.js"></script>
-<script src="ortak.js"></script>
-<script src="kontrol.js"></script>
-<script src="temel.js"></script>
-<script src="yuzey.js"></script>
-<script src="kart.js"></script>
-<script src="uygulama.js"></script>
-<script src="birlikte.js"></script>
-<script src="hesap.js"></script>
-<script src="yapayzeka.js"></script>
-<script src="dallar.js"></script>
-<script src="yan.js"></script>
-<script src="topluluk.js"></script>
-<script src="paylas.js"></script>
-<script src="temalar.js"></script>
-<script src="ekip.js"></script>
-<script src="sayfalar.js"></script>
-<script src="acilis.js"></script>
+<script src="ayar.js?v=99f248e6"></script>
+<script src="ortak.js?v=6bbbd248"></script>
+<script src="kontrol.js?v=8894b103"></script>
+<script src="temel.js?v=42f72a45"></script>
+<script src="yuzey.js?v=8c90acc0"></script>
+<script src="kart.js?v=5909ab73"></script>
+<script src="uygulama.js?v=7178cc01"></script>
+<script src="birlikte.js?v=ec5ca720"></script>
+<script src="hesap.js?v=e3e59c2e"></script>
+<script src="yapayzeka.js?v=f9c5bb6b"></script>
+<script src="dallar.js?v=fab3fb8a"></script>
+<script src="yan.js?v=92165981"></script>
+<script src="topluluk.js?v=81b9ebf7"></script>
+<script src="paylas.js?v=ee7fbffe"></script>
+<script src="temalar.js?v=c67a58fc"></script>
+<script src="ekip.js?v=aa55e390"></script>
+<script src="sayac.js?v=e4475fcd"></script>
+<script src="ses.js?v=d7ef2a0b"></script>
+<script src="yeni.js?v=efa4191a"></script>
+<script src="yonetim.js?v=7a8d962b"></script>
+<script src="sayfalar.js?v=7f5f292c"></script>
+<script src="acilis.js?v=adf14fc9"></script>
 </body>
 </html>

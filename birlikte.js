@@ -11,6 +11,7 @@ function net(up) {
 }
 function faces() {
   $("#people").innerHTML = people
+    .filter(p => !Ses.has(p.uid))
     .slice(0, 4)
     .map(
       p =>
@@ -27,6 +28,8 @@ function link() {
     at,
     name: () => db.name || "Adsız",
     get: () => S,
+    writing: () => penAt(),
+    ses: t => Ses.update(t),
     base: f => {
       S.base = f;
       clearTimeout(sv);
@@ -48,6 +51,7 @@ function link() {
       if (S?.room !== id) return;
       net(up || gone);
       if (gone) {
+        Ses.stop(true);
         Ortak.leave();
         people = [];
         faces();
@@ -65,6 +69,7 @@ function link() {
           marks();
           relayout({ follow: true });
         }
+        Yeni.tell();
       }
       return true;
     },
@@ -79,7 +84,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     if (live())
       nap = setTimeout(() => {
-        if (live()) {
+        if (live() && !Ses.on) {
           Ortak.leave();
           slept = true;
         }
@@ -89,6 +94,44 @@ document.addEventListener("visibilitychange", () => {
     if (live()) link();
   }
 });
+/* Yazı kilidi: biri sahne metnini yazarken öbürleri aynı metne giremez, kimsenin cümlesi silinmez.
+   45 saniye tuşa basmayan kalemi bırakmış sayılır. */
+let pen = null,
+  penSaid = null,
+  penT = 0;
+const penAt = () => (pen && Date.now() - pen.t < 45000 ? pen.id : null);
+const writer = id => (penAt() === id ? null : people.find(p => p.w === id));
+function penTell() {
+  clearTimeout(penT);
+  penT = setTimeout(() => {
+    const p = penAt();
+    if (p === penSaid || !S || !S.room) return;
+    penSaid = p;
+    Ortak.here();
+  }, 120);
+}
+function penTouch(id) {
+  const was = penAt();
+  pen = { id, t: Date.now() };
+  if (was !== id) penTell();
+}
+$("#world").addEventListener("focusin", e => {
+  const t = e.target,
+    id = t.closest(".card")?.dataset.id;
+  if (play || t.tagName !== "TEXTAREA" || !t.classList.contains("text")) return;
+  const w = writer(id);
+  if (w) toast(`${w.name} bu metni yazıyor. Bitirince sana açılır.`);
+  else penTouch(id);
+});
+$("#world").addEventListener("focusout", e => {
+  if (!e.target.classList.contains("text")) return;
+  setTimeout(() => {
+    if (document.activeElement?.classList.contains("text")) return;
+    pen = null;
+    penTell();
+  }, 0);
+});
+setInterval(() => pen && !penAt() && penTell(), 5000);
 function repaint(k) {
   const c = cards.get(k),
     a = document.activeElement,
@@ -129,6 +172,7 @@ function applyRemote(f) {
   }
   if (play && !play.path.every(k => S.scenes[k])) {
     play.path = [S.start];
+    play.vals = [S.cs || 0];
     at = S.start;
     lost = true;
   }

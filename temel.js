@@ -123,6 +123,19 @@ const SEVEN = () => {
     1,
   );
   s.theme = "gece";
+  /* Örneğin parası sayılır: kumarhaneye giden yol tam 64.000 eder. */
+  s.cn = "Para";
+  s.cs = 10000;
+  const pay = (k, t, x) =>
+    Object.assign(
+      s.scenes[k].options.find(o => o.text === t),
+      x,
+    );
+  pay("b", "Para ver", { d: -2000 });
+  pay("e", "Slot oyna", { d: 56000 });
+  pay("g", "Tamir et", { d: 3000 });
+  pay("i", "Tamir et", { d: 3000 });
+  pay("h", "Parayı al, çık", { min: 64000 });
   return s;
 };
 const OTHERS = [

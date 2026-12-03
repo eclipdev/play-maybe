@@ -19,7 +19,7 @@ function grow(t) {
 }
 const PH = ["Örneğin: Kapıyı aç", "Örneğin: Geri dön", "Başka ne yapabilir?"];
 function optRow(o, i) {
-  return `<div class="opt${o.text.trim() ? "" : " blank"}" data-o="${o.id}"><textarea rows="1" maxlength="90" id="o-${o.id}" aria-label="${i + 1}. seçenek" placeholder="${PH[Math.min(i, 2)]}">${esc(o.text)}</textarea><button class="x" type="button" data-a="delopt" aria-label="Seçeneği sil">${X}</button><button class="btn${o.to ? "" : " new"}" type="button" data-a="go">${o.to ? "Aç" : "Devamını yaz"}</button></div>`;
+  return `<div class="opt${o.text.trim() ? "" : " blank"}" data-o="${o.id}"><textarea rows="1" maxlength="90" id="o-${o.id}" aria-label="${i + 1}. seçenek" placeholder="${PH[Math.min(i, 2)]}">${esc(o.text)}</textarea><button class="x" type="button" data-a="delopt" aria-label="Seçeneği sil">${X}</button><button class="btn${o.to ? "" : " new"}" type="button" data-a="go">${o.to ? "Aç" : "Devamını yaz"}</button>${cntRow(o)}</div>`;
 }
 function full(s) {
   if (play) return playCard(s);
@@ -37,18 +37,22 @@ function full(s) {
   }${history_(s)}</div>
   <div class="sug"></div>`;
 }
+const pickRow = (x, v, was) =>
+  `<button class="pick${was ? " was" : ""}" type="button" data-o="${x.id}" data-a="pick"${shut(x, v) ? " disabled" : ""}>${esc(x.text)}${shut(x, v) ? `<small>En az ${num(x.min)} ${esc(S.cn)} gerekiyor</small>` : ""}</button>`;
 function playCard(s) {
   const i = play.path.lastIndexOf(s.id),
     cur = s.id === at,
-    o = opts(s).filter(x => x.to && S.scenes[x.to] && S.scenes[x.to].text.trim());
+    o = opts(s).filter(x => x.to && S.scenes[x.to] && S.scenes[x.to].text.trim()),
+    v = valAt(i),
+    stuck = o.length > 0 && o.every(x => shut(x, v));
   const prev = i > 0 ? S.scenes[play.path[i - 1]]?.options.find(x => x.to === s.id) : null,
     next = i >= 0 ? play.path[i + 1] : null;
-  let h = `<span class="from">${esc(prev ? cut(prev.text, 50) : S.title || "Adsız kurgu")}</span><p class="text" tabindex="-1">${esc(s.text)}</p>`;
-  if (s.end || !o.length) {
+  let h = `<div class="head"><span class="from">${esc(prev ? cut(prev.text, 50) : S.title || "Adsız kurgu")}</span>${S.cn && i >= 0 ? `<span class="val">${esc(S.cn)} <b>${num(v)}</b></span>` : ""}</div><p class="text" tabindex="-1">${esc(s.text)}</p>`;
+  if (s.end || !o.length || stuck) {
     const n = ends(S);
-    h += `<p class="ask">${s.end ? "Oyun burada bitti." : "Bu yol henüz yazılmamış."}${n > 1 ? ` Bu kurguda ${n} son var.` : ""}</p><div class="endacts"><button class="btn main" type="button" data-a="reveal">Geçtiğim yolu gör</button><button class="btn" type="button" data-a="again">Baştan oyna</button>${endExtra(s)}${play.other ? `<button class="btn" type="button" data-a="fork">Kendi sürümünü yaz</button>` : ""}</div>`;
+    h += `${stuck ? `<div class="opts" style="margin-top:22px">${o.map(x => pickRow(x, v)).join("")}</div>` : ""}<p class="ask">${s.end ? "Oyun burada bitti." : stuck ? `${esc(S.cn)} hiçbir seçeneğe yetmiyor. Bu yol burada kapanıyor.` : "Bu yol henüz yazılmamış."}${n > 1 ? ` Bu kurguda ${n} son var.` : ""}</p><div class="endacts"><button class="btn main" type="button" data-a="reveal">Geçtiğim yolu gör</button><button class="btn" type="button" data-a="again">Baştan oyna</button>${endExtra(s)}${play.other ? `<button class="btn" type="button" data-a="fork">Kendi sürümünü yaz</button>` : ""}</div>`;
   } else
-    h += `<div class="opts" style="margin-top:22px">${o.map(x => `<button class="pick${next === x.to ? " was" : ""}" type="button" data-o="${x.id}" data-a="pick">${esc(x.text)}</button>`).join("")}${cur ? `<form class="mine"><input maxlength="90" id="m-${s.id}" aria-label="Sen ne yapardın?" placeholder="Ben olsam…" autocomplete="off"><button class="btn" type="submit">Gönder</button></form>` : ""}</div>`;
+    h += `<div class="opts" style="margin-top:22px">${o.map(x => pickRow(x, v, next === x.to)).join("")}${cur ? `<form class="mine"><input maxlength="90" id="m-${s.id}" aria-label="Sen ne yapardın?" placeholder="Ben olsam…" autocomplete="off"><button class="btn" type="submit">Gönder</button></form>` : ""}</div>`;
   return h;
 }
 function paint(id) {
@@ -102,8 +106,12 @@ function mark(id) {
     c.el.removeAttribute("role");
     c.el.removeAttribute("aria-label");
   }
-  const ps = play ? [] : people.filter(p => p.at === id).map(p => p.name);
-  c.here.textContent = ps.length ? ps.join(", ") + " burada" : "";
+  const ps = play ? [] : people.filter(p => p.at === id).map(p => p.name),
+    w = play ? null : writer(id),
+    ta = c.full.querySelector("textarea.text");
+  if (ta) ta.readOnly = !!w;
+  cl.toggle("locked", !!w);
+  c.here.textContent = w ? w.name + " yazıyor" : ps.length ? ps.join(", ") + " burada" : "";
   cl.toggle("busy", ps.length > 0);
   c.mini.innerHTML = `<span>${has ? esc(s.text) : "Boş sahne"}</span>${play ? "" : s.altOf ? `<i>${esc(s.by || "Başka dal")}${count(s.votes) ? `, ${count(s.votes)} oy` : ""}</i>` : s.ideas.length ? `<em>${s.ideas.length} fikir</em>` : ""}`;
 }

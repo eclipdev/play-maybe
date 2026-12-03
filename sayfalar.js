@@ -1,7 +1,14 @@
 "use strict";
 /* Sayfalar: Yaz, Kurgularım, Topluluk ve topluluktaki her kurgunun kendi sayfası.
    Adres: #yaz  #kurgular  #topluluk  #t=<kurgu>  #k=<kendi kurgun>  #b=<yazma linki>  #o=<oynama linki> */
-const PAGES = { yaz: "Yaz", kurgular: "Kurgularım", topluluk: "Topluluk", kurgu: "Topluluk", sayilar: "Sayılar" };
+const PAGES = {
+  yaz: "Yaz",
+  kurgular: "Kurgularım",
+  topluluk: "Topluluk",
+  kurgu: "Topluluk",
+  sayilar: "Sayılar",
+  bildirilen: "Bildirilenler",
+};
 let page = "yaz",
   postId = null,
   visit = 0;
@@ -18,7 +25,7 @@ function go(h) {
 
 /* Tek sayfayı gösterir; içerik yalnızca gösterilen sayfa için çizilir. */
 function showPage() {
-  for (const p of ["yaz", "kurgular", "topluluk", "kurgu", "sayilar"]) $("#p-" + p).hidden = p !== page;
+  for (const p of ["yaz", "kurgular", "topluluk", "kurgu", "sayilar", "bildirilen"]) $("#p-" + p).hidden = p !== page;
   document.querySelectorAll("#nav [data-p]").forEach(a => {
     const on = a.dataset.p === (page === "kurgu" ? "topluluk" : page);
     if (on) a.setAttribute("aria-current", "page");
@@ -29,6 +36,7 @@ function showPage() {
   else if (page === "topluluk") drawCommunity();
   else if (page === "kurgu") drawPost();
   else if (page === "sayilar") drawNums();
+  else if (page === "bildirilen") drawFlags();
 }
 function drawLast() {
   const s = [...db.mine].sort((a, b) => (b.m || 0) - (a.m || 0))[0],
@@ -213,7 +221,7 @@ $("#showMine").onclick = () => {
 async function getPost(id) {
   let p = posts.find(x => x.pub === id) || SAMPLE.find(x => x.pub === id);
   if (!p) {
-    posts = await Meydan.posts();
+    posts = await Meydan.posts(isAdmin());
     p = posts.find(x => x.pub === id);
   }
   return p || null;
@@ -233,7 +241,7 @@ async function drawPost() {
     box.innerHTML = `<h1>Bu kurgu toplulukta değil</h1><p class="sub">Yazarı kaldırmış ya da linki eksik olabilir.</p>`;
     return;
   }
-  const own = db.mine.find(s => s.post && (Ortak.var ? s.pub : s.id) === id),
+  const own = db.mine.find(s => (Ortak.var ? s.pub === id : s.post && s.id === id)),
     w = wantOf(p);
   document.title = `${p.title} | Play Maybe`;
   box.innerHTML = `<h1>${esc(p.title)}</h1><p class="sub">Yazan: ${esc(p.by || "Adsız")}</p><p class="line">${esc(p.line || "")}</p>
@@ -301,6 +309,12 @@ async function drawPost() {
         talk.list = l;
         talk.me = me;
         drawTalk(p, own);
+        if (own)
+          Yeni.mark(
+            own,
+            "talk",
+            l.map(c => c.id),
+          );
       }
     } catch (e) {
       if (same()) {
@@ -344,6 +358,7 @@ function drawTalk(p, own) {
       try {
         const c = await Meydan.comment(p.pub, { by: db.name, text: v });
         (talk.list = talk.list || []).unshift(c);
+        if (own) Yeni.mark(own, "talk", [c.id]);
         drawTalk(p, own);
       } catch (x) {
         b.disabled = false;

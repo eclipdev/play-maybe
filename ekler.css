@@ -1086,3 +1086,210 @@ button.post {
   border-top: 1px solid var(--ring);
   padding-block: 11px;
 }
+
+/* ---------- Sesli konuşma ---------- */
+#voice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  margin-right: 6px;
+}
+#voice svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+#voice .btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+#voice.in {
+  background: var(--bar);
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+  padding: 4px 4px 4px 12px;
+}
+#voice.in .btn {
+  min-height: 34px;
+  background: transparent;
+  padding: 0 10px;
+  border-radius: 8px;
+}
+#voice .ic {
+  width: 38px;
+  justify-content: center;
+}
+#voice .ic[aria-pressed="true"] {
+  background: var(--err);
+  color: var(--card);
+}
+.vf {
+  display: flex;
+  gap: 5px;
+}
+.vf span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 13px;
+  font-weight: 600;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    box-shadow 140ms ease,
+    opacity 160ms ease;
+}
+.vf .say {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 4.5px var(--ink);
+}
+.vf .mut {
+  background: var(--fill2);
+  color: var(--soft);
+}
+.vf .off {
+  opacity: 0.45;
+}
+@media (max-width: 760px) {
+  #voice {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 60px);
+    left: max(12px, env(safe-area-inset-left, 0px));
+  }
+  #voice.in {
+    max-width: calc(100vw - 24px);
+  }
+  #voice .btn {
+    min-height: 40px;
+  }
+  #voice.in .btn {
+    min-height: 36px;
+  }
+}
+@media (max-width: 420px) {
+  .vf span {
+    width: 27px;
+    height: 27px;
+  }
+  #voice.in {
+    gap: 2px;
+    padding-left: 9px;
+  }
+}
+
+/* ---------- Sayaç, yazı kilidi, yeni işaretleri, inceleme ---------- */
+.opt {
+  flex-wrap: wrap;
+}
+.opt textarea {
+  flex: 1 1 120px;
+}
+.cnt {
+  flex-basis: 100%;
+  text-align: left;
+  font-size: 14px;
+  color: var(--soft);
+  min-height: 30px;
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 3px;
+}
+.opt.blank .cnt {
+  display: none;
+}
+.val {
+  flex: none;
+  font-size: 14px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.val b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.pick small {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--soft);
+}
+.pick:disabled {
+  cursor: default;
+  color: var(--soft);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--fill2);
+  transform: none;
+}
+.cor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+dialog .fl + .field,
+.cor .field {
+  margin-top: 0;
+}
+.locked textarea.text {
+  color: var(--soft);
+}
+#nav .n,
+#shareBtn .n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  margin-left: 4px;
+  border-radius: 99px;
+  background: var(--sun);
+  color: var(--on-sun);
+  font-size: 13px;
+  font-weight: 600;
+}
+#nav nav a[data-p="kurgular"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.row em {
+  display: block;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 500;
+}
+.row em::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sun);
+  margin-right: 7px;
+  box-shadow: 0 0 0 1px var(--ring);
+}
+.flags li {
+  border-top: 1px solid var(--ring);
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+.flags small {
+  color: var(--soft);
+  font-size: 14px;
+}
+.flags .dacts {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-top: 10px;
+}
+.flags .btn {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}

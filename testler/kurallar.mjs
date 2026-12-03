@@ -135,7 +135,7 @@ check("ikinci bildirim sayilmaz", await call(X, "PUT", `vitrin/${P}/r`, { ".sv":
 check("yabanci vitrinden kaldiramaz", await call(X, "DELETE", "vitrin/" + P), false);
 check("uye vitrinden kaldirir", await call(B, "DELETE", "vitrin/" + P), true);
 // Hesap: Google ile giren yalnızca kendi kurgularına ulaşır
-const google = async sub => {
+const google = async (sub, email = sub + "@ornek.test") => {
   const j = await (
     await fetch(AUTH.replace("signUp", "signInWithIdp"), {
       method: "POST",
@@ -144,8 +144,7 @@ const google = async sub => {
         requestUri: "http://localhost",
         returnSecureToken: true,
         postBody:
-          "providerId=google.com&id_token=" +
-          encodeURIComponent(JSON.stringify({ sub, email: sub + "@ornek.test", email_verified: true })),
+          "providerId=google.com&id_token=" + encodeURIComponent(JSON.stringify({ sub, email, email_verified: true })),
       }),
     })
   ).json();
@@ -224,6 +223,64 @@ check(
 check("silinen odaya yazilamaz", await call(A, "PUT", K + "/scenes/a/text", "Hayalet"), false);
 check("sahipsiz eski odaya uye sahip olur", await call(A, "PUT", `rooms/${R}/owner`, A.uid), true);
 check("sahipli odaya ikinci sahip olunmaz", await call(B, "PUT", `rooms/${R}/owner`, B.uid), false);
+// Sesli konusma: yalnizca uye, yalnizca kendi adina
+const SES = `rooms/${R}/ses/`,
+  ses = { n: "abc", t: { ".sv": "timestamp" }, m: false };
+check("uye konusmaya katilir", await call(A, "PUT", SES + A.uid, ses), true);
+check("baskasi adina konusulmaz", await call(A, "PUT", SES + B.uid, ses), false);
+check("uye olmayan konusamaz", await call(X, "PUT", SES + X.uid, ses), false);
+const teklif = { k: "offer", a: "abc", b: "def", id: "1", sdp: "v=0" };
+check("baglanti teklifi", await call(A, "PUT", `${SES}${A.uid}/to/${B.uid}`, teklif), true);
+check("bozuk teklif reddedilir", await call(A, "PUT", `${SES}${A.uid}/to/${B.uid}`, { ...teklif, k: "virus" }), false);
+check(
+  "dev teklif reddedilir",
+  await call(A, "PUT", `${SES}${A.uid}/to/${B.uid}`, { ...teklif, sdp: "x".repeat(16001) }),
+  false,
+);
+check("konusmadan cikar", await call(A, "DELETE", SES + A.uid), true);
+// Sayac ve yazi kilidi alanlari
+check(
+  "kurgu sayaci",
+  await call(A, "PATCH", "rooms/" + R, {
+    cn: "Para",
+    cs: 10,
+    "scenes/a/options/o1/d": -5,
+    "scenes/a/options/o1/min": 3,
+  }),
+  true,
+);
+check("sayac sayi olmali", await call(A, "PUT", `rooms/${R}/scenes/a/options/o1/min`, "cok"), false);
+check(
+  "yaziyor bilgisi",
+  await call(A, "PUT", `rooms/${R}/here/${A.uid}`, { name: "Ada", at: "a", w: "a", t: { ".sv": "timestamp" } }),
+  true,
+);
+// Inceleme: yalnizca Eclip hesabi
+const E = await google("eclip", "eclipsoftware.dev@gmail.com");
+await call(H, "PUT", T + "c9", yorum(H));
+check("yorum sikayeti", await call(G, "PUT", `sikayet/${P}/c9/${G.uid}`, true), true);
+check("anonim sikayet edemez", await call(X, "PUT", `sikayet/${P}/c9/${X.uid}`, true), false);
+check("sikayetleri baskasi okuyamaz", await call(G, "GET", "sikayet"), false);
+check("sikayetleri yonetici okur", await call(E, "GET", "sikayet"), true);
+check("yonetici yorumu siler", await call(E, "PATCH", "", { [T + "c9"]: null, [`sikayet/${P}/c9`]: null }), true);
+check("yonetici yorum degistiremez", await call(E, "PUT", T + "c9", yorum(H)), false);
+await call(G, "PUT", `vitrin/${P}/r`, { ".sv": { increment: 1 } });
+check("baskasi bildirimi sifirlayamaz", await call(G, "DELETE", `vitrin/${P}/r`), false);
+check("yonetici bildirimi sifirlar", await call(E, "DELETE", `vitrin/${P}/r`), true);
+check("baskasi yasaklayamaz", await call(G, "PUT", "yasak/" + P, true), false);
+check("yonetici kaldirir", await call(E, "PATCH", "", { ["yasak/" + P]: true, ["vitrin/" + P]: null }), true);
+check("kaldirilan yeniden yayinlanamaz", await call(A, "PATCH", "vitrin/" + P, post), false);
+check("yonetici yeniden izin verir", await call(E, "DELETE", "yasak/" + P), true);
+check("izin verilince yayinlanir", await call(A, "PATCH", "vitrin/" + P, post), true);
+check("hata sayaci", await call(null, "PUT", "hata/2026-12-03/kart-120", { ".sv": { increment: 1 } }), true);
+check(
+  "hata metni yazilamaz",
+  await call(null, "PUT", "hata/2026-12-03/gizli metin", { ".sv": { increment: 1 } }),
+  false,
+);
+check("hatalari baskasi okuyamaz", await call(G, "GET", "hata"), false);
+check("hatalari yonetici okur", await call(E, "GET", "hata"), true);
+check("sayilari yonetici okur", await call(E, "GET", "stat"), true);
 // Sayaclar
 const D = "stat/2026-12-03/";
 check("sayac kimliksiz artar", await call(null, "PUT", D + "gun", { ".sv": { increment: 1 } }), true);

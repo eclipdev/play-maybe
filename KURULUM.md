@@ -27,13 +27,35 @@ Alındıktan sonra alan adı panelinde şu kayıtlar eklenir:
 
 Ardından GitHub'da **Settings → Pages → Custom domain** kutusuna `playmaybe.com` yazılır ve **Enforce HTTPS** açılır.
 
+## Sesli konuşma
+
+Ses tarayıcılar arasında doğrudan gider, sunucu ücreti yoktur. Bazı ağlarda (özellikle iki taraf da mobil internetteyse) doğrudan bağlantı kurulamaz. `#sayilar` sayfasındaki ses bağlantısı kurulamayanlar çoğalırsa aktarma sunucusu (TURN) gerekir. Alınınca `ayar.js` içine `ice` listesi eklenir:
+
+```js
+ice: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "turn:...", username: "...", credential: "..." }]
+```
+
+Bu dosya herkese açıktır. Kalıcı bir TURN şifresi yazma, süreli şifre veren bir hizmet seç.
+
+## Kod nerede?
+
+| Dosya | İşi |
+|---|---|
+| `temel.js`, `uygulama.js`, `kart.js`, `yuzey.js` | Kurgu verisi, sahne kartları, ağaç ve oynama |
+| `ortak.js` | Firebase ile konuşan tek dosya |
+| `birlikte.js`, `ekip.js`, `ses.js` | Ortak yazma, yazı kilidi, ekip, sesli konuşma |
+| `kontrol.js`, `sayac.js` | Kontrol listesi, dışa aktarma, sayaç ve koşullar |
+| `topluluk.js`, `paylas.js`, `sayfalar.js`, `yeni.js` | Topluluk, paylaşma, sayfalar, yeni işaretleri |
+| `hesap.js`, `yonetim.js` | Giriş, hesap silme, inceleme ve sayılar |
+
 ## Yapay zekâ
 
 Web sürümünde sunucu ve ücret yoktur. Uygulama talimatı hazırlar, kullanıcı kendi aracına (ChatGPT, Claude, Gemini) yapıştırır ve yanıtı geri getirir. Claude içinde açılan örnek sürümde yapay zekâ doğrudan çalışır.
 
 ## Topluluk bakımı
 
-- Üç kişinin bildirdiği kurgu listeden düşer. Firebase konsolundaki `vitrin` bölümüne haftada bir bak, uygunsuz olanı sil.
+- `eclipsoftware.dev@gmail.com` hesabıyla girince hesap menüsünde **Bildirilenler** çıkar. Haftada bir bak: **Sorun yok** bildirimi sıfırlar, **Topluluktan kaldır** kurguyu listeden siler ve yeniden yayınlanmasını engeller, **Yorumu sil** yorumu siler. Üç bildirim alan kurgu sen bakmadan da listeden düşer.
+- Kullanım sayıları ve hata sayıları `#sayilar` sayfasında. Hata satırı `dosya-satır` biçimindedir, yazılan metin hiç gönderilmez.
 - Katılma istekleri iletişim bilgisi içerir. Yalnızca kurgunun ekibi görür. Gizlilik metni `gizlilik.html` dosyasında, yayından önce bir yetişkine ya da hukuktan anlayan birine okut.
 
 ## Bilgisayarda deneme
@@ -48,7 +70,7 @@ npx.cmd firebase-tools@13.35.1 emulators:start --project demo-playmaybe --only a
 python -m http.server 5231 --bind 127.0.0.1
 ```
 
-`http://localhost:5231` ve `http://127.0.0.1:5231` iki ayrı kişi gibi davranır. Testler:
+`http://localhost:5231` ve `http://127.0.0.1:5231` iki ayrı kişi gibi davranır. Testler (ikincisi ve üçüncüsü benzetici açıkken):
 
 ```powershell
 node testler/kontrol.mjs
@@ -57,5 +79,11 @@ node testler/kontrol.mjs
 ```powershell
 node testler/kurallar.mjs
 ```
+
+```powershell
+node testler/akis.mjs
+```
+
+Sonuncusu görünmez tarayıcıda dört kişiyle yazar, konuşur, oynar, yorum yapar ve inceler. Her yayından önce çalıştır.
 
 Tek dosyalık örnek sürüm `python tek-dosya.py ../playmaybe.html` ile üretilir.
