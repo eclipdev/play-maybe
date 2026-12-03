@@ -7,8 +7,8 @@
 <link rel="icon" href="pascal.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="stil.css?v=297b8d12">
-<link rel="stylesheet" href="ekler.css?v=e8dc8206">
+<link rel="stylesheet" href="stil.css?v=a4b3bde2">
+<link rel="stylesheet" href="ekler.css?v=f56d7ea8">
 <style>
 main{max-width:620px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:36px 0 8px}
@@ -23,7 +23,7 @@ a{color:inherit;text-underline-offset:3px}
 <main>
   <a class="brand" href="./"><img src="pascal.svg" width="26" height="26" alt="">Play Maybe</a>
   <h1>Gizlilik ve topluluk kuralları</h1>
-  <p class="sub">Son güncelleme: 3 Aralık 2026. Play Maybe, Eclip tarafından geliştirilir.</p>
+  <p class="sub">Son güncelleme: 4 Aralık 2026. Play Maybe, Eclip tarafından geliştirilir.</p>
 
   <h2>Giriş yapmak zorunda değilsin</h2>
   <p>Girmeden de yazabilir ve oynayabilirsin. Ortak yazma ve topluluk için tarayıcına kendiliğinden anonim bir kimlik verilir. Reklam ve takip aracı kullanmıyoruz. Yalnızca “bugün kaç kişi geldi, kaç kurguya başlandı” gibi günlük toplamları sayarız. Bu sayaçlara kim olduğun, ne yazdığın ya da cihaz bilgin kaydedilmez. Sitede bir hata olursa yalnızca hatanın hangi dosyanın hangi satırında çıktığı sayılır.</p>
@@ -40,6 +40,22 @@ a{color:inherit;text-underline-offset:3px}
   </ul>
   <p>Sunucu olarak Google Firebase kullanıyoruz, veriler Avrupa'daki veri merkezinde tutulur. Yazı tipleri de Google'dan yüklenir.</p>
 
+  <h2>Ekipler</h2>
+  <ul>
+    <li>Ekibin adı, üyelerin adları, ekibe eklenen kurguların adları ve ekip sohbeti sunucuda tutulur. Bunları ekip üyeleri ve davet linkini bilenler görür.</li>
+    <li>Davet linkini bilen herkes ekibe katılabilir. Linki yalnızca tanıdığın kişilere gönder. Ekibin sahibi yeni girişleri kapatabilir ve üye çıkarabilir. Girişler kapalıyken ekibi yalnızca üyeler görür.</li>
+    <li>Bir kurguyu ekibe eklersen bütün üyeler onu açıp değiştirebilir.</li>
+    <li>Ekipten ayrılınca ekip listenden çıkar, yazdığın mesajlar ekipte kalır. Ekibin sahibi ayrılırsa sahiplik bir üyeye geçer. Son üye de ayrılırsa ekip silinir.</li>
+  </ul>
+
+  <h2>Yazılı sohbet</h2>
+  <ul>
+    <li>Kurgu sohbetini yazma linkini bilenler, ekip sohbetini ekibin davet linkini bilenler görür. Girişler kapalıysa yalnızca üyeler görür. Yalnızca oynama linkiyle gelenler sohbeti göremez. Mesajın yazdığın ad ve gönderme saatiyle birlikte sunucuda durur.</li>
+    <li>Her sohbette son 300 mesaj tutulur, daha eskiler silinir.</li>
+    <li>Kendi mesajını istediğin zaman silebilirsin. Kurgunun ve ekibin sahibi herkesin mesajını silebilir.</li>
+    <li>Mesajlar sunucuda uçtan uca şifreli değildir. Şifre, adres ve telefon numarası yazma.</li>
+  </ul>
+
   <h2>Sesli konuşma</h2>
   <ul>
     <li>Mikrofonun yalnızca sen <b>Sesli konuş</b> ya da <b>Konuşmaya katıl</b> dediğinde açılır. Ayrılınca, kurgudan çıkınca ya da sayfayı kapatınca kapanır.</li>
@@ -52,14 +68,14 @@ a{color:inherit;text-underline-offset:3px}
   <p>Bu sitede yapay zekâya kendiliğinden bir şey gönderilmez. “Kopyala” düğmesi kurgunu bir talimatla birlikte kopyalar. Onu bir araca yapıştırırsan o aracın gizlilik kuralları geçerli olur.</p>
 
   <h2>Silme</h2>
-  <p>Sağ üstteki hesap menüsünde <b>Hesabımı sil</b> düğmesi vardır. Hesabın, hesabına kayıtlı kurgular ve topluluğa açtıkların silinir. Birlikte yazdığın kurgular ekibinde kalır, sahibi sensen sahiplik ekipten birine geçer. Başkalarının kurgularına yazdığın yorumlar da kalır. Kalmasını istemiyorsan hesabını silmeden önce yorumlarını sil.</p>
+  <p>Sağ üstteki hesap menüsünde <b>Hesabımı sil</b> düğmesi vardır. Hesabın, hesabına kayıtlı kurgular ve topluluğa açtıkların silinir. Birlikte yazdığın kurgular ekibinde kalır, sahibi sensen sahiplik ekipten birine geçer. Başkalarının kurgularına yazdığın yorumlar ve sohbet mesajların da kalır. Kalmasını istemiyorsan hesabını silmeden önce onları sil.</p>
   <p>Bir kurguyu <b>Paylaş</b> bölümünden topluluktan kaldırabilirsin. Sahibi olduğun ortak bir kurguyu aynı yerden herkes için silebilirsin. Sahibi olmadığın bir kurgudaki yazının ya da gönderdiğin isteğin silinmesi için <a href="mailto:eclipsoftware.dev@gmail.com">eclipsoftware.dev@gmail.com</a> adresine kurgunun adını ve linkini yaz.</p>
 
   <h2>Topluluk kuralları</h2>
   <ul>
     <li>Topluluk 13 yaş ve üstü içindir.</li>
     <li>Yalnızca kendi yazdığın ya da paylaşma iznin olan kurguyu yayınla.</li>
-    <li>Hakaret, nefret söylemi, cinsel içerik ve gerçek kişileri hedef alan metin yazma.</li>
+    <li>Hakaret, nefret söylemi, cinsel içerik ve gerçek kişileri hedef alan metin yazma. Bu kural sohbetlerde de geçerlidir.</li>
     <li>Ev adresi, telefon numarası ve okul bilgisi paylaşma. Tanımadığın biriyle yalnız buluşma.</li>
     <li>Kurala uymayan kurguyu oyun sonundaki <b>Bildir</b> düğmesiyle bildir. Üç bildirim alan kurgu listeden düşer, ardından inceleriz.</li>
     <li>Uygunsuz bir yorumu altındaki <b>Bildir</b> düğmesiyle bildir. Bildirmek için giriş yapmış olman gerekir.</li>

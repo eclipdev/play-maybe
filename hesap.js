@@ -15,14 +15,14 @@ const Hesap = (() => {
   const pack = s =>
     JSON.stringify(
       s.room
-        ? { id: s.id, title: s.title, room: s.room, pub: s.pub, post: s.post, m: s.m }
+        ? { id: s.id, title: s.title, room: s.room, pub: s.pub, post: s.post, team: s.team, m: s.m }
         : { ...s, base: undefined, sm: undefined, ok: undefined },
     );
 
   async function unpack(text, id) {
     const j = JSON.parse(text);
     if (!j.room) return tidy({ ...j, id });
-    await Ortak.join2(j, db.name).catch(() => {});
+    await Ortak.join2("rooms/" + j.room, db.name).catch(() => {});
     const s = await Ortak.fetchRoom(j.room);
     if (!s) return null;
     return tidy({ ...s, id, post: j.post, m: j.m, base: toFlat(s) });
@@ -34,6 +34,7 @@ const Hesap = (() => {
       await C.drop(id, Date.now());
       delete db.gone[id];
     }
+    await Ekip.sync();
     const idx = await C.index();
     let changed = false;
     const put = async s => {
@@ -83,7 +84,7 @@ const Hesap = (() => {
           title: cut(now.title || "Adsız kurgu", 42) + ", bu cihazdaki",
           m: Date.now(),
         };
-        for (const k of ["sm", "ok", "room", "pub", "base", "post"]) delete copy[k];
+        for (const k of ["sm", "ok", "room", "pub", "base", "post", "team"]) delete copy[k];
         db.mine.push(copy);
         await put(copy);
         toast("Bir kurgu iki cihazda birden değişmiş. İki hali de listende.");
@@ -149,7 +150,7 @@ const Hesap = (() => {
     btn.hidden = !Ortak.canGoogle && !u;
     btn.classList.toggle("in", !!u);
     const name = u && (db.name || u.name || u.email || "?");
-    btn.textContent = u ? [...name][0].toLocaleUpperCase("tr") : "Giriş yap";
+    btn.innerHTML = u ? `<span class="av">${first(name)}</span><span class="an">${esc(name)}</span>` : "Giriş yap";
     btn.setAttribute("aria-label", u ? "Hesap: " + name : "Giriş yap");
     hint.hidden = !Ortak.canGoogle || !!u;
     if (!hint.hidden && !hint.firstChild)
@@ -176,7 +177,8 @@ const Hesap = (() => {
         state = "Eşitleniyor…";
         draw();
         db.me = await Ortak.cloud.me(db.me).catch(() => db.me);
-        for (const s of db.mine) if (s.room) await Ortak.carry(s, db.name).catch(() => {});
+        for (const s of db.mine) if (s.room) await Ortak.carry("rooms/" + s.room, db.name).catch(() => {});
+        await Ekip.carry();
         saveNow();
         await sync();
         toast(`Hoş geldin${db.name ? ", " + db.name : ""}. Kurguların hesabında.`);
@@ -225,6 +227,7 @@ const Hesap = (() => {
     db.gone = {};
     db.posts = {};
     db.ideas = {};
+    Ekip.clear();
     sweep();
     saveNow();
     home();
@@ -247,7 +250,7 @@ const Hesap = (() => {
   function remove() {
     confirm_(
       "Hesabın silinsin mi?",
-      "Hesabın, yalnızca senin yazdığın kurgular ve toplulukta açtıkların kalıcı olarak silinir. Birlikte yazdıkların ekibinde, yorumların yazdığın kurgularda kalır. Bu işlem geri alınamaz. Emin olmak için Google hesabını bir kez daha seçeceksin.",
+      "Hesabın, yalnızca senin yazdığın kurgular ve toplulukta açtıkların kalıcı olarak silinir. Birlikte yazdıkların ve mesajların ekibinde, yorumların yazdığın kurgularda kalır. Bu işlem geri alınamaz. Emin olmak için Google hesabını bir kez daha seçeceksin.",
       "Kalıcı olarak sil",
       async () => {
         while (busy) await new Promise(r => setTimeout(r, 200));
@@ -257,6 +260,7 @@ const Hesap = (() => {
             if (s.post) await Ortak.unpost(s.pub).catch(() => {});
             await Ortak.quit(s);
           }
+        await Ekip.leaveAll();
         await Ortak.cloud.wipe();
         await Ortak.deleteAccount();
         state = "";

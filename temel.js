@@ -7,6 +7,13 @@ const esc = s =>
     c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 const clone = o => JSON.parse(JSON.stringify(o));
+/* Simgeler index.html içindeki çizimlerden gelir. */
+const ico = n => `<svg class="ik" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+/* Her kişinin ve ekibin rengi kimliğinden gelir, herkeste aynı görünür. */
+const TONES = ["#3f6fb5", "#7b55b3", "#a8487a", "#a5582a", "#2b7a69", "#5f6b2a", "#96433f", "#436079"];
+const tone = u => TONES[[...String(u)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % TONES.length];
+const first = n => esc([...String(n || "")][0]?.toLocaleUpperCase("tr") || "?");
+const avatar = (u, n, c = "") => `<span class="av ${c}" style="--p:${tone(u)}" aria-hidden="true">${first(n)}</span>`;
 const uid = () => "k" + Math.random().toString(36).slice(2, 9);
 const cut = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
 const X =
@@ -39,7 +46,7 @@ const SEVEN = () => {
         ["Para ver", "c"],
         ["Verme", "d"],
       ],
-      [["Dükkânda iş teklif ederdim", "Deniz", 2]],
+      [["Dükkânda iş teklif ederdim", "Örnek oyuncu", 2]],
     ],
     c: [
       "3. gün. Jamal dükkânın kapısında. “Bomba gibiyim. Biraz takılalım mı?”",
@@ -76,7 +83,7 @@ const SEVEN = () => {
         ["Tamir et", "k"],
         ["Gizlice mining yükle", "l"],
       ],
-      [["Müşteriye borcumu anlatırdım", "Ece"]],
+      [["Müşteriye borcumu anlatırdım", "Örnek oyuncu"]],
     ],
     i: [
       "5. gün. Bir müşteri bilgisayarını bırakıyor. Jamal'dan hâlâ ses yok.",
@@ -108,7 +115,7 @@ const SEVEN = () => {
     });
   dal(
     "f2",
-    "Deniz",
+    "Örnek yazar",
     "4. gün. Teyzenin radyosunun içinden eşinin yazdığı mektuplar çıkıyor.",
     "Radyo sökülürken mektup parçaları bulunur, oyuncu onları sıraya dizer.",
     ["Mektupları oku", "Olduğu gibi geri ver"],
@@ -116,7 +123,7 @@ const SEVEN = () => {
   );
   dal(
     "f3",
-    "Ece",
+    "Örnek yazar",
     "4. gün. Teyze radyoyu bırakıyor ve gidiyor. Radyo geceleri kendi kendine açılıyor.",
     "",
     ["Frekansı takip et", "Fişini çek"],
@@ -138,68 +145,6 @@ const SEVEN = () => {
   pay("h", "Parayı al, çık", { min: 64000 });
   return s;
 };
-const OTHERS = [
-  make("vapur", "Son Vapur", {
-    a: [
-      "Fırtına geliyor. Adadan kalkan son vapurda tek bilet kaldı. Arkanda bir çocuk bekliyor.",
-      [
-        ["Bileti al", "b"],
-        ["Bileti çocuğa ver", "c"],
-      ],
-    ],
-    b: [
-      "Çocuk sana bakıyor. Vapur düdük çalıyor.",
-      [
-        ["Bin", "d"],
-        ["Onu paltonun altında sakla", "e"],
-      ],
-    ],
-    c: [
-      "Çocuk biniyor. Çay ocağının sahibi sana el sallıyor: “Gel, ısın.”",
-      [
-        ["İçeri gir", "f"],
-        ["Kayıkla peşlerinden git", "g"],
-      ],
-    ],
-    d: ["Karşıya geçtin. Yanındaki koltuk boş.", "son"],
-    e: ["Kaptan ikinizi de görüyor. Bir şey söylemeden kapıyı kapatıyor. Karşı kıyıda çocuk elini bırakmıyor.", "son"],
-    f: ["Çay ocağının ışığı sabaha kadar yanıyor. Adayı ilk kez seviyorsun.", "son"],
-    g: ["Dalga kayığı çeviriyor. Vapurdan atılan halatı çocuk tutuyor.", "son"],
-  }),
-  make("frekans", "Kayıp Frekans", {
-    a: [
-      "Gece radyosunda canlı yayındasın. Arayan ses, üç yıl önce kaybolan ablana benziyor.",
-      [
-        ["Yayında konuş", "b"],
-        ["Reklama gir", "c"],
-      ],
-    ],
-    b: [
-      "“Beni hatırladın mı?” diyor. Bütün şehir dinliyor. Müdür yayını kesmeni istiyor.",
-      [
-        ["Yayını kes", "d"],
-        ["Nerede olduğunu sor", "e"],
-      ],
-    ],
-    c: [
-      "Reklam dönüyor ama hat hâlâ açık. Ses fısıldıyor: “Arşivdeki kasete bak.”",
-      [
-        ["Arşive in", "e"],
-        ["Telefonu kapat", "d"],
-      ],
-    ],
-    d: ["Işık sönüyor. Telefon bir daha çalmıyor.", "son"],
-    e: [
-      "Sinyal binanın içinden geliyor. Verici kulesinin kapısı aralık.",
-      [
-        ["Kuleye çık", "f"],
-        ["Polisi ara", "g"],
-      ],
-    ],
-    f: ["Kulede bir ahize sallanıyor. “Geç kaldın” diyor, gülerek.", "son"],
-    g: ["Sabah kulede kimse bulunmuyor. Bantta yalnızca senin sesin var.", "son"],
-  }),
-];
 const STARTERS = [
   "Bir kasabada herkes aynı rüyayı görüyor, sen hariç.",
   "Okulun bodrumunda, haritada olmayan bir kapı buluyorsun.",
@@ -230,6 +175,8 @@ db.mine.forEach(tidy);
         .join(),
     e = t(SEVEN());
   for (const s of db.mine) if (!s.m && (s.id !== "yedigun" || s.room || t(s) !== e)) s.m = Date.now();
+  /* Dokunulmamış örnek her zaman güncel halinden açılır. */
+  db.mine = db.mine.map(s => (s.id === "yedigun" && !s.m ? SEVEN() : s));
 }
 let sv = 0,
   S = null;
@@ -282,6 +229,7 @@ const save = () => {
     S.m = Date.now();
     Hesap.later();
     if (S.room) Ortak.push();
+    if (S.team) Ekip.touch(S);
   }
 };
 addEventListener("pagehide", saveNow);

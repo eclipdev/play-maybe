@@ -9,7 +9,17 @@ const remember = () => {
 };
 function swap(f) {
   const i = db.mine.indexOf(S);
-  S = fromFlat(f, { id: S.id, room: S.room, pub: S.pub, base: S.base, post: S.post, m: S.m, sm: S.sm, ok: S.ok });
+  S = fromFlat(f, {
+    id: S.id,
+    room: S.room,
+    pub: S.pub,
+    base: S.base,
+    post: S.post,
+    team: S.team,
+    m: S.m,
+    sm: S.sm,
+    ok: S.ok,
+  });
   if (i >= 0) db.mine[i] = S;
   applyTheme();
 }
@@ -251,7 +261,7 @@ $("#bar").onclick = e => {
   else if (b === "cancel") {
     linking = null;
     zoom(false);
-  } else if (b === "kontrol" || b === "plan") openSheet(sheet.tab === b ? null : b);
+  } else if (b === "kontrol" || b === "plan" || b === "sohbet") openSheet(sheet.tab === b ? null : b);
   else if (b === "play") {
     if (!S.scenes[S.start].text.trim()) {
       toast("Önce ilk sahneyi yaz.");
@@ -285,7 +295,7 @@ function startPlay() {
 function fork() {
   const s = clone(S);
   s.id = uid();
-  for (const k of ["room", "pub", "base", "post", "m", "sm", "ok"]) delete s[k];
+  for (const k of ["room", "pub", "base", "post", "team", "m", "sm", "ok"]) delete s[k];
   s.m = Date.now();
   s.title = cut(S.title, 40) + ", benim sürümüm";
   db.mine.unshift(s);
@@ -432,7 +442,7 @@ addEventListener("resize", () => {
 function info(s) {
   const n = Kontrol.main(s).length,
     e = ends(s);
-  return `${n} sahne${e ? `, ${e} son` : ""}${s.room ? ", ortak" : ""}${s.post ? ", toplulukta" : ""}`;
+  return `${n} sahne${e ? `, ${e} son` : ""}${s.team && Ekip.has(s.team) ? `, ${esc(Ekip.name(s.team))}` : s.room ? ", ortak" : ""}${s.post ? ", toplulukta" : ""}`;
 }
 function wipe() {
   cancelAnimationFrame(raf);
@@ -449,6 +459,7 @@ function home(p) {
   if (PAGES[p]) page = p;
   const was = !!S;
   Ses.room(null);
+  Sohbet.reset();
   saveNow();
   Ortak.leave();
   people = [];
@@ -466,20 +477,22 @@ function home(p) {
   $("#starters").innerHTML = STARTERS.map(
     (t, i) => `<button class="row" type="button" data-s="${i}">${esc(t)}</button>`,
   ).join("");
-  const row = s =>
-    `<button class="row" type="button" data-id="${esc(s.id)}">${thumb(s)}<span style="min-width:0"><b>${esc(s.title || "Adsız kurgu")}</b><small>${info(s)}</small></span></button>`;
   $("#mineList").innerHTML = db.mine.length
     ? db.mine
-        .map(
-          s =>
-            `<li>${row(s)}<button class="x" type="button" data-del="${esc(s.id)}" aria-label="${esc(s.title || "Adsız kurgu")} kurgusunu sil">${X}</button></li>`,
+        .map(s =>
+          tile(
+            s,
+            `<button class="x" type="button" data-del="${esc(s.id)}" aria-label="${esc(s.title || "Adsız kurgu")} kurgusunu sil" title="Sil">${X}</button>`,
+          ),
         )
         .join("")
-    : `<li class="sub" style="padding:10px 12px;margin:0">Henüz yok. “Yeni kurgu” ile ilk cümleni yaz.</li>`;
+    : `<li class="blank"><b>Henüz kurgun yok</b><p>“Yeni kurgu” ile ilk cümleni yaz.</p></li>`;
   applyTheme();
   openSheet(null);
   showPage();
   Hesap.draw();
+  Ekip.nav();
+  Ekip.scan();
   Yeni.paint();
   Yeni.scan();
   scrollTo(0, 0);
@@ -491,6 +504,8 @@ function openStory(s, o) {
   Ortak.leave();
   people = [];
   crew = null;
+  Ekip.close();
+  Sohbet.reset();
   net(true);
   if (!o.play) snap(s);
   S = s;
@@ -501,7 +516,9 @@ function openStory(s, o) {
   undo = null;
   $("#home").hidden = $("#nav").hidden = true;
   $("#editor").hidden = false;
-  $("#back").textContent = o.play ? "Geri" : "Kurgularım";
+  const bk = o.play ? "Geri" : (page === "ekip" && Ekip.name(teamId)) || "Kurgularım";
+  $("#back").innerHTML = `${ico("geri")}<span>${esc(bk)}</span>`;
+  $("#back").setAttribute("aria-label", bk);
   document.title = (s.title || "Adsız kurgu") + " | Play Maybe";
   $("#title").value = s.title;
   $("#title").placeholder = "Adsız kurgu";
@@ -523,7 +540,7 @@ function openStory(s, o) {
   if (r && !calm.matches && !document.hidden) {
     const c = L.pos[at];
     cam.x.x = c.x + CW / 2 - (r.left + r.width / 2 - vw() / 2);
-    cam.y.x = c.y - r.top + vh() / 2;
+    cam.y.x = c.y - r.top + stage.getBoundingClientRect().top + vh() / 2;
     draw(false);
     run();
   }
@@ -590,6 +607,7 @@ $("#startForm").onsubmit = e => {
   Hesap.later();
   $("#startText").value = "";
   openStory(s, { from: $("#startForm") });
+  Ekip.begin(s);
   if (fine) cards.get(at).full.querySelector(".opt textarea").focus({ preventScroll: true });
 };
 $("#startText").onkeydown = e => {

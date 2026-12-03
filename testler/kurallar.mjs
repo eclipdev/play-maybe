@@ -255,6 +255,64 @@ check(
   await call(A, "PUT", `rooms/${R}/here/${A.uid}`, { name: "Ada", at: "a", w: "a", t: { ".sv": "timestamp" } }),
   true,
 );
+// Yazili sohbet: yalnizca uye, yalnizca kendi adina, mesaj sonradan degistirilemez
+const msj = (u, x = {}) => ({ uid: u.uid, by: "Ada", text: "Selam", t: { ".sv": "timestamp" }, ...x }),
+  CH = `rooms/${R}/chat/`;
+check("uye mesaj yazar", await call(A, "PATCH", "", { [CH + "m1"]: msj(A, { at: "a" }) }), true);
+check("uye olmayan mesaj yazamaz", await call(X, "PUT", CH + "m2", msj(X)), false);
+check("baskasi adina mesaj yok", await call(A, "PUT", CH + "m2", msj(B)), false);
+check("mesaj degistirilemez", await call(A, "PUT", CH + "m1/text", "Baska"), false);
+check("uzun mesaj reddedilir", await call(A, "PUT", CH + "m2", msj(A, { text: "x".repeat(501) })), false);
+check("eski tarihli mesaj yok", await call(A, "PUT", CH + "m2", msj(A, { t: 5 })), false);
+check("mesaj silinir", await call(A, "DELETE", CH + "m1"), true);
+// Ekipler
+const TM = id("t"),
+  TT = "teams/" + TM,
+  R3 = id("r"),
+  K3 = "rooms/" + R3;
+check("ekip kurma", await call(A, "PUT", TT, { name: "Kuzey", owner: A.uid, members: { [A.uid]: "Ada" } }), true);
+check(
+  "baskasi adina ekip kurulmaz",
+  await call(X, "PUT", "teams/" + id("t"), { name: "K", owner: A.uid, members: { [A.uid]: "Ada" } }),
+  false,
+);
+check("ekipler listelenemez", await call(B, "GET", "teams"), false);
+check("davetli ekibi gorur", await call(B, "GET", TT), true);
+check("katilmadan ekip sohbetine yazilmaz", await call(X, "PUT", TT + "/chat/m1", msj(X)), false);
+check("katilmadan uye silinemez", await call(X, "DELETE", `${TT}/members/${A.uid}`), false);
+check("davetli ekibe katilir", await call(B, "PUT", `${TT}/members/${B.uid}`, "Efe"), true);
+check("uye baskasinin adini degistiremez", await call(B, "PUT", `${TT}/members/${A.uid}`, "Sahte"), false);
+check("uye ekip sohbetine yazar", await call(B, "PUT", TT + "/chat/m1", msj(B)), true);
+check("yeni mesaj sorgusu", await call(A, "GET", TT + "/chat"), true);
+check("uye adi degistiremez", await call(B, "PUT", TT + "/name", "Guney"), false);
+check("uye ekibi alamaz", await call(B, "PUT", TT + "/owner", B.uid), false);
+check("uye ekibi silemez", await call(B, "DELETE", TT), false);
+check("kurucu adi degistirir", await call(A, "PUT", TT + "/name", "Guney"), true);
+await call(A, "PATCH", K3, {
+  title: "T",
+  start: "a",
+  owner: A.uid,
+  ["members/" + A.uid]: "Ada",
+  "scenes/a": { text: "Bir" },
+});
+const giris = { title: "T", by: "Ada", n: 1, t: { ".sv": "timestamp" } };
+check("ekibe ait olmayan kurgu listelenmez", await call(A, "PUT", `${TT}/rooms/${R3}`, giris), false);
+check("yabanci ekibe kurgu konmaz", await call(X, "PATCH", K3, { team: TM }), false);
+check("sahip kurguyu ekibe alir", await call(A, "PATCH", K3, { team: TM, closed: true }), true);
+check("kurgu ekip listesine girer", await call(A, "PUT", `${TT}/rooms/${R3}`, giris), true);
+check("ekip uyesi kapali kurguyu okur", await call(B, "GET", K3), true);
+check("ekip uyesi kurguya katilir", await call(B, "PUT", `${K3}/members/${B.uid}`, "Efe"), true);
+check("ekip uyesi yazar", await call(B, "PUT", K3 + "/scenes/a/text", "Iki"), true);
+check("ekip disindaki okuyamaz", await call(X, "GET", K3), false);
+check("uye kurguyu ekipten alamaz", await call(B, "DELETE", K3 + "/team"), false);
+check("kurucu uyeyi cikarir", await call(A, "PATCH", TT, { ["members/" + B.uid]: null, closed: true }), true);
+await call(A, "PATCH", K3, { ["members/" + B.uid]: null });
+check("cikarilan ekibi okuyamaz", await call(B, "GET", TT), false);
+check("cikarilan geri giremez", await call(B, "PUT", `${TT}/members/${B.uid}`, "Efe"), false);
+check("cikarilan ekip kurgusunu okuyamaz", await call(B, "GET", K3), false);
+check("kurucu ekibi siler", await call(A, "DELETE", TT), true);
+check("kurgu sahibinde kalir", await call(A, "GET", K3), true);
+check("hesaba ekip kaydi", await call(G, "PUT", `users/${G.uid}/teams/${TM}`, "Guney"), true);
 // Inceleme: yalnizca Eclip hesabi
 const E = await google("eclip", "eclipsoftware.dev@gmail.com");
 await call(H, "PUT", T + "c9", yorum(H));

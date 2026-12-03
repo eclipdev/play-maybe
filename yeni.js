@@ -4,7 +4,8 @@
 const Yeni = (() => {
   const KEY = "pm-yeni",
     KINDS = { talk: "yorum", join: "katılma isteği", idea: "fikir" },
-    raw = {};
+    raw = {},
+    msgs = {};
   let seen = {},
     busy = false,
     last = 0;
@@ -30,10 +31,11 @@ const Yeni = (() => {
         o = new Set(old(s, k));
       n[k] = s.pub ? [...all].filter(x => !o.has(x)).length : 0;
     }
+    n.msg = msgs[s.id] || 0;
     return n;
   }
   const text = n =>
-    Object.entries(KINDS)
+    Object.entries({ ...KINDS, msg: "mesaj" })
       .filter(([k]) => n[k])
       .map(([k, t]) => `${n[k]} yeni ${t}`)
       .join(", ");
@@ -59,9 +61,17 @@ const Yeni = (() => {
     last = Date.now();
     for (const s of l) {
       const get = p => Ortak.keys("plays/" + s.pub + "/" + p).catch(() => null);
-      const [talk, join, idea] = await Promise.all([get("talk"), get("join"), get("ideas")]),
+      const b = "rooms/" + s.room,
+        since = s.room && !(S && S.id === s.id) && Sohbet.seen(b) !== undefined;
+      const [talk, join, idea, m] = await Promise.all([
+          get("talk"),
+          get("join"),
+          get("ideas"),
+          since ? Ortak.chat.since(b, Sohbet.seen(b)).catch(() => null) : null,
+        ]),
         r = raw[s.id] || {};
       raw[s.id] = { talk: talk || r.talk || [], join: join || r.join || [], idea: idea || r.idea || [] };
+      if (m !== null && !(S && S.id === s.id)) msgs[s.id] = m;
     }
     busy = false;
     paintNew();
@@ -70,8 +80,9 @@ const Yeni = (() => {
     let n = 0;
     for (const s of db.mine) if (Object.values(fresh(s)).some(Boolean)) n++;
     const a = $('#nav [data-p="kurgular"]');
-    a.innerHTML = `Kurgularım${n ? ` <b class="n" aria-label="${n} kurguda yenilik var">${n}</b>` : ""}`;
-    document.querySelectorAll("#mineList .row, #lastBox .row").forEach(b => {
+    a.querySelector("span").innerHTML =
+      `Kurgularım${n ? ` <b class="n" aria-label="${n} kurguda yenilik var">${n}</b>` : ""}`;
+    document.querySelectorAll("#mineList .open, #lastBox .open").forEach(b => {
       const s = db.mine.find(x => x.id === b.dataset.id),
         t = s ? text(fresh(s)) : "";
       let e = b.querySelector("em");
@@ -108,5 +119,7 @@ const Yeni = (() => {
   }
   document.addEventListener("visibilitychange", () => scan());
   setInterval(() => scan(), 120000);
-  return { scan, paint: paintNew, mark, tell, fresh };
+  /* Açık kurgunun okunmamış mesajları sohbetten gelir. */
+  const msg = (s, n) => s && (msgs[s.id] = n);
+  return { scan, paint: paintNew, mark, tell, fresh, msg };
 })();

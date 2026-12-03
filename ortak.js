@@ -446,10 +446,12 @@ const Ortak = (() => {
         await call("PUT", p, v);
         return v;
       },
+      teams: async () => (await call("GET", "users/" + (await auth()).uid + "/teams")) || {},
+      team: async (id, name) => call("PUT", "users/" + (await auth()).uid + "/teams/" + id, name),
       wipe: async () => call("DELETE", "users/" + (await auth()).uid),
     },
     /* Giriş yapınca: eski kimlik yeni kimliği ekibe alır, sahibiyse sahipliği de verir. */
-    async carry(s, name) {
+    async carry(base, name) {
       const w = await auth();
       if (before)
         try {
@@ -463,18 +465,18 @@ const Ortak = (() => {
             before.who = { uid: j.user_id, token: j.id_token, exp: Date.now() + 3300000 };
           }
           const o = before.who,
-            u = p => url("rooms/" + s.room + p, o.token),
+            u = p => url(base + p, o.token),
             own = (await (await fetch(u("/owner"))).json()) === o.uid;
           const r = await fetch(u(""), {
             method: "PATCH",
             body: JSON.stringify({ ["members/" + w.uid]: name || true, ...(own ? { owner: w.uid } : {}) }),
           });
           if (r.ok) {
-            await call("DELETE", "rooms/" + s.room + "/members/" + o.uid).catch(() => {});
+            await call("DELETE", base + "/members/" + o.uid).catch(() => {});
             return;
           }
         } catch (e) {}
-      await this.join2(s, name);
+      await this.join2(base, name);
     },
     owns: async room => (await call("GET", "rooms/" + room + "/owner")) === (await auth()).uid,
     claim: async room => call("PUT", "rooms/" + room + "/owner", (await auth()).uid),
@@ -487,7 +489,9 @@ const Ortak = (() => {
         this.leave();
       }
       const p = s.pub,
-        b = { ["rooms/" + s.room]: null };
+        b = { ["rooms/" + s.room]: null },
+        team = await call("GET", "rooms/" + s.room + "/team").catch(() => null);
+      if (team) await call("DELETE", "teams/" + team + "/rooms/" + s.room).catch(() => {});
       if (p) Object.assign(b, { ["plays/" + p]: null, ["vitrin/" + p]: null, ["pubs/" + p]: null });
       await call("PATCH", "", b);
     },
@@ -506,7 +510,7 @@ const Ortak = (() => {
     },
     nums: async from =>
       (await call("GET", "stat", undefined, { query: 'orderBy="$key"&startAt="' + from + '"' })) || {},
-    join2: async (s, name) => call("PUT", "rooms/" + s.room + "/members/" + (await auth()).uid, name || true),
+    join2: async (base, name) => call("PUT", base + "/members/" + (await auth()).uid, name || true),
     /* Sahibi ayrılırsa kurgu ekipten birine geçer, başka kimse yoksa sunucudan silinir. */
     async quit(s) {
       const w = await auth(),
@@ -549,7 +553,7 @@ const Ortak = (() => {
     async fetchRoom(id) {
       const t = await call("GET", "rooms/" + id);
       if (!t || !t.start) return null;
-      return fromFlat(remoteFlat(t), { room: id, pub: t.pub || null });
+      return fromFlat(remoteFlat(t), { room: id, pub: t.pub || null, ...(t.team ? { team: t.team } : {}) });
     },
 
     async fetchPlay(pub) {
@@ -574,6 +578,80 @@ const Ortak = (() => {
             () => {},
           );
       },
+    },
+    /* Yazılı sohbet: base "rooms/<oda>" ya da "teams/<ekip>". Her yerde son 300 mesaj durur, eskiler silinir. */
+    chat: {
+      async send(base, m, old) {
+        const w = await auth(),
+          b = {
+            [base + "/chat/" + key().slice(0, 16)]: {
+              uid: w.uid,
+              by: m.by,
+              text: m.text,
+              ...(m.at ? { at: m.at } : {}),
+              t: { ".sv": "timestamp" },
+            },
+          };
+        for (const k of old) b[base + "/chat/" + k] = null;
+        await call("PATCH", "", b);
+      },
+      drop: (base, id) => call("DELETE", base + "/chat/" + id),
+      /* Verilen andan sonra başkalarının yazdığı mesaj sayısı */
+      async since(base, t) {
+        const me = (await auth()).uid,
+          l = await call("GET", base + "/chat", undefined, {
+            query: 'orderBy="t"&startAt=' + (t + 1) + "&limitToLast=100",
+          });
+        return Object.values(l || {}).filter(m => m.uid !== me).length;
+      },
+    },
+
+    /* Ekipler: adı, üyeleri, kurguları ve sohbeti olan kalıcı gruplar. Davet linki ekibin kimliğidir. */
+    team: {
+      watch: (id, onTree, onLink) => stream("teams/" + id, onTree, onLink),
+      get: id => call("GET", "teams/" + id),
+      async create(name, me) {
+        const w = await auth(),
+          id = key();
+        await call("PUT", "teams/" + id, { name, owner: w.uid, members: { [w.uid]: me } });
+        return id;
+      },
+      join: async (id, me) => call("PUT", "teams/" + id + "/members/" + (await auth()).uid, me),
+      rename: (id, name) => call("PUT", "teams/" + id + "/name", name),
+      lock: (id, on) => call("PUT", "teams/" + id + "/closed", on ? true : null),
+      /* Çıkarılan kişi ekibin kurgularındaki yerini de kaybeder. */
+      async kick(id, u, rooms) {
+        await call("PATCH", "teams/" + id, { ["members/" + u]: null, closed: true });
+        for (const r of rooms)
+          await call("PATCH", "rooms/" + r, { ["members/" + u]: null, ["here/" + u]: null, ["ses/" + u]: null }).catch(
+            () => {},
+          );
+      },
+      /* Kurucu ayrılırsa ekip sıradaki üyeye geçer, kimse kalmadıysa silinir. */
+      async quit(id) {
+        const me = (await auth()).uid,
+          t = await call("GET", "teams/" + id),
+          rest = Object.keys((t && t.members) || {}).filter(u => u !== me);
+        if (!t) return;
+        if (t.owner === me && !rest.length) return this.destroy(id);
+        await call("PATCH", "teams/" + id, {
+          ["members/" + me]: null,
+          ...(t.owner === me ? { owner: rest[0] } : {}),
+        });
+      },
+      destroy: id => call("DELETE", "teams/" + id),
+      /* Kurgu ekibe girince yeni girişlere kapanır: ekip üyeleri kurallarla zaten girebilir. */
+      async add(id, room, x, was) {
+        await call("PATCH", "rooms/" + room, { team: id, closed: true });
+        await this.touch(id, room, x);
+        if (was && was !== id) await call("DELETE", "teams/" + was + "/rooms/" + room).catch(() => {});
+      },
+      async remove(id, room) {
+        await call("PATCH", "rooms/" + room, { team: null });
+        await call("DELETE", "teams/" + id + "/rooms/" + room).catch(() => {});
+      },
+      touch: (id, room, x) => call("PUT", "teams/" + id + "/rooms/" + room, { ...x, t: { ".sv": "timestamp" } }),
+      forget: (id, room) => call("DELETE", "teams/" + id + "/rooms/" + room),
     },
     /* Yalnızca anahtarlar gelir, içerik indirilmez: "yeni" işaretleri için yeter. */
     keys: async path => Object.keys((await call("GET", path, undefined, { query: "shallow=true" })) || {}),
@@ -739,7 +817,14 @@ const Ortak = (() => {
             return;
           }
           if (!t.start) return;
-          r.crew({ me: r.uid, owner: t.owner || null, closed: !!t.closed, members: { ...t.members } });
+          r.crew({
+            me: r.uid,
+            owner: t.owner || null,
+            closed: !!t.closed,
+            team: t.team || null,
+            members: { ...t.members },
+          });
+          r.chat(t.chat || {}, r.uid);
           const remote = remoteFlat(t),
             local = toFlat(r.get()),
             old = r.shadow || r.seed || local,

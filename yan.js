@@ -2,9 +2,20 @@
 /* ---------- Yan sayfa: Kontrol, Plan, Dışa aktar, Paylaş ---------- */
 const sheet = { tab: null, deep: null, out: null, in: null },
   SH = $("#sheet"),
-  HEAD = { kontrol: "Kontrol", plan: "Plan", disa: "Dışa aktar", paylas: "Paylaş" };
+  DOCK = matchMedia("(min-width:1100px)"),
+  HEAD = { sohbet: "Sohbet", kontrol: "Kontrol", plan: "Plan", disa: "Dışa aktar", paylas: "Paylaş" };
 function openSheet(t) {
+  const w = vw(),
+    had = sheet.tab;
   sheet.tab = t;
+  document.body.classList.toggle("dock", !!t);
+  SH.classList.toggle("chatty", t === "sohbet");
+  /* Panel açılınca yüzey daralır; kamera o anki görüntüden yeni ortaya kayar. */
+  if (S && L && vw() !== w) {
+    cam.x.x += (vw() - w) / 2 / Math.exp(cam.z.x);
+    if (!dragging) aim(true);
+    run();
+  }
   SH.classList.toggle("in", !!t);
   SH.inert = !t;
   SH.style.transform = "";
@@ -13,10 +24,16 @@ function openSheet(t) {
   if (t) {
     drawSheet(true);
     if (t === "paylas") incoming();
+    if (t === "sohbet" && fine && had !== t) Sohbet.focus();
   }
 }
 function drawSheet(top) {
   if (!sheet.tab || !S || play) return;
+  if (sheet.tab === "sohbet") {
+    $("#sheetT").textContent = HEAD.sohbet;
+    Sohbet.draw();
+    return;
+  }
   const b = $("#sheetB"),
     y = b.scrollTop,
     f = b.contains(document.activeElement) && document.activeElement.id;

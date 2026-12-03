@@ -284,14 +284,13 @@ const Ses = (() => {
   }
 
   /* ---------- Görünüm ---------- */
-  const first = n => esc([...n][0]?.toLocaleUpperCase("tr") || "?");
   function draw() {
     const on = Ortak.var && S && S.room && !(play && play.other);
     box.hidden = !on;
     if (!on) return;
     const l = there();
     const face = (u, n, muted, off) =>
-      `<span data-u="${esc(u)}" class="${muted ? "mut" : ""}${off ? " off" : ""}" role="img" title="${esc(n)}" aria-label="${esc(n)}${muted ? ", mikrofonu kapalı" : ""}${off ? ", bağlanıyor" : ""}">${first(n)}</span>`;
+      `<span data-u="${esc(u)}" style="--p:${tone(u)}" class="${muted ? "mut" : ""}${off ? " off" : ""}" role="img" title="${esc(n)}" aria-label="${esc(n)}${muted ? ", mikrofonu kapalı" : ""}${off ? ", bağlanıyor" : ""}">${first(n)}</span>`;
     const h = me
       ? `<div class="vf">${face(me.uid, (db.name || "Adsız") + " (sen)", me.muted)}${l.map(u => face(u, nameFor(u), tree[u].m, !me.peers.get(u)?.ok)).join("")}</div><button class="btn ic" type="button" data-v="m" aria-pressed="${me.muted}" aria-label="${me.muted ? "Mikrofonu aç" : "Mikrofonu kapat"}" title="${me.muted ? "Mikrofonu aç" : "Mikrofonu kapat"}">${me.muted ? OFF : ON}</button><button class="btn" type="button" data-v="x">Ayrıl</button>`
       : `<button class="btn" type="button" data-v="go"${opening ? " disabled" : ""}>${ON}${opening ? "Açılıyor…" : l.length ? `Konuşmaya katıl (${l.length})` : "Sesli konuş"}</button>`;

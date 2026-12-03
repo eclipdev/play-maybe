@@ -7,14 +7,14 @@
 const nameOf = v => (typeof v === "string" && v ? v : "Adsız");
 function vEkip() {
   if (!Ortak.var || !S.room) return "";
-  if (!crew) return `<h3>Ekip</h3><p class="sub">Yükleniyor…</p>`;
+  if (!crew) return `<h3>Yazarlar</h3><p class="sub">Yükleniyor…</p>`;
   const me = crew.me,
     own = crew.owner === me,
     l = Object.entries(crew.members).sort((a, b) => (b[0] === crew.owner) - (a[0] === crew.owner));
-  return `<h3>Ekip</h3><ul class="crew">${l.map(([u, n]) => `<li><span>${esc(nameOf(n))}${u === me ? " (sen)" : ""}<small>${u === crew.owner ? "Sahibi" : "Yazar"}</small></span>${own && u !== me ? `<button class="btn" type="button" data-s="cikar" data-k="${esc(u)}" aria-label="${esc(nameOf(n))} adlı yazarı çıkar">Çıkar</button>` : ""}</li>`).join("")}</ul>
+  return `<h3>Yazarlar</h3><ul class="crew">${l.map(([u, n]) => `<li>${avatar(u, nameOf(n))}<span>${esc(nameOf(n))}${u === me ? " (sen)" : ""}<small>${u === crew.owner ? "Sahibi" : "Yazar"}</small></span>${own && u !== me && !crew.team ? `<button class="btn" type="button" data-s="cikar" data-k="${esc(u)}" aria-label="${esc(nameOf(n))} adlı yazarı çıkar">Çıkar</button>` : ""}</li>`).join("")}</ul>
     ${
       own
-        ? `<label class="sw"><input type="checkbox" id="kilit" data-s="kilit"${crew.closed ? " checked" : ""}><span>Yeni kişi girmesin<small>Açıkken yazma linki yalnızca bu listedekilerde çalışır.</small></span></label>
+        ? `<label class="sw"><input type="checkbox" id="kilit" data-s="kilit"${crew.closed ? " checked" : ""}><span>Yeni kişi girmesin<small>${crew.team ? "Açıkken yalnızca ekip üyeleri ve bu listedekiler girer. Üye çıkarma ekip sayfasındadır." : "Açıkken yazma linki yalnızca bu listedekilerde çalışır."}</small></span></label>
       ${Ortak.canGoogle && !Ortak.user() ? `<p class="sub">Sahipliğin yalnızca bu tarayıcıda duruyor. Kaybetmemek için ana sayfadan giriş yap.</p>` : ""}
       <button class="lnk" type="button" data-s="yoket">Kurguyu herkes için sil</button>`
         : crew.owner
@@ -124,7 +124,8 @@ async function askRemove(s, leave) {
 /* Ortak kurguya ulaşılamaz olunca eldeki kopyayı kişisel kurguya çevirir. */
 function detach() {
   if (!S || !S.room) return;
-  for (const k of ["room", "pub", "base", "post"]) delete S[k];
+  for (const k of ["room", "pub", "base", "post", "team"]) delete S[k];
+  Sohbet.reset();
   crew = null;
   Ses.room(null);
   save();
@@ -305,6 +306,9 @@ const SAY = {
   ses: "Sesli konuşmaya katılma",
   sesbag: "Kurulan ses bağlantısı",
   sesyok: "Kurulamayan ses bağlantısı",
+  mesaj: "Yazılan mesaj",
+  ekipkur: "Kurulan ekip",
+  ekipkat: "Ekibe katılma",
 };
 /* once: bu tarayıcıda yalnızca bir kez sayılır. Sunucuya yalnızca sayacın adı gider. */
 function say(name, once) {

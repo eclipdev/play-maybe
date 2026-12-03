@@ -270,6 +270,7 @@ async function draft(btn, o = {}) {
       zoom(true);
     }
     save();
+    Ekip.begin(s);
     toast("Taslak hazır. Bir sahneye dokunup değiştir.");
   });
 }

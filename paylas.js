@@ -1,24 +1,27 @@
 "use strict";
 /* ---------- Paylaş ---------- */
+/* Kurguyu sunucuda ortak kurguya çevirir. */
+async function makeRoom(s) {
+  const base = toFlat(s),
+    r = await Ortak.share(s, db.name),
+    t = db.mine.find(x => x.id === s.id);
+  if (!t) return null;
+  ours.add(t.id);
+  Object.assign(t, r, { base, m: Date.now() });
+  Hesap.later();
+  saveNow();
+  ours.delete(t.id);
+  return t;
+}
 async function ensureRoom() {
   if (!db.name && !(await askName("Ekibin seni bu adla görecek.", "Devam et"))) return false;
   if (!S) return false;
   if (!Ortak.var || S.room) return true;
-  const s = S,
-    base = toFlat(S);
   try {
-    const r = await Ortak.share(S, db.name);
-    const t = db.mine.find(x => x.id === s.id);
-    if (t) {
-      ours.add(t.id);
-      Object.assign(t, r, { base, m: Date.now() });
-      Hesap.later();
-      saveNow();
-      ours.delete(t.id);
-    }
-    if (S === t) {
+    const t = await makeRoom(S);
+    if (t && S === t) {
       link();
-      setHash("#b=" + r.room, true);
+      setHash("#b=" + t.room, true);
       return true;
     }
   } catch (e) {
@@ -29,7 +32,7 @@ async function ensureRoom() {
 function vPaylas() {
   const p = S.post,
     i = sheet.in && sheet.in.id === S.id ? sheet.in : null;
-  return `${Ortak.var ? `<ul>${row_("Birlikte yazın", crew && crew.closed ? "Yeni girişler kapalı. Link yalnızca ekiptekilerde çalışır." : "Linki açan herkes bu kurguyu seninle yazar, isterseniz sesli konuşursunuz.", `<button class="btn main" type="button" data-s="lnk" data-k="b">Linki kopyala</button>`)}${row_("Yalnızca oynasınlar", "Açanlar oynar ve “Ben olsam…” diye fikir bırakır.", `<button class="btn" type="button" data-s="lnk" data-k="o">Linki kopyala</button>`)}</ul>` : `<p class="sub">Birlikte yazma ve oynama linkleri web sürümünde açılır. Burada topluluğu yalnızca sen görürsün.</p>`}${vEkip()}
+  return `${Ortak.var ? `<ul>${row_("Birlikte yazın", crew && crew.closed ? "Yeni girişler kapalı. Link yalnızca yazarlarında ve ekibinde çalışır." : "Linki açan herkes bu kurguyu seninle yazar, yazışır ve isterseniz sesli konuşursunuz.", `<button class="btn main" type="button" data-s="lnk" data-k="b">Linki kopyala</button>`)}${row_("Yalnızca oynasınlar", "Açanlar oynar ve “Ben olsam…” diye fikir bırakır.", `<button class="btn" type="button" data-s="lnk" data-k="o">Linki kopyala</button>`)}</ul>` : `<p class="sub">Birlikte yazma ve oynama linkleri web sürümünde açılır. Burada topluluğu yalnızca sen görürsün.</p>`}${Ekip.section()}${vEkip()}
   <h3>Topluluk</h3><label class="sw"><input type="checkbox" id="pubOn" data-s="pub"${p ? " checked" : ""}><span>Toplulukta göster<small>Kapalıyken kurguyu yalnızca linki olanlar görür.${Ortak.var ? ` Açınca <a href="gizlilik.html" target="_blank" rel="noopener">topluluk kuralları</a> geçerli olur.` : ""}</small></span></label>
   ${
     p
@@ -152,7 +155,7 @@ SH.addEventListener("click", async e => {
   if (!b || !S) return;
   const a = b.dataset.s,
     k = b.dataset.k,
-    narrow = matchMedia("(max-width:1239px)").matches;
+    narrow = !DOCK.matches;
   if (a === "go") {
     if (narrow) openSheet(null);
     goTo(b.dataset.at, { focus: false });
@@ -266,7 +269,7 @@ SH.addEventListener("submit", e => {
   let d = null;
   const h = $("#sheetH");
   h.addEventListener("pointerdown", e => {
-    if (e.target.closest("button") || !matchMedia("(max-width:1239px)").matches) return;
+    if (e.target.closest("button") || DOCK.matches) return;
     d = { y: e.clientY, t: e.timeStamp, v: 0, ly: e.clientY };
     h.setPointerCapture(e.pointerId);
     SH.style.transition = "none";

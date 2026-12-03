@@ -43,10 +43,12 @@ Bu dosya herkese açıktır. Kalıcı bir TURN şifresi yazma, süreli şifre ve
 |---|---|
 | `temel.js`, `uygulama.js`, `kart.js`, `yuzey.js` | Kurgu verisi, sahne kartları, ağaç ve oynama |
 | `ortak.js` | Firebase ile konuşan tek dosya |
-| `birlikte.js`, `ekip.js`, `ses.js` | Ortak yazma, yazı kilidi, ekip, sesli konuşma |
+| `birlikte.js`, `ekip.js`, `ses.js` | Ortak yazma, yazı kilidi, kurgunun yazarları, sesli konuşma |
+| `sohbet.js`, `ekipler.js` | Yazılı sohbet, ekip kurma ve ekip sayfası |
 | `kontrol.js`, `sayac.js` | Kontrol listesi, dışa aktarma, sayaç ve koşullar |
 | `topluluk.js`, `paylas.js`, `sayfalar.js`, `yeni.js` | Topluluk, paylaşma, sayfalar, yeni işaretleri |
 | `hesap.js`, `yonetim.js` | Giriş, hesap silme, inceleme ve sayılar |
+| `stil.css`, `ekler.css`, `duzen.css` | Temel biçim, ek ekranlar, sayfa düzeni (sonuncusu öncekileri ezer) |
 
 ## Yapay zekâ
 
@@ -84,6 +86,6 @@ node testler/kurallar.mjs
 node testler/akis.mjs
 ```
 
-Sonuncusu görünmez tarayıcıda dört kişiyle yazar, konuşur, oynar, yorum yapar ve inceler. Her yayından önce çalıştır.
+Sonuncusu görünmez tarayıcıda dört kişiyle yazar, yazışır, ekip kurar, sesli konuşur, oynar, yorum yapar ve inceler. Her yayından önce çalıştır.
 
 Tek dosyalık örnek sürüm `python tek-dosya.py ../playmaybe.html` ile üretilir.

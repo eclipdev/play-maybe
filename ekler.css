@@ -96,21 +96,6 @@ i[data-tema="ekran"] {
   color-scheme: dark;
 }
 
-#accBtn {
-  background: var(--card);
-  box-shadow: 0 0 0 1px var(--ring);
-  max-width: 60%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#accBtn.in {
-  width: 40px;
-  padding: 0;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--card);
-  font-weight: 600;
-}
 #accMenu {
   position: absolute;
   right: 0;
@@ -286,20 +271,6 @@ i[data-tema="ekran"] {
     background: var(--fill2);
   }
 }
-.bar .n {
-  display: inline-grid;
-  place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  margin-left: 7px;
-  border-radius: 99px;
-  background: var(--sun);
-  color: var(--on-sun);
-  font-size: 13px;
-  font-weight: 600;
-}
-
 .morew {
   display: contents;
 }
@@ -720,7 +691,7 @@ dialog fieldset input {
   margin-right: 8px;
 }
 
-@media (max-width: 1239px) {
+@media (max-width: 1099px) {
   #sheet {
     top: auto;
     left: 0;
@@ -788,65 +759,6 @@ dialog fieldset input {
 }
 
 /* ---------- Menü ve sayfalar ---------- */
-#nav {
-  position: sticky;
-  top: 0;
-  z-index: 7;
-  background: color-mix(in srgb, var(--ground) 82%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  padding-top: env(safe-area-inset-top, 0px);
-}
-.navin {
-  max-width: 1080px;
-  margin: 0 auto;
-  height: 64px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 16px;
-  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
-}
-.acc {
-  position: relative;
-  justify-self: end;
-}
-#accBtn {
-  max-width: none;
-}
-#accMenu {
-  width: 290px;
-  max-width: calc(100vw - 32px);
-}
-#nav nav {
-  display: flex;
-  gap: 4px;
-}
-#nav nav a {
-  display: grid;
-  place-items: center;
-  min-height: 40px;
-  padding: 0 15px;
-  border-radius: 10px;
-  text-decoration: none;
-  color: var(--soft);
-  font-weight: 500;
-  transition:
-    transform 160ms var(--ease-out),
-    background-color 150ms ease;
-}
-#nav nav a:active {
-  transform: scale(0.97);
-}
-#nav nav a[aria-current] {
-  color: var(--ink);
-  background: var(--fill2);
-}
-@media (hover: hover) and (pointer: fine) {
-  #nav nav a:hover {
-    color: var(--ink);
-  }
-}
 .ph {
   display: flex;
   align-items: center;
@@ -876,39 +788,6 @@ dialog fieldset input {
 }
 #wants {
   margin: 0 0 14px;
-}
-#otherList li {
-  border-top: 1px solid var(--ring);
-}
-button.post {
-  display: grid;
-  gap: 4px;
-  width: calc(100% + 24px);
-  margin-inline: -12px;
-  padding: 18px 12px;
-  text-align: left;
-  border-radius: 12px;
-  overflow-wrap: anywhere;
-  transition: background-color 150ms ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  button.post:hover {
-    background: var(--fill2);
-  }
-}
-.post b {
-  font-weight: 600;
-  font-size: 19px;
-  letter-spacing: -0.01em;
-}
-.post em {
-  font-style: normal;
-  font-weight: 500;
-  font-size: 15px;
-}
-.post small {
-  color: var(--soft);
-  font-size: 14px;
 }
 .empty {
   padding: 26px 0;
@@ -948,11 +827,6 @@ button.post {
   color: var(--soft);
   min-height: 88px;
 }
-#postMap svg {
-  width: 120px;
-  height: 88px;
-  flex: none;
-}
 #talk .field {
   margin-top: 4px;
   height: auto;
@@ -990,46 +864,6 @@ button.post {
   color: var(--soft);
   font-size: 14px;
   margin-top: 26px;
-}
-@media (max-width: 640px) {
-  .navin {
-    grid-template-columns: 1fr auto;
-    height: 58px;
-  }
-  #nav nav {
-    position: fixed;
-    z-index: 7;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--card);
-    box-shadow: 0 -1px 0 var(--ring);
-    padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
-    gap: 6px;
-  }
-  #nav {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: var(--ground);
-  }
-  #nav nav a {
-    flex: 1;
-    min-height: 46px;
-    padding: 0 6px;
-  }
-  #home {
-    padding-top: 16px;
-    padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
-  }
-  .seekrow .field {
-    padding-inline: 12px;
-  }
-  #toast {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 80px);
-  }
-}
-#home > .wide:not([hidden]) ~ .note {
-  max-width: 680px;
 }
 .pacts .btn:not(.main),
 #talk > .btn {
@@ -1239,41 +1073,6 @@ dialog .fl + .field,
 }
 .locked textarea.text {
   color: var(--soft);
-}
-#nav .n,
-#shareBtn .n {
-  display: inline-grid;
-  place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  margin-left: 4px;
-  border-radius: 99px;
-  background: var(--sun);
-  color: var(--on-sun);
-  font-size: 13px;
-  font-weight: 600;
-}
-#nav nav a[data-p="kurgular"] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.row em {
-  display: block;
-  font-style: normal;
-  font-size: 14px;
-  font-weight: 500;
-}
-.row em::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--sun);
-  margin-right: 7px;
-  box-shadow: 0 0 0 1px var(--ring);
 }
 .flags li {
   border-top: 1px solid var(--ring);

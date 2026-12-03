@@ -76,7 +76,7 @@ async function end(code) {
   } catch (e) {}
   process.exit(code);
 }
-setTimeout(() => (console.log("ZAMAN ASIMI"), end(1)), 240000);
+setTimeout(() => (console.log("ZAMAN ASIMI"), end(1)), 300000);
 for (let i = 0; i < 60; i++)
   try {
     await fetch(`http://127.0.0.1:${port}/json`);
@@ -243,6 +243,49 @@ try {
   await efe.js("document.activeElement.blur()");
   ok("kilit acilir", await ada.until(`!$(".card.at textarea.text").readOnly`));
 
+  // 3b. Yazılı sohbet
+  const chat = (p, root, text) =>
+    p.js(
+      `const t=document.querySelector("${root} .compose textarea");t.value=${JSON.stringify(text)};t.form.requestSubmit();await w(500)`,
+    );
+  await ada.js(`$("#bar [data-b=sohbet]").click();await w(400)`);
+  await chat(ada, "#sheet", "Kaptanı kim yazıyor? https://ornek.test/not.");
+  ok("mesaj gorunur", await ada.until(`$("#sheet .msg")?.textContent.includes("Kaptanı kim")`));
+  ok("link tiklanir", await ada.js(`return $("#sheet .msg a")?.href==="https://ornek.test/not"`));
+  ok("mesaj haber verir", await efe.until(`$("#toastText").textContent.startsWith("Ada: Kaptanı")`));
+  ok("okunmamis sayisi", await efe.until(`$("#bar [data-b=sohbet] .n")?.textContent==="1"`));
+  await efe.js(`$("#toastBtn").click();await w(400)`);
+  ok("acinca okunmus olur", await efe.until(`$("#sheet .msg")&&!$("#bar [data-b=sohbet] .n")`));
+  await efe.js(`$("#sheet [data-c=at]").click()`);
+  await chat(efe, "#sheet", "<b>Ben</b> yazarım, bu sahneye bakın.");
+  ok(
+    "sahneli mesaj",
+    await ada.until(
+      `document.querySelectorAll("#sheet .msg").length===2&&$("#sheet .chip")?.textContent.includes("Gemide")`,
+    ),
+  );
+  ok(
+    "mesajda kod calismaz",
+    await ada.js(`return !$("#sheet .msg p b")&&$("#sheet .msgs").textContent.includes("<b>Ben</b>")`),
+  );
+  await chat(ada, "#sheet", "Tamam.");
+  await chat(ada, "#sheet", "Ben sonları yazıyorum.");
+  await ada.shot("sohbet");
+  await ada.js(
+    `goTo(Object.keys(S.scenes).find(k=>k!==S.start),{focus:false});await w(300);$("#sheet .chip").click();await w(500)`,
+  );
+  ok("sahneye gider", await ada.js(`return at===S.start`));
+  await ada.js(`const d=[...document.querySelectorAll("#sheet .msg")].pop().querySelector("[data-c=del]");d.click()`);
+  ok("mesaj silinir", await efe.until(`document.querySelectorAll("#sheet .msg").length===3`));
+  ok("baskasinin mesaji silinmez", await efe.js(`return document.querySelectorAll("#sheet [data-c=del]").length===1`));
+  await ada.view(390, 800);
+  await wait(400);
+  await ada.shot("sohbet-telefon");
+  ok("sohbet telefonda sigar", await ada.js("return document.documentElement.scrollWidth<=390"));
+  await ada.view(1280, 800);
+  await ada.js("openSheet(null)");
+  await efe.js("openSheet(null)");
+
   // 4. Sesli konuşma
   await ada.js(`$("#voice [data-v=go]").click();await w(250)`);
   await ada.shot("ses-uyari");
@@ -266,7 +309,12 @@ try {
   await wait(1500);
   const b2 = [await heard(ada), await heard(efe)];
   ok("ses iki yone akar", b2[0] > b1[0] + 500 && b2[1] > b1[1] + 500, JSON.stringify([b1, b2]));
-  ok("konusan isaretlenir", await ada.until(`document.querySelectorAll("#voice .say").length===2`));
+  // Deneme mikrofonu aralıklı ses verir, iki kişi aynı anda işaretli olmayabilir.
+  ok(
+    "konusan isaretlenir",
+    (await ada.until(`!!$("#voice [data-u]:nth-child(1).say")`)) &&
+      (await ada.until(`!!$("#voice [data-u]:nth-child(2).say")`)),
+  );
   ok(
     "teklifler sunucudan silinir",
     await ada.until(
@@ -344,6 +392,70 @@ try {
   await ada.js(`$("#sheetB [data-s=talk]").click()`);
   ok("gorulunce isaret kalkar", await ada.until(`page==="kurgu"&&!$('#nav [data-p=kurgular] .n')`));
 
+  // 6b. Ekipler
+  await ada.js(
+    `$("#back").click();go("#ekipler");await w(300);$("#teamNew").click();$("#tN").value="Kuzey Ekibi";$("#tF").requestSubmit()`,
+  );
+  ok("ekip kurulur", await ada.until(`page==="ekip"&&$("#tHead h1")?.textContent==="Kuzey Ekibi"`));
+  const tid = await ada.js("return teamId");
+  await can.go("#e=" + tid);
+  await can.js("location.reload()");
+  ok("davet ekrani", await can.until(`$("#teamBox [data-t=join]")`));
+  await can.shot("ekip-davet");
+  await can.js(`$("#teamBox [data-t=join]").click()`);
+  ok("ekibe katilir", (await can.until(`$("#tMem")`)) && (await ada.until(`$("#tMem").textContent.includes("Can")`)));
+  await ada.js(`$("#tHead [data-t=new]").click();await w(300)`);
+  ok("ekipte yeni kurgu", await ada.js(`return page==="yaz"&&!$("#goal").hidden`));
+  await type(ada, "#startText", "Fener sönüyor. Kıyıda biri el sallıyor.");
+  await ada.js(`$("#startForm").requestSubmit()`);
+  ok("kurgu ekipte acilir", await ada.until(`S&&S.team==="${tid}"&&crew&&crew.closed`));
+  await type(ada, "#title", "Fener");
+  const r3 = await ada.js("return S.room");
+  ok(
+    "ekip listesinde gorunur",
+    await can.until(`$('#tRooms [data-room="${r3}"]')?.textContent.includes("Fener")`, 15000),
+  );
+  ok("agac onizlemesi", await can.until(`$("#tRooms .pv svg")`));
+  await can.js(`$("#tRooms [data-room]").click()`);
+  ok("uye davetsiz acar", await can.until(`S&&S.room==="${r3}"&&crew`));
+  await type(can, ".card.at .opt textarea", "Kıyıya çık");
+  ok("uye yazar", await ada.until(`S.scenes[S.start].options[0].text==="Kıyıya çık"`));
+  await can.js(`$("#back").click()`);
+  ok("geri ekip sayfasina doner", await can.until(`page==="ekip"&&!S&&$("#teamBox .compose")`));
+  await chat(can, "#teamBox", "Cumaya kadar üç sahne daha yazalım mı?");
+  await ada.js(`$("#back").click();go("#yaz");await Ekip.scan(true)`);
+  ok("ekip mesaji menude", await ada.until(`$("#teamNav .n")?.textContent==="1"`));
+  await ada.js(`go("#e=${tid}")`);
+  await ada.until(`$("#teamBox .msg")`);
+  await chat(ada, "#teamBox", "Olur, ben başladım bile.");
+  ok("ekip sohbeti", await can.until(`document.querySelectorAll("#teamBox .msg").length===2`));
+  ok("okununca isaret kalkar", await ada.until(`!$("#teamNav .n")`));
+  await ada.shot("ekip");
+  await ada.js(`go("#kurgular")`);
+  await ada.shot("kurgularim");
+  await ada.js(`go("#e=${tid}")`);
+  await ada.until(`$("#tMem [data-t=kick]")`);
+  await ada.view(390, 800);
+  await wait(300);
+  await ada.shot("ekip-telefon");
+  ok("ekip telefonda sigar", await ada.js("return document.documentElement.scrollWidth<=390"));
+  await ada.view(1280, 800);
+  await ada.js(`$("#tMem [data-t=kick]").click();$("#sOk").click()`);
+  ok(
+    "cikarilan ekibi goremez",
+    await can.until(`$("#teamBox").textContent.includes("Bu ekipte değilsin")&&!Ekip.has("${tid}")`),
+  );
+  ok(
+    "cikarilan kurguyu acamaz",
+    await can.js(`try{await Ortak.fetchRoom("${r3}");return false}catch(e){return e.status===401||e.status===403}`),
+  );
+  await ada.js(`await w(500);$("#tMem [data-t=kill]").click();$("#sOk").click()`);
+  ok(
+    "ekip silinir, kurgu kalir",
+    await ada.until(`page==="ekipler"&&!Ekip.has("${tid}")&&db.mine.some(s=>s.room==="${r3}")`),
+  );
+  await ada.js(`openStory(db.mine.find(s=>s.pub===${JSON.stringify("@PUB@")}),{})`.replace("@PUB@", pub));
+
   // 7. İnceleme
   await efe.js(`home("yaz");db.mine=db.mine.filter(s=>!s.room);known.clear();localStorage.removeItem("playmaybe1")`);
   await login(efe, "efe@ornek.test", "Efe");
@@ -373,7 +485,7 @@ try {
       `return !(await Ortak.posts(true)).some(p=>p.pub==="${pub}")&&!(await Ortak.comments("${pub}")).length`,
     ),
   );
-  await ada.js(`openStory(db.mine.find(s=>s.pub),{});openSheet("paylas");await w(1500)`);
+  await ada.js(`openStory(db.mine.find(s=>s.pub==="${pub}"),{});openSheet("paylas");await w(1500)`);
   ok("yazarda da kalkar", await ada.until("!S.post"));
   await ada.js(`await togglePost(true)`);
   ok("yazara nedeni soylenir", await ada.js(`return $("#toastText").textContent.includes("topluluk kurallarına")`));

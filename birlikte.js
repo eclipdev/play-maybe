@@ -15,10 +15,14 @@ function faces() {
     .slice(0, 4)
     .map(
       p =>
-        `<span title="${esc(p.name)}" aria-label="${esc(p.name)} burada">${esc([...p.name][0]?.toLocaleUpperCase("tr") || "?")}</span>`,
+        `<span style="--p:${tone(p.uid)}" role="img" title="${esc(p.name)}" aria-label="${esc(p.name)} burada">${first(p.name)}</span>`,
     )
     .join("");
 }
+const save_ = () => {
+  clearTimeout(sv);
+  sv = setTimeout(saveNow, 200);
+};
 function link() {
   const id = S.room;
   Ortak.connect({
@@ -30,10 +34,10 @@ function link() {
     get: () => S,
     writing: () => penAt(),
     ses: t => Ses.update(t),
+    chat: (t, me) => Sohbet.room(t, me),
     base: f => {
       S.base = f;
-      clearTimeout(sv);
-      sv = setTimeout(saveNow, 200);
+      save_();
     },
     set: applyRemote,
     list: l => {
@@ -45,7 +49,12 @@ function link() {
     crew: c => {
       if (JSON.stringify(c) === JSON.stringify(crew)) return;
       crew = c;
-      if (sheet.tab === "paylas") drawSheet();
+      if ((S.team || null) !== c.team) {
+        if (c.team) S.team = c.team;
+        else delete S.team;
+        save_();
+      }
+      if (sheet.tab === "paylas" || sheet.tab === "sohbet") drawSheet();
     },
     state: (up, gone) => {
       if (S?.room !== id) return;

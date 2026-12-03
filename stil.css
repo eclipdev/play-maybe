@@ -186,9 +186,6 @@ p:focus {
   max-width: 480px;
   margin-inline: auto;
 }
-#home > .wide {
-  max-width: 680px;
-}
 @starting-style {
   #home {
     opacity: 0;
@@ -729,10 +726,6 @@ button.from {
 }
 .bar .btn.main {
   background: var(--ink);
-}
-.bar span {
-  padding: 0 10px 0 12px;
-  font-weight: 500;
 }
 @media (hover: hover) and (pointer: fine) {
   .bar .btn:hover {

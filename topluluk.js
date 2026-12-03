@@ -51,29 +51,14 @@ const Meydan = Ortak.var
       reportComment: async () => {},
       fetchPlay: async pub => clone(db.mine.find(s => s.id === pub) || null),
     };
-const SAMPLE = [
-  ["vapur", "ekip", "2D çizer arıyoruz."],
-  ["frekans", "devir", "Seslendirme isteyen bir oyun, ekibim yok."],
-].map(([id, want, note]) => {
-  const s = OTHERS.find(x => x.id === id);
-  return { pub: id, title: s.title, line: s.scenes[s.start].text, by: "Örnek ekip", want, note, sample: true };
-});
 async function playPost(pub, post) {
   post = post || (await getPost(pub).catch(() => null));
-  let s;
-  if (post && post.sample) {
-    s = clone(OTHERS.find(x => x.id === pub));
-    (db.ideas[s.id] || []).forEach(i =>
-      s.scenes[i.scene]?.ideas.push({ id: uid(), text: i.text, by: "Sen", votes: {} }),
-    );
-  } else {
-    s = await Meydan.fetchPlay(pub);
-    if (!s) throw 0;
-    s.id = "o" + pub.slice(0, 8);
-    if (!Ortak.var) {
-      delete s.pub;
-      delete s.room;
-    }
+  const s = await Meydan.fetchPlay(pub);
+  if (!s) throw 0;
+  s.id = "o" + pub.slice(0, 8);
+  if (!Ortak.var) {
+    delete s.pub;
+    delete s.room;
   }
   tidy(s);
   for (const k in s.scenes) if (s.scenes[k].altOf) delete s.scenes[k];
@@ -91,7 +76,7 @@ function endExtra(s) {
     t = play.stats,
     n = t && t.total > 1 ? t.total : 0,
     h = n ? Math.round((100 * (t.ends[s.id] || 0)) / n) : 0;
-  return `${n && s.end ? `<p class="pct">${n} oyuncunun %${h} kadarı bu sonu gördü.</p>` : ""}<button class="btn" type="button" data-a="like" aria-pressed="${!!play.liked}">${play.liked ? "Devamını istiyorsun" : "Devamını isterim"}</button>${w[2] ? `<button class="btn" type="button" data-a="join">${w[2]}</button>` : ""}${p.sample ? "" : `<button class="btn ghost" type="button" data-a="report">Bildir</button>`}`;
+  return `${n && s.end ? `<p class="pct">${n} oyuncunun %${h} kadarı bu sonu gördü.</p>` : ""}<button class="btn" type="button" data-a="like" aria-pressed="${!!play.liked}">${play.liked ? "Devamını istiyorsun" : "Devamını isterim"}</button>${w[2] ? `<button class="btn" type="button" data-a="join">${w[2]}</button>` : ""}<button class="btn ghost" type="button" data-a="report">Bildir</button>`;
 }
 function redoEnd() {
   if (S && play && S.scenes[at]) {
@@ -101,7 +86,7 @@ function redoEnd() {
 }
 async function reached(id) {
   const p = play && play.post;
-  if (!p || !play.other || p.sample) return;
+  if (!p || !play.other) return;
   const pl = play;
   say("bitir");
   try {
@@ -125,11 +110,6 @@ function joinForm(p) {
     }
     db.name = name;
     saveNow();
-    if (p.sample) {
-      dlg.close();
-      toast("Bu örnek bir ekip, isteğin kimseye gitmedi.");
-      return;
-    }
     try {
       await Meydan.join(p.pub, { name, contact, text });
       dlg.close();

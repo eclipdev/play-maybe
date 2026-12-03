@@ -66,23 +66,23 @@ function plan(st, hOf, vg) {
   seen.forEach(k => (pos[k] = { x: x[k], y: top[depth[k]], d: depth[k] }));
   return { pos, edges, w: nx - HG, h: top[lv.length - 1] + lv[lv.length - 1], rows: lv.length };
 }
-function thumb(st) {
+function thumb(st, W = 60, H = 44) {
   const p = plan(st, () => 1, 1),
-    W = 60,
-    H = 44,
-    sx = p.w > CW ? (W - 12) / (p.w - CW) : 0,
-    sy = p.rows > 1 ? (H - 10) / (p.rows - 1) : 0;
-  const pt = k =>
-    [p.w > CW ? 6 + p.pos[k].x * sx : W / 2, p.rows > 1 ? 5 + p.pos[k].d * sy : H / 2].map(
-      n => Math.round(n * 10) / 10,
-    );
+    R = W > 100 ? 3.4 : 2.3,
+    mx = W > 100 ? 20 : 6,
+    my = W > 100 ? 16 : 5,
+    sx = p.w > CW ? Math.min((W - 2 * mx) / (p.w - CW), W / 3 / (CW + HG)) : 0,
+    sy = p.rows > 1 ? Math.min((H - 2 * my) / (p.rows - 1), H / 3) : 0,
+    x0 = (W - Math.max(0, p.w - CW) * sx) / 2,
+    y0 = (H - (p.rows - 1) * sy) / 2;
+  const pt = k => [x0 + p.pos[k].x * sx, y0 + p.pos[k].d * sy].map(n => Math.round(n * 10) / 10);
   return `<svg class="t" viewBox="0 0 ${W} ${H}" aria-hidden="true"><g stroke="var(--edge)" stroke-width="1.2">${p.edges
     .filter(e => !e.back)
     .map(e => `<path d="M${pt(e.a)}L${pt(e.b)}"/>`)
     .join("")}</g>${Object.keys(p.pos)
     .map(k => {
       const a = pt(k);
-      return `<circle cx="${a[0]}" cy="${a[1]}" r="2.3" fill="var(--ink)"/>`;
+      return `<circle cx="${a[0]}" cy="${a[1]}" r="${R}" fill="${st.scenes[k].end ? "var(--ground)" : "var(--ink)"}" stroke="var(--ink)" stroke-width="${st.scenes[k].end ? R * 0.6 : 0}"/>`;
     })
     .join("")}</svg>`;
 }
@@ -205,23 +205,28 @@ function run(snap) {
 }
 function aim(keep) {
   if (tree) {
-    const s = Math.max(0.36, Math.min(0.62, (vw() - 48) / L.w, (vh() - 190) / L.h)),
+    // Geniş ekranda araç çubuğu ağacın üstünü örtmez, yer payı küçüktür.
+    const bars = DOCK.matches ? 48 : 170,
+      s = Math.max(0.36, Math.min(0.62, (vw() - 48) / L.w, (vh() - bars - 20) / L.h)),
       c = L.pos[at];
     cam.z.t = Math.log(s);
     const bx = L.w * s <= vw() - 40,
-      by = L.h * s <= vh() - 170,
+      by = L.h * s <= vh() - bars,
       hw = vw() / 2 / s,
       hh = vh() / 2 / s;
     cam.x.t = bx ? L.w / 2 : Math.max(hw - 30 / s, Math.min(L.w - hw + 30 / s, c.x + CW / 2));
-    cam.y.t = by ? L.h / 2 + 6 / s : Math.max(hh - 80 / s, Math.min(L.h - hh + 96 / s, c.y + MH / 2));
+    cam.y.t = by
+      ? L.h / 2 + (DOCK.matches ? -10 : 6) / s
+      : Math.max(hh - (DOCK.matches ? 32 : 80) / s, Math.min(L.h - hh + (DOCK.matches ? 32 : 96) / s, c.y + MH / 2));
     return;
   }
   const c = L.pos[at],
     h = cards.get(at).fh;
-  if (!keep) topPref = Math.max(122, Math.min(vh() * 0.22, (vh() - h) / 2));
+  const t0 = DOCK.matches ? 88 : 122;
+  if (!keep) topPref = Math.max(t0, Math.min(vh() * 0.22, (vh() - h) / 2));
   cam.z.t = 0;
   cam.x.t = c.x + CW / 2;
-  const top = Math.max(120, Math.min(topPref, vh() - 104 - h));
+  const top = Math.max(t0 - 2, Math.min(topPref, vh() - (DOCK.matches ? 32 : 104) - h));
   cam.y.t = c.y - top + vh() / 2;
 }
 function relayout(o = {}) {

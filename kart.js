@@ -135,7 +135,7 @@ function bar() {
   const b = $("#bar");
   let h;
   if (linking)
-    h = `<span>Hangi sahneye gitsin?</span><button class="btn" type="button" data-b="cancel">Vazgeç</button>`;
+    h = `<span class="q">Hangi sahneye gitsin?</span><button class="btn" type="button" data-b="cancel">Vazgeç</button>`;
   else if (play)
     h =
       (tree ? `<button class="btn" type="button" data-b="again">Baştan oyna</button>` : "") +
@@ -144,7 +144,9 @@ function bar() {
     const c = Kontrol.check(S),
       n = c.filter(x => x.level === "hata").length,
       b1 = (k, l) => `<button class="btn" type="button" data-b="${k}" aria-pressed="${sheet.tab === k}">${l}</button>`;
-    h = `<button class="btn" type="button" data-b="tree">${tree ? "Sahne" : "Ağaç"}</button>${b1("kontrol", n ? `Kontrol <b class="n">${n}</b>` : "Kontrol")}${b1("plan", "Plan")}<button class="btn main" type="button" data-b="play">Oyna</button>`;
+    const m = Sohbet.unread(),
+      num_ = (k, t) => (k ? ` <b class="n" aria-label="${k} ${t}">${k}</b>` : "");
+    h = `<button class="btn" type="button" data-b="tree">${tree ? ico("sahne") + "<span>Sahne</span>" : ico("kurgular") + "<span>Ağaç</span>"}</button>${b1("kontrol", `${ico("kontrol")}<span>Kontrol</span>${num_(n, "sorun")}`)}${b1("plan", ico("plan") + "<span>Plan</span>")}${b1("sohbet", `${ico("sohbet")}<span>Sohbet</span>${num_(m, "yeni mesaj")}`)}<button class="btn main" type="button" data-b="play">${ico("oyna")}<span>Oyna</span></button>`;
   }
   if (b.dataset.h !== h) {
     const f = b.contains(document.activeElement) ? document.activeElement.dataset.b : null;

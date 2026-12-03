@@ -2,8 +2,8 @@
   "rules": {
     "rooms": {
       "$r": {
-        ".read": "auth != null && $r.length >= 20 && (data.child('closed').val() !== true || data.child('owner').val() === auth.uid || data.child('members/' + auth.uid).exists())",
-        ".write": "auth != null && $r.length >= 20 && ((!newData.exists() && data.child('owner').val() === auth.uid) || (newData.child('start').isString() && (data.child('owner').val() === auth.uid || ((data.child('closed').val() !== true || data.child('members/' + auth.uid).exists()) && newData.child('closed').val() === data.child('closed').val() && (newData.child('owner').val() === data.child('owner').val() || (!data.child('owner').exists() && newData.child('owner').val() === auth.uid))))))",
+        ".read": "auth != null && $r.length >= 20 && (data.child('closed').val() !== true || data.child('owner').val() === auth.uid || data.child('members/' + auth.uid).exists() || (data.child('team').exists() && root.child('teams/' + data.child('team').val() + '/members/' + auth.uid).exists()))",
+        ".write": "auth != null && $r.length >= 20 && ((!newData.exists() && data.child('owner').val() === auth.uid) || (newData.child('start').isString() && (data.child('owner').val() === auth.uid || ((data.child('closed').val() !== true || data.child('members/' + auth.uid).exists() || (data.child('team').exists() && root.child('teams/' + data.child('team').val() + '/members/' + auth.uid).exists())) && newData.child('team').val() === data.child('team').val() && newData.child('closed').val() === data.child('closed').val() && (newData.child('owner').val() === data.child('owner').val() || (!data.child('owner').exists() && newData.child('owner').val() === auth.uid))))))",
         "title": {
           ".validate": "newData.isString() && newData.val().length <= 60"
         },
@@ -204,6 +204,33 @@
               ".validate": false
             }
           }
+        },
+        "team": {
+          ".validate": "newData.isString() && (data.val() === newData.val() || root.child('teams/' + newData.val() + '/members/' + auth.uid).exists())"
+        },
+        "chat": {
+          ".indexOn": ["t"],
+          "$m": {
+            ".validate": "$m.length <= 20 && newData.hasChildren(['uid', 'by', 'text', 't']) && ((!data.exists() && newData.child('uid').val() === auth.uid && root.child('rooms/' + $r + '/members/' + auth.uid).exists()) || (data.child('uid').val() === newData.child('uid').val() && data.child('text').val() === newData.child('text').val() && data.child('by').val() === newData.child('by').val()))",
+            "uid": {
+              ".validate": "newData.isString()"
+            },
+            "by": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500"
+            },
+            "at": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "t": {
+              ".validate": "newData.val() === now || newData.val() === data.val()"
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
         }
       }
     },
@@ -306,9 +333,7 @@
     },
     "vitrin": {
       ".read": "auth != null",
-      ".indexOn": [
-        "t"
-      ],
+      ".indexOn": ["t"],
       "$p": {
         ".write": "(auth != null && root.child('pubs/' + $p).exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists() && !root.child('yasak/' + $p).exists()) || (auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true && !newData.exists())",
         ".validate": "newData.hasChildren(['title', 'by', 'want', 't'])",
@@ -379,6 +404,11 @@
         },
         "$x": {
           ".validate": false
+        },
+        "teams": {
+          "$t": {
+            ".validate": "$t.length >= 20 && newData.isString() && newData.val().length <= 40"
+          }
         }
       }
     },
@@ -388,7 +418,7 @@
         ".validate": "$d.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)",
         "$e": {
           ".write": "newData.val() === (data.exists() ? data.val() : 0) + 1",
-          ".validate": "newData.isNumber() && $e.matches(/^(ilk|kurgu|sahne5|davet|katildi|topluluk|donus1|donus7|gun|oyna|bitir|aikopya|aiyanit|cikti|ses|sesbag|sesyok|sayac)$/)"
+          ".validate": "newData.isNumber() && $e.matches(/^(ilk|kurgu|sahne5|davet|katildi|topluluk|donus1|donus7|gun|oyna|bitir|aikopya|aiyanit|cikti|ses|sesbag|sesyok|sayac|ekipkur|ekipkat|mesaj)$/)"
         }
       }
     },
@@ -419,6 +449,73 @@
         "$e": {
           ".write": "newData.val() === (data.exists() ? data.val() : 0) + 1",
           ".validate": "newData.isNumber() && $e.matches(/^[a-z]{2,12}-[0-9]{1,4}$/)"
+        }
+      }
+    },
+    "teams": {
+      "$t": {
+        ".read": "auth != null && $t.length >= 20 && (data.child('closed').val() !== true || data.child('owner').val() === auth.uid || data.child('members/' + auth.uid).exists())",
+        ".write": "auth != null && $t.length >= 20 && ((!newData.exists() && data.child('owner').val() === auth.uid) || (newData.child('name').isString() && newData.child('owner').isString() && ((!data.exists() && newData.child('owner').val() === auth.uid) || data.child('owner').val() === auth.uid || ((data.child('members/' + auth.uid).exists() || (data.child('closed').val() !== true && newData.child('members/' + auth.uid).exists())) && newData.child('name').val() === data.child('name').val() && newData.child('closed').val() === data.child('closed').val() && newData.child('owner').val() === data.child('owner').val()))))",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+        },
+        "owner": {
+          ".validate": "newData.isString() && newData.parent().child('members/' + newData.val()).exists()"
+        },
+        "closed": {
+          ".validate": "newData.isBoolean()"
+        },
+        "members": {
+          "$u": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24 && ($u === auth.uid || data.val() === newData.val() || (!data.exists() && root.child('teams/' + $t + '/members/' + auth.uid).exists()))"
+          }
+        },
+        "rooms": {
+          "$r": {
+            ".validate": "newData.hasChildren(['title', 'by', 'n', 't']) && root.child('rooms/' + $r + '/team').val() === $t && root.child('teams/' + $t + '/members/' + auth.uid).exists()",
+            "title": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "by": {
+              ".validate": "newData.isString() && newData.val().length <= 24"
+            },
+            "n": {
+              ".validate": "newData.isNumber()"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
+        },
+        "chat": {
+          ".indexOn": ["t"],
+          "$m": {
+            ".validate": "$m.length <= 20 && newData.hasChildren(['uid', 'by', 'text', 't']) && ((!data.exists() && newData.child('uid').val() === auth.uid && root.child('teams/' + $t + '/members/' + auth.uid).exists()) || (data.child('uid').val() === newData.child('uid').val() && data.child('text').val() === newData.child('text').val() && data.child('by').val() === newData.child('by').val()))",
+            "uid": {
+              ".validate": "newData.isString()"
+            },
+            "by": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500"
+            },
+            "at": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "t": {
+              ".validate": "newData.val() === now || newData.val() === data.val()"
+            },
+            "$x": {
+              ".validate": false
+            }
+          }
+        },
+        "$x": {
+          ".validate": false
         }
       }
     }
