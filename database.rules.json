@@ -250,9 +250,7 @@
     },
     "vitrin": {
       ".read": "auth != null",
-      ".indexOn": [
-        "t"
-      ],
+      ".indexOn": ["t"],
       "$p": {
         ".write": "auth != null && root.child('pubs/' + $p).exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists()",
         ".validate": "newData.hasChildren(['title', 'by', 'want', 't'])",
