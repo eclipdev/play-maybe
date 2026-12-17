@@ -1701,3 +1701,54 @@ button.post {
   color: var(--faint);
   margin-left: 6px;
 }
+
+/* ---------- Faz 2: yorum yanıtı, bildirim tercihleri, engellenenler ---------- */
+.talk .cacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.talk .replies {
+  margin: 10px 0 0 18px;
+  padding-left: 14px;
+  border-left: 2px solid var(--ring);
+}
+.talk .replies li {
+  padding: 10px 0;
+  border-top: 0;
+}
+.talk .rF {
+  margin-top: 10px;
+}
+.psec {
+  max-width: 560px;
+  margin-top: 32px;
+}
+.optcs.col {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+#pfNot .chk {
+  margin-top: 6px;
+}
+.blks {
+  margin-top: 10px;
+}
+.blks li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ring);
+  overflow-wrap: anywhere;
+}
+.blks li a {
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .talk .replies {
+    margin-left: 6px;
+    padding-left: 10px;
+  }
+}

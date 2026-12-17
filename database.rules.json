@@ -324,6 +324,9 @@
               },
               ".write": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true && !newData.exists()"
             },
+            "re": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20 && newData.val() !== $c && root.child('plays/' + $p + '/talk/' + newData.val() + '/text').exists() && !root.child('plays/' + $p + '/talk/' + newData.val() + '/re').exists()"
+            },
             "$x": {
               ".validate": false
             }
@@ -637,7 +640,7 @@
         ".indexOn": ["t"],
         "$n": {
           ".write": "auth != null && (auth.uid === $u || (!data.exists() && auth != null && auth.token.firebase.sign_in_provider !== 'anonymous'))",
-          ".validate": "newData.hasChildren(['k', 'from', 't']) && $n.length <= 24 && (data.exists() ? (newData.child('k').val() === data.child('k').val() && newData.child('from').val() === data.child('from').val() && newData.child('t').val() === data.child('t').val() && newData.child('ref').val() === data.child('ref').val() && newData.child('x').val() === data.child('x').val() && newData.child('n').val() === data.child('n').val()) : (newData.child('from').val() === auth.uid && newData.child('t').val() === now && $u !== auth.uid && !root.child('blocks/' + $u + '/' + auth.uid).exists() && newData.parent().parent().parent().child('lim/' + auth.uid).val() === now && !newData.child('seen').exists()))",
+          ".validate": "newData.hasChildren(['k', 'from', 't']) && $n.length <= 24 && (data.exists() ? (newData.child('k').val() === data.child('k').val() && newData.child('from').val() === data.child('from').val() && newData.child('t').val() === data.child('t').val() && newData.child('ref').val() === data.child('ref').val() && newData.child('x').val() === data.child('x').val() && newData.child('n').val() === data.child('n').val()) : (newData.child('from').val() === auth.uid && newData.child('t').val() === now && $u !== auth.uid && !root.child('blocks/' + $u + '/' + auth.uid).exists() && newData.parent().parent().parent().child('lim/' + auth.uid).val() === now && !newData.child('seen').exists() && !root.child('nprefs/' + $u + '/' + newData.child('k').val()).exists() && (newData.child('k').val() !== 'davet' || root.child('teams/' + newData.child('ref').val() + '/members/' + auth.uid).exists())))",
           "k": {
             ".validate": "newData.val() === 'takip' || newData.val() === 'yorum' || newData.val() === 'yanit' || newData.val() === 'istek' || newData.val() === 'davet' || newData.val() === 'begeni'"
           },
@@ -677,7 +680,16 @@
         ".read": "auth != null && auth.uid === $u",
         "$v": {
           ".write": "auth != null && auth.uid === $u",
-          ".validate": "newData.val() === true && $v !== $u"
+          ".validate": "(newData.val() === true || (newData.isString() && newData.val().length >= 1 && newData.val().length <= 40)) && $v !== $u"
+        }
+      }
+    },
+    "nprefs": {
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous'",
+        "$k": {
+          ".validate": "newData.val() === false && ($k === 'takip' || $k === 'yorum' || $k === 'yanit' || $k === 'istek' || $k === 'davet' || $k === 'begeni')"
         }
       }
     }

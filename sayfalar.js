@@ -390,7 +390,9 @@ async function drawPost() {
         },
         { once: true },
       );
-    } else if (x === "cdel" || x === "crep") {
+    } else if (x === "cre") replyForm(b.closest("[data-c]"));
+    else if (x === "cno") b.closest("form").remove();
+    else if (x === "cdel" || x === "crep") {
       const c = b.closest("[data-c]").dataset.c;
       try {
         if (x === "cdel") {
@@ -431,10 +433,12 @@ async function drawPost() {
   {
     try {
       const l = await Meydan.comments(id),
-        me = Ortak.var ? await Ortak.uid() : db.me;
+        me = Ortak.var ? await Ortak.uid() : db.me,
+        hide = Ortak.var && Ortak.user() ? await Ortak.social.blocked().catch(() => []) : [];
       if (same()) {
         talk.list = l;
         talk.me = me;
+        talk.blocked = hide;
         drawTalk(p, own);
         if (own)
           Yeni.mark(
@@ -460,33 +464,75 @@ async function busy2(b, fn) {
   }
   b.disabled = false;
 }
+/* Yorumlar tek düzey yanıtla dizilir: yanıt üst yorumun altında, eskiden yeniye.
+   Engellenen kişilerin yorumları gösterilmez. Üstü silinen yanıt kendi başına kalır. */
 function drawTalk(p, own) {
   const t = $("#talk");
   if (!t) return;
-  const may = !Ortak.var || Ortak.user();
-  t.innerHTML = `${may ? `<form id="cF"><textarea class="field" id="cT" maxlength="280" rows="2" aria-label="Yorumun" placeholder="Neyi sevdin, nerede takıldın?"></textarea><div class="dacts"><button class="btn main" type="submit">Yorum yaz</button></div></form>` : Ortak.canGoogle ? `<button class="btn" type="button" data-x="cin">Yorum yazmak için giriş yap</button>` : ""}
-    <ul class="talk">${talk.list === null ? `<li class="sub">Yükleniyor…</li>` : talk.list.map(c => `<li data-c="${esc(c.id)}"><b>${esc(c.by)}</b> <small>${day(c.t)}</small><p>${esc(c.text)}</p>${own || c.uid === talk.me ? `<button class="lnk" type="button" data-x="cdel">Sil</button>` : may ? `<button class="lnk" type="button" data-x="crep">Bildir</button>` : ""}</li>`).join("") || `<li class="sub">Henüz yorum yok.</li>`}</ul>`;
-  const f = $("#cF");
-  if (f)
-    f.onsubmit = async e => {
-      e.preventDefault();
-      const v = $("#cT").value.trim();
-      if (!v) {
-        $("#cT").focus();
-        return;
-      }
-      if (!db.name && !(await askName("Yorumun bu adla görünür.", "Devam et"))) return;
-      const b = f.querySelector("button");
-      b.disabled = true;
-      try {
-        const c = await Meydan.comment(p.pub, { by: db.name, text: v });
-        if (p.u && Ortak.var && Ortak.user()) Ortak.social.notify(p.u, "yorum", p.pub, v);
-        (talk.list = talk.list || []).unshift(c);
-        if (own) Yeni.mark(own, "talk", [c.id]);
-        drawTalk(p, own);
-      } catch (x) {
-        b.disabled = false;
-        toast("Yorum gönderilemedi. Bağlantın kopmuş ya da kurgu kaldırılmış olabilir.");
-      }
+  talk.p = p;
+  talk.own = own;
+  const may = !Ortak.var || Ortak.user(),
+    hide = new Set(talk.blocked || []),
+    l = (talk.list || []).filter(c => !hide.has(c.uid)),
+    ids = new Set(l.map(c => c.id)),
+    kids = id => l.filter(c => c.re === id).sort((a, b) => a.t - b.t),
+    acts = c =>
+      own || c.uid === talk.me
+        ? `<button class="lnk" type="button" data-x="cdel">Sil</button>`
+        : may
+          ? `<button class="lnk" type="button" data-x="crep">Bildir</button>`
+          : "",
+    one = (c, top) => {
+      const k = top ? kids(c.id) : [];
+      return `<li data-c="${esc(c.id)}"><b>${esc(c.by)}</b> <small>${day(c.t)}</small><p>${esc(c.text)}</p><span class="cacts">${top && may && !c.re ? `<button class="lnk" type="button" data-x="cre">Yanıtla</button>` : ""}${acts(c)}</span>${k.length ? `<ul class="replies" aria-label="Yanıtlar">${k.map(r => one(r, false)).join("")}</ul>` : ""}</li>`;
     };
+  t.innerHTML = `${may ? `<form id="cF"><textarea class="field" id="cT" maxlength="280" rows="2" aria-label="Yorumun" placeholder="Neyi sevdin, nerede takıldın?"></textarea><div class="dacts"><button class="btn main" type="submit">Yorum yaz</button></div></form>` : Ortak.canGoogle ? `<button class="btn" type="button" data-x="cin">Yorum yazmak için giriş yap</button>` : ""}
+    <ul class="talk">${talk.list === null ? `<li class="sub">Yükleniyor…</li>` : l.filter(c => !c.re || !ids.has(c.re)).map(c => one(c, true)).join("") || `<li class="sub">Henüz yorum yok.</li>`}</ul>`;
+  t.onsubmit = e => {
+    e.preventDefault();
+    const f = e.target,
+      ta = f.querySelector("textarea");
+    sendTalk(f, ta, f.id === "cF" ? "" : f.closest("[data-c]").dataset.c);
+  };
+}
+function replyForm(li) {
+  const old = $("#talk .rF");
+  if (old && old.closest("[data-c]") === li) return old.querySelector("textarea").focus();
+  if (old) old.remove();
+  const name = li.querySelector("b").textContent;
+  li.querySelector(".cacts").insertAdjacentHTML(
+    "afterend",
+    `<form class="rF"><textarea class="field" maxlength="280" rows="2" aria-label="${esc(name)} adlı kişiye yanıtın" placeholder="Yanıtın"></textarea><div class="dacts"><button class="btn" type="button" data-x="cno">Vazgeç</button><button class="btn main" type="submit">Yanıt yaz</button></div></form>`,
+  );
+  li.querySelector(".rF textarea").focus();
+}
+async function sendTalk(f, ta, re) {
+  const v = ta.value.trim(),
+    p = talk.p,
+    own = talk.own;
+  if (!v) return ta.focus();
+  if (!db.name && !(await askName(re ? "Yanıtın bu adla görünür." : "Yorumun bu adla görünür.", "Devam et"))) return;
+  const b = f.querySelector("[type=submit]"),
+    up = re && (talk.list || []).find(c => c.id === re);
+  b.disabled = true;
+  try {
+    const c = await Meydan.comment(p.pub, re ? { by: db.name, text: v, re } : { by: db.name, text: v });
+    if (Ortak.var && Ortak.user()) {
+      const so = Ortak.social;
+      /* Yanıtta önce yorum sahibine, sonra (başkasıysa) kurgunun yazarına haber gider. */
+      (up && up.uid ? so.notify(up.uid, "yanit", p.pub, v) : Promise.resolve())
+        .then(() => (p.u && (!up || up.uid !== p.u) ? so.notify(p.u, "yorum", p.pub, v) : null))
+        .catch(() => {});
+    }
+    (talk.list = talk.list || []).unshift(c);
+    if (own) Yeni.mark(own, "talk", [c.id]);
+    drawTalk(p, own);
+  } catch (x) {
+    b.disabled = false;
+    toast(
+      re
+        ? "Yanıt gönderilemedi. Yorum silinmiş ya da bağlantın kopmuş olabilir."
+        : "Yorum gönderilemedi. Bağlantın kopmuş ya da kurgu kaldırılmış olabilir.",
+    );
+  }
 }

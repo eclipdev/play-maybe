@@ -633,5 +633,6 @@ const Ekip = (() => {
     scan,
     name: id => list[id] || null,
     has: id => id in list,
+    all: () => ids().map(id => ({ id, name: list[id] })),
   };
 })();

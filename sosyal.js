@@ -164,7 +164,12 @@ const Sosyal = (() => {
       </fieldset>
       <p class="err" id="pfE" role="status"></p>
       <div class="dacts">${my ? `<a class="btn" href="#u=${esc(myId)}">Profilime bak</a>` : ""}<button class="btn main" type="submit">Kaydet</button></div>
-    </form>${my ? `<p class="danger"><button class="lnk" type="button" data-so="drop">Profili sil</button></p>` : ""}`;
+    </form>
+    <section class="psec"><h2 class="sec" id="pfNotH">Bildirimler</h2><p class="sub">Kapattığın türde bildirim sana hiç gönderilmez.</p><div class="optcs col" id="pfNot" role="group" aria-labelledby="pfNotH"><p class="sub">Yükleniyor…</p></div></section>
+    <section class="psec"><h2 class="sec">Engellediklerin</h2><ul class="blks" id="pfBlk"><li class="sub">Yükleniyor…</li></ul></section>
+    ${my ? `<p class="danger"><button class="lnk" type="button" data-so="drop">Profili sil</button></p>` : ""}`;
+    drawPrefs();
+    drawBlocks();
     const f = $("#profF");
     f.oninput = e => {
       $("#pfE").textContent = "";
@@ -190,6 +195,18 @@ const Sosyal = (() => {
         $("#pfPic").innerHTML = avatar({ name: $("#pfName").value }, "big");
         e.target.hidden = true;
       } else if (a === "drop") dropAsk();
+      else if (a === "unb") {
+        const b = e.target.closest("button");
+        b.disabled = true;
+        try {
+          await Ortak.social.block(b.dataset.u, false);
+          toast("Engel kaldırıldı.");
+          drawBlocks();
+        } catch (x) {
+          b.disabled = false;
+          toast("Olmadı. Bağlantını kontrol et.");
+        }
+      }
     };
     f.onsubmit = async e => {
       e.preventDefault();
@@ -219,6 +236,101 @@ const Sosyal = (() => {
         $("#pfE").textContent = "Kaydedilemedi. Bağlantını kontrol edip yeniden dene.";
       }
     };
+  }
+  /* ---------- Bildirim tercihleri ve engellenenler (Profilim) ---------- */
+  const PREF = {
+    takip: "Biri seni takip ettiğinde",
+    yorum: "Kurguna yorum yazıldığında",
+    yanit: "Yorumuna yanıt verildiğinde",
+    istek: "Biri ekibine katılmak istediğinde",
+    davet: "Biri seni ekibine çağırdığında",
+    begeni: "Biri kurgunun devamını istediğinde",
+  };
+  async function drawPrefs() {
+    const el = $("#pfNot");
+    let off = {};
+    try {
+      off = await Ortak.social.prefs();
+    } catch (e) {
+      if (el) el.innerHTML = `<p class="sub">Tercihler yüklenemedi. Sayfayı yenileyip dene.</p>`;
+      return;
+    }
+    if (!el || !el.isConnected) return;
+    el.innerHTML = Object.entries(PREF)
+      .map(
+        ([k, t]) =>
+          `<label class="chk"><input type="checkbox" data-pref="${k}"${off[k] === false ? "" : " checked"}> ${t}</label>`,
+      )
+      .join("");
+    el.onchange = async e => {
+      const c = e.target.closest("[data-pref]");
+      if (!c) return;
+      c.disabled = true;
+      try {
+        await Ortak.social.pref(c.dataset.pref, c.checked);
+        toast(c.checked ? "Bu bildirimler yeniden açık." : "Bu bildirimler artık gelmeyecek.");
+      } catch (x) {
+        c.checked = !c.checked;
+        toast("Kaydedilemedi. Bağlantını kontrol et.");
+      }
+      c.disabled = false;
+    };
+  }
+  async function drawBlocks() {
+    const el = $("#pfBlk");
+    let l = [];
+    try {
+      l = await Ortak.social.blockedList();
+    } catch (e) {
+      if (el) el.innerHTML = `<li class="sub">Liste yüklenemedi. Sayfayı yenileyip dene.</li>`;
+      return;
+    }
+    if (!el || !el.isConnected) return;
+    el.innerHTML = l.length
+      ? l
+          .map(
+            b =>
+              `<li><a href="#u=${esc(b.uid)}">${esc(b.name || "Adı kaydedilmemiş kişi")}</a><button class="btn" type="button" data-so="unb" data-u="${esc(b.uid)}">Engeli kaldır</button></li>`,
+          )
+          .join("")
+      : `<li class="sub">Kimseyi engellemedin. Engellediğin kişi seni takip edemez, sana bildirim gönderemez ve yorumlarını görmezsin.</li>`;
+  }
+  /* ---------- Ekibime çağır ---------- */
+  function inviteAsk(uid, name) {
+    const l = Ekip.all();
+    dlg.innerHTML = `<h2 id="dlgT">${esc(name)} hangi ekibe çağrılsın?</h2><p class="sub">Davet bildirim olarak gider. Kabul ederse ekibe katılır, ekibin kurgularını ve sohbetini görür.</p>
+      <form id="ivF"><div class="optcs col">${l
+        .map(
+          (t, i) =>
+            `<label class="optc wide"><input type="radio" name="tm" value="${esc(t.id)}"${i ? "" : " checked"}><span>${esc(t.name)}</span></label>`,
+        )
+        .join(
+          "",
+        )}</div><p class="err" id="ivE" role="status"></p><div class="dacts"><button class="btn" type="button" data-d="x">Vazgeç</button><button class="btn main" type="submit">Davet gönder</button></div></form>`;
+    dlg.onclick = e => {
+      if (e.target.closest("[data-d=x]")) dlg.close();
+    };
+    $("#ivF").onsubmit = async e => {
+      e.preventDefault();
+      const id = e.target.tm.value,
+        t = l.find(x => x.id === id),
+        b = e.target.querySelector("[type=submit]"),
+        err = m => ((b.disabled = false), ($("#ivE").textContent = m));
+      b.disabled = true;
+      let team = null;
+      try {
+        team = await Ortak.team.get(id);
+      } catch (x) {}
+      if (!team) return err("Ekip açılamadı. Bağlantını kontrol et.");
+      if (team.members && team.members[uid]) return err(`${name} zaten bu ekipte.`);
+      if (team.closed)
+        return err("Bu ekip yeni kişilere kapalı. Önce ekip sayfasında “Yeni kişi girmesin” seçeneğini kapat.");
+      const ok = await Ortak.social.notify(uid, "davet", id, t.name).catch(() => false);
+      if (!ok) return err("Davet gönderilemedi. Bu kişi ekip davetlerini kapatmış olabilir.");
+      dlg.close();
+      toast("Davet gönderildi.");
+    };
+    dlg.showModal();
   }
   function dropAsk() {
     dlg.innerHTML = `<h2 id="dlgT">Profilin silinsin mi?</h2><p class="sub">Profilin, takip ettiklerin ve bildirimlerin silinir. Kurguların ve ekiplerin kalır. Bu geri alınamaz.</p><div class="dacts"><button class="btn" type="button" data-d="x">Vazgeç</button><button class="btn danger" type="button" data-d="ok">Profili sil</button></div>`;
@@ -283,7 +395,7 @@ const Sosyal = (() => {
           : live()
             ? iBlock
               ? `<button class="btn" type="button" data-so="unblock">Engeli kaldır</button>`
-              : `<button class="btn ${iFollow ? "" : "main"}" type="button" data-so="follow" aria-pressed="${!!iFollow}">${iFollow ? "Takip ediliyor" : "Takip et"}</button>`
+              : `<button class="btn ${iFollow ? "" : "main"}" type="button" data-so="follow" aria-pressed="${!!iFollow}">${iFollow ? "Takip ediliyor" : "Takip et"}</button>${Ekip.all().length ? `<button class="btn" type="button" data-so="invite">Ekibime çağır</button>` : ""}`
             : `<button class="btn main" type="button" data-so="in">Takip etmek için giriş yap</button>`
       }</div></div>
       ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ""}${p.likes ? `<p class="sub">İlgi alanları: ${esc(p.likes)}</p>` : ""}
@@ -309,9 +421,10 @@ const Sosyal = (() => {
             () => go("#profil"),
           );
         }
-      } else if (a === "block" || a === "unblock") {
+      } else if (a === "invite") inviteAsk(uid, p.name);
+      else if (a === "block" || a === "unblock") {
         try {
-          await Ortak.social.block(uid, a === "block");
+          await Ortak.social.block(uid, a === "block", p.name);
           toast(a === "block" ? "Engellendi. Seni takip edemez ve bildirim gönderemez." : "Engel kaldırıldı.");
           drawPerson(uid);
         } catch (x) {

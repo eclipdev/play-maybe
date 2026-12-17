@@ -731,6 +731,7 @@ const Ortak = (() => {
             ["inbox/" + u]: null,
             ["blocks/" + u]: null,
             ["lim/" + u]: null,
+            ["nprefs/" + u]: null,
           };
           out.forEach(v => (b["followers/" + v + "/" + u] = null));
           await call("PATCH", "", b);
@@ -748,9 +749,9 @@ const Ortak = (() => {
             ["followers/" + v + "/" + u]: on ? true : null,
           });
         },
-        async block(v, on) {
+        async block(v, on, name) {
           const u = await me();
-          const b = { ["blocks/" + u + "/" + v]: on ? true : null };
+          const b = { ["blocks/" + u + "/" + v]: on ? String(name || "").slice(0, 40) || true : null };
           if (on)
             Object.assign(b, {
               ["followers/" + u + "/" + v]: null,
@@ -760,6 +761,18 @@ const Ortak = (() => {
           await call("PATCH", "", b);
         },
         blocked: async () => keys("blocks/" + (await me())),
+        /* Engellenenler listesi: eski kayıtlarda ad yok (true), onlar adsız görünür. */
+        blockedList: async () =>
+          Object.entries((await call("GET", "blocks/" + (await me()))) || {}).map(([uid, v]) => ({
+            uid,
+            name: typeof v === "string" ? v : "",
+          })),
+        /* Bildirim tercihleri: kapalı tür nprefs altında false olarak durur, kural o türü yazdırmaz. */
+        prefs: async () => (await call("GET", "nprefs/" + (await me()))) || {},
+        async pref(k, on) {
+          const u = await me();
+          await (on ? call("DELETE", "nprefs/" + u + "/" + k) : call("PUT", "nprefs/" + u + "/" + k, false));
+        },
         saved: async () => (await call("GET", "users/" + (await me()) + "/saved")) || {},
         async save(pub, on) {
           await call("PUT", "users/" + (await me()) + "/saved/" + pub, on ? sv : null);
@@ -780,11 +793,16 @@ const Ortak = (() => {
               },
               ["lim/" + u]: sv,
             });
+          /* Alıcı o türü kapattıysa ya da göndereni engellediyse kural reddeder; sonuç true/false döner. */
           try {
             await send();
+            return true;
           } catch (e) {
             await wait(2300);
-            await send().catch(() => {});
+            return send().then(
+              () => true,
+              () => false,
+            );
           }
         },
         inbox: async () =>
@@ -877,6 +895,7 @@ const Ortak = (() => {
       const w = await auth(),
         id = key().slice(0, 16),
         x = { uid: w.uid, by: c.by, text: c.text };
+      if (c.re) x.re = c.re;
       await call("PUT", "plays/" + pub + "/talk/" + id, { ...x, t: { ".sv": "timestamp" } });
       return { id, ...x, t: Date.now() };
     },

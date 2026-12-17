@@ -176,6 +176,13 @@ check("yabanci yorum silemez", await call(H, "DELETE", T + "c1"), false);
 check("kurgunun ekibi yorumu siler", await call(A, "DELETE", T + "c1"), true);
 await call(H, "PUT", T + "c4", yorum(H));
 check("yorumunu siler", await call(H, "DELETE", T + "c4"), true);
+// Yorum yanıtı: tek düzey, aynı kurgudaki var olan yoruma
+await call(G, "PUT", T + "c5", yorum(G));
+check("yanit yazilir", await call(H, "PUT", T + "c6", yorum(H, { re: "c5" })), true);
+check("yanita yanit yok", await call(G, "PUT", T + "c7", yorum(G, { re: "c6" })), false);
+check("olmayan yoruma yanit yok", await call(G, "PUT", T + "c8", yorum(G, { re: "yokboyle" })), false);
+check("kendine yanit yok", await call(G, "PUT", T + "c9", yorum(G, { re: "c9" })), false);
+check("bos yanit isareti yok", await call(G, "PUT", T + "c9", yorum(G, { re: "" })), false);
 // Sahiplik ve kilit
 const R2 = id("r"),
   P2 = id("p"),
@@ -444,6 +451,40 @@ check("sayaclari baskasi okuyamaz", await call(G, "GET", "stat"), false);
   check("engelli bildirim atamaz", await call(T, "PATCH", "", note(T, S, "takip", "n7")), false);
   check("engelli takip edemez", await call(T, "PATCH", "", fol(T, S)), false);
   check("engel listesi gizli", await call(T, "GET", "blocks/" + S.uid), false);
+  // Engel adı, bildirim tercihleri, ekip daveti
+  check("engel adla yazilir", await call(S, "PUT", "blocks/" + S.uid + "/" + Z.uid, "Zeynep"), true);
+  check("engel adi uzun olamaz", await call(S, "PUT", "blocks/" + S.uid + "/" + Z.uid, "x".repeat(41)), false);
+  check("engel adi bos olamaz", await call(S, "PUT", "blocks/" + S.uid + "/" + Z.uid, ""), false);
+  check("engel kaldirilir", await call(S, "DELETE", "blocks/" + S.uid + "/" + Z.uid), true);
+  check("tercih yazilir", await call(S, "PUT", "nprefs/" + S.uid + "/yorum", false), true);
+  check("tercih baskasina gizli", await call(T, "GET", "nprefs/" + S.uid), false);
+  check("tercih sahibine acik", await call(S, "GET", "nprefs/" + S.uid), true);
+  check("baskasinin tercihi yazilamaz", await call(T, "PUT", "nprefs/" + S.uid + "/takip", false), false);
+  check("tercih true olamaz", await call(S, "PUT", "nprefs/" + S.uid + "/takip", true), false);
+  check("bilinmeyen tercih yok", await call(S, "PUT", "nprefs/" + S.uid + "/reklam", false), false);
+  check("anonim tercih yazamaz", await call(an, "PUT", "nprefs/" + an.uid + "/yorum", false), false);
+  await wait(2200);
+  check("kapali tur gonderilmez", await call(Z, "PATCH", "", note(Z, S, "yorum", "n8")), false);
+  check("acik tur gider", await call(Z, "PATCH", "", note(Z, S, "takip", "n9")), true);
+  const TM = id("t"),
+    dv = (from, to, ref, n) => ({
+      ["inbox/" + to.uid + "/" + n]: { k: "davet", from: from.uid, t: sv, ref, x: "Kuyu Ekibi", n: "Selin" },
+      ["lim/" + from.uid]: sv,
+    });
+  check(
+    "davet icin ekip",
+    await call(S, "PUT", "teams/" + TM, { name: "Kuyu Ekibi", owner: S.uid, members: { [S.uid]: "Selin" } }),
+    true,
+  );
+  check("uye davet gonderir", await call(S, "PATCH", "", dv(S, Z, TM, "d1")), true);
+  await wait(2200);
+  check("ekip disindan davet yok", await call(Z, "PATCH", "", dv(Z, T, TM, "d2")), false);
+  check("davet bos ekiple olmaz", await call(Z, "PATCH", "", dv(Z, T, "", "d3")), false);
+  check("davet kapatilir", await call(Z, "PUT", "nprefs/" + Z.uid + "/davet", false), true);
+  await wait(2200);
+  check("kapali davet gonderilmez", await call(S, "PATCH", "", dv(S, Z, TM, "d4")), false);
+  check("tercih geri acilir", await call(Z, "DELETE", "nprefs/" + Z.uid + "/davet"), true);
+  check("acilinca davet gider", await call(S, "PATCH", "", dv(S, Z, TM, "d5")), true);
   // Begeni sayaci
   const VP = id("v");
   const VR = id("r");

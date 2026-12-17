@@ -75,6 +75,7 @@ const Rehber = (() => {
         "Ekipler sayfasında “Ekip kur”a bas ve ekibine bir ad ver.",
         "Ekip sayfasındaki “Davet linki”ni arkadaşlarına gönder. Linki açan ekibe katılabilir.",
         "“Yeni kurgu” ekip için bir kurgu başlatır. “Var olan kurguyu ekle” elindeki bir kurguyu ekibe taşır.",
+        "Toplulukta tanıdığın birini bildirimle de çağırabilirsin: üretici sayfasında “Ekibime çağır”a bas ve ekibi seç.",
         "Ekibin sohbeti yalnızca üyelere görünür. İstediğin herkes katıldıktan sonra Üyeler bölümünden “Yeni kişi girmesin”i aç.",
       ],
     },
@@ -100,6 +101,7 @@ const Rehber = (() => {
         "“Toplulukta göster” ile kurgun Keşfet'e çıkar. Başkaları oynar, yorum yazar.",
         "Ekip arkadaşı arıyorsan “Kısa not”a kimi aradığını yaz, örneğin çizer ya da ses tasarımcısı. Katılmak isteyenler sana istek gönderir.",
         "Oynayanlar sonda “Devamını isterim” diyebilir. Keşfet bu sayıya göre de sıralanır.",
+        "Kurgunun sayfasındaki yorumlara “Yanıtla” ile cevap verebilirsin. Yanıt, yorumun altında görünür ve yorumu yazan kişiye bildirim gider.",
       ],
     },
     {
@@ -110,8 +112,10 @@ const Rehber = (() => {
         "Profil açmak için Google ile giriş yap. Profilin başlangıçta gizlidir.",
         "Toplulukta görünmek istersen profili açık yap. Bunun için 13 yaşından büyük olduğunu onaylaman gerekir.",
         "Beğendiğin üreticinin sayfasında “Takip et”e bas. Yeni kurguları Ana Sayfa'nda görünür.",
-        "Biri seni takip ettiğinde, kurguna yorum yazdığında ya da ekibine katılmak istediğinde zile bildirim gelir.",
-        "İstemediğin birini üretici sayfasından engelleyebilirsin. Engellenen kişi sana bildirim gönderemez, seni takip edemez.",
+        "Biri seni takip ettiğinde, kurguna yorum yazdığında, yorumuna yanıt verdiğinde ya da seni ekibine çağırdığında zile bildirim gelir.",
+        "Hangi bildirimlerin geleceğini “Profilim” sayfasının altındaki “Bildirimler” bölümünden seçersin. Kapattığın türde bildirim sana hiç gönderilmez.",
+        "İstemediğin birini üretici sayfasından engelleyebilirsin. Engellenen kişi sana bildirim gönderemez, seni takip edemez, yorumlarını da görmezsin.",
+        "Engellediklerin “Profilim” sayfasındaki “Engellediklerin” listesinde durur. Engeli oradan kaldırabilirsin.",
       ],
     },
     {
@@ -128,6 +132,17 @@ const Rehber = (() => {
   ];
   /* En yeni en üstte. v yalnızca karşılaştırma içindir, ekranda tarih görünür. */
   const NOTES = [
+    {
+      v: "2026-12-17c",
+      t: "Yanıtlar, davetler ve bildirim ayarları",
+      d: "17 Aralık 2026",
+      l: [
+        "Yorumlara yanıt: kurgu sayfasındaki her yoruma “Yanıtla” ile cevap verilebilir. Yorumu yazan kişiye bildirim gider.",
+        "Ekibime çağır: bir üreticinin sayfasından onu ekiplerinden birine bildirimle davet edebilirsin.",
+        "Bildirim ayarları: “Profilim” sayfasından hangi bildirimlerin geleceğini seçebilirsin.",
+        "Engellediklerin listesi: engellediğin kişileri görebilir, engeli tek dokunuşla kaldırabilirsin. Engellediğin kişilerin yorumları da artık gizlenir.",
+      ],
+    },
     {
       v: "2026-12-17b",
       t: "Rehber ve ekip stili",

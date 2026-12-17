@@ -553,6 +553,10 @@ try {
   /* Benzetici verisi testler arasında kalır: önceki koşudan kalan takip, engel ve bildirimleri temizle. */
   await efe.js(`await Ortak.social.block("${canId}",false);await Ortak.social.follow("${canId}",false)`);
   await can.js(`for(const n of await Ortak.social.inbox())await Ortak.social.drop(n.id);await Sosyal.poll()`);
+  await efe.js(
+    `for(const n of await Ortak.social.inbox())await Ortak.social.drop(n.id);for(const k of ["yanit","davet"])await Ortak.social.pref(k,true)`,
+  );
+  const efeId = await efe.js("return await Ortak.social.me()");
   await efe.js(`go("#u=${canId}")`);
   ok("profil sayfasi", await efe.until(`$("#personBox h1")?.textContent==="Can"`));
   await efe.js(`$("#personBox [data-so=follow]").click()`);
@@ -606,10 +610,68 @@ try {
   await efe.js(`$("#cT").value="Feneri sevdim";$("#cF").requestSubmit();await w(2600)`);
   await can.js(`go("#bildirimler");await Sosyal.poll()`);
   ok("yorum bildirimi", await can.until(`$("#inboxBox").textContent.includes("Feneri sevdim")`));
+  // Faz 2: yorum yanıtı, ekip daveti, bildirim tercihleri
+  await can.js(`go("#t=${canPub}")`);
+  await can.until(`[...document.querySelectorAll("#talk li")].some(l=>l.textContent.includes("Feneri sevdim"))`);
+  await can.js(
+    `const li=[...document.querySelectorAll("#talk .talk>li")].find(l=>l.textContent.includes("Feneri sevdim"));li.querySelector("[data-x=cre]").click();await w(100);li.querySelector(".rF textarea").value="Teşekkürler, devamı geliyor";li.querySelector(".rF").requestSubmit()`,
+  );
+  ok("yanit yorumun altinda", await can.until(`$("#talk .replies")?.textContent.includes("devamı geliyor")`));
+  ok("yanita yanit dugmesi yok", await can.js(`return !$("#talk .replies [data-x=cre]")`));
+  await can.shot("yorum-yanit");
+  await can.js(`talk.list=null;drawPost()`);
+  ok("yanit kalici", await can.until(`$("#talk .replies")?.textContent.includes("devamı geliyor")`));
+  await efe.js(`go("#bildirimler");await Sosyal.poll()`);
+  ok(
+    "yanit bildirimi",
+    await efe.until(`$("#inboxBox").textContent.includes("yorumuna yanıt verdi")&&$("#inboxBox").textContent.includes("Can")`),
+  );
+  await can.js(`go("#ekipler");await w(300);$("#teamNew").click();$("#tN").value="Fener Ekibi";$("#tF").requestSubmit()`);
+  ok("davet icin ekip", await can.until(`page==="ekip"&&$("#tHead h1")?.textContent==="Fener Ekibi"`));
+  const ftid = await can.js("return teamId");
+  await wait(1500);
+  await can.js(`go("#u=${efeId}")`);
+  ok("ekibime cagir dugmesi", await can.until(`$("#personBox [data-so=invite]")`));
+  await can.js(`$("#personBox [data-so=invite]").click();await w(200)`);
+  ok("ekip secilir", await can.until(`dlg.open&&$("#ivF").textContent.includes("Fener Ekibi")`));
+  await can.shot("ekip-cagir");
+  await can.js(`$("#ivF [name=tm][value='${ftid}']").checked=true;$("#ivF").requestSubmit()`);
+  ok("davet gider", await can.until(`!dlg.open&&$("#toastText").textContent.includes("Davet gönderildi")`));
+  await efe.js(`go("#yaz");await w(100);go("#bildirimler");await Sosyal.poll()`);
+  ok(
+    "davet bildirimi",
+    await efe.until(`$("#inboxBox").textContent.includes("Fener Ekibi")&&$("#inboxBox a[href='#e=${ftid}']")`),
+  );
+  await efe.js(`$("#inboxBox a[href='#e=${ftid}']").click()`);
+  ok("davetten ekibe", await efe.until(`$("#teamBox [data-t=join]")`));
+  await efe.js(`go("#profil")`);
+  ok("bildirim tercihleri", await efe.until(`document.querySelectorAll("#pfNot [data-pref]").length===6`));
+  await efe.js(`$('#pfNot [data-pref=yanit]').click()`);
+  ok("tercih kaydedilir", await efe.until(`$("#toastText").textContent.includes("artık gelmeyecek")`));
+  await efe.js(`$("#pfNot").scrollIntoView({block:"center"})`);
+  await efe.shot("bildirim-tercih");
+  await wait(2300);
+  ok(
+    "kapali tur gitmez",
+    (await can.js(`return await Ortak.social.notify("${efeId}","yanit","${canPub}","deneme")`)) === false,
+  );
+  await efe.js(`go("#yaz");go("#profil")`);
+  ok("tercih kalici", await efe.until(`$('#pfNot [data-pref=yanit]')&&!$('#pfNot [data-pref=yanit]').checked`));
+  await efe.js(`$('#pfNot [data-pref=yanit]').click()`);
+  ok("tercih geri acilir", await efe.until(`$("#toastText").textContent.includes("yeniden açık")`));
   await efe.js(`go("#u=${canId}")`);
   await efe.until(`$("#personBox [data-so=block]")`);
   await efe.js(`$("#personBox [data-so=block]").click()`);
   ok("engellenir", await efe.until(`$("#personBox [data-so=unblock]")`));
+  await efe.js(`go("#t=${canPub}")`);
+  await efe.until(`$("#talk .talk")&&!$("#talk").textContent.includes("Yükleniyor")`);
+  ok("engellinin yorumu gizli", await efe.js(`return !$("#talk").textContent.includes("devamı geliyor")`));
+  await efe.js(`go("#profil")`);
+  ok("engellenenler listesi", await efe.until(`$("#pfBlk").textContent.includes("Can")&&$("#pfBlk [data-so=unb]")`));
+  await efe.js(`$("#pfBlk").scrollIntoView({block:"center"})`);
+  await efe.shot("engellenenler");
+  await efe.js(`$("#pfBlk [data-so=unb]").click()`);
+  ok("listeden engel kalkar", await efe.until(`$("#pfBlk").textContent.includes("Kimseyi engellemedin")`));
 
   // 9. Rehber ve güncelleme notları
   await efe.js(`go("#rehber")`);
