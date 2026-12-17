@@ -4,7 +4,8 @@ window.PLAYMAYBE_AYAR = (() => {
   const canli = {
     databaseURL: "https://play-maybe-default-rtdb.europe-west1.firebasedatabase.app",
     apiKey: "AIzaSyC3rG7Lu4vth5ofz4uSZB4tNr25CpS6_Eg",
-    authDomain: "play-maybe.firebaseapp.com",
+    /* Giriş penceresi kendi alan adımızdan açılır (__/auth klasörü); başka adreste Firebase'inki kullanılır. */
+    authDomain: /(^|\.)playmaybe\.com$/.test(location.hostname) ? "playmaybe.com" : "play-maybe.firebaseapp.com",
     googleGiris: true,
   };
   const yerel = {
