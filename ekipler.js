@@ -29,6 +29,26 @@ const Ekip = (() => {
       nav();
     }
   });
+  /* Ekip stili: kurucunun seçtiği renk, işaret, slogan ve kurgu teması. Menü hızlı çizilsin diye
+     son görülen stil bu cihazda da tutulur; asıl kayıt teams/<ekip>/style. */
+  const LOOK = "pm-ekip-stil",
+    PALETTE = [...TONES, "#2f7d4f", "#8a6a12"];
+  let looks = {};
+  try {
+    looks = JSON.parse(localStorage.getItem(LOOK)) || {};
+  } catch (e) {}
+  function setLook(id, st) {
+    const a = JSON.stringify(looks[id] || null),
+      b = JSON.stringify(st || null);
+    if (a === b) return false;
+    if (st) looks[id] = st;
+    else delete looks[id];
+    try {
+      localStorage.setItem(LOOK, JSON.stringify(looks));
+    } catch (e) {}
+    return true;
+  }
+  const color = id => (looks[id] && PALETTE[looks[id].c]) || tone(id);
   const cloud = (id, name) => Ortak.user() && Ortak.cloud.team(id, name).catch(() => {});
   function keep(id, name) {
     if (list[id] === name) return;
@@ -40,12 +60,17 @@ const Ekip = (() => {
     if (!(id in list)) return;
     delete list[id];
     delete fresh[id];
+    setLook(id, null);
     store();
     cloud(id, null);
   }
   const ids = () => Object.keys(list).sort((a, b) => list[a].localeCompare(list[b], "tr"));
   const badge = n => (n ? ` <b class="n" aria-label="${n} yeni mesaj">${n}</b>` : "");
-  const sign = (id, n) => `<span class="av sq" style="--p:${tone(id)}" aria-hidden="true">${first(n)}</span>`;
+  const mark = (k, n) => (k ? esc(k) : first(n));
+  const sign = (id, n) => {
+    const k = looks[id] && looks[id].k;
+    return `<span class="av sq${k && [...k].length > 1 ? " k" + [...k].length : ""}" style="--p:${color(id)}" aria-hidden="true">${mark(k, n)}</span>`;
+  };
 
   /* ---------- Menü ve liste ---------- */
   function nav() {
@@ -63,7 +88,7 @@ const Ekip = (() => {
   function drawAll() {
     const l = ids();
     $("#teamList").innerHTML = l.length
-      ? `<ul class="grid">${l.map(id => `<li class="sc tm"><a class="open" href="#e=${esc(id)}">${sign(id, list[id])}<span><b>${esc(list[id])}</b>${fresh[id] ? `<em>${fresh[id]} yeni mesaj</em>` : ""}</span></a></li>`).join("")}</ul>`
+      ? `<ul class="grid">${l.map(id => `<li class="sc tm"><a class="open" href="#e=${esc(id)}">${sign(id, list[id])}<span><b>${esc(list[id])}</b>${looks[id] && looks[id].m ? `<small>${esc(looks[id].m)}</small>` : ""}${fresh[id] ? `<em>${fresh[id]} yeni mesaj</em>` : ""}</span></a></li>`).join("")}</ul>`
       : `<div class="blank"><b>Henüz bir ekibin yok</b><p>Ekip kurunca kurgularınız, sohbetiniz ve üyeleriniz tek yerde durur. Bir kurguyu ekibe eklediğinde herkes onu davetsiz açar.</p></div>`;
   }
   function askTeam(title, sub, val, label, fn) {
@@ -148,6 +173,7 @@ const Ekip = (() => {
         if (cur !== c) return;
         if (!t || !t.name) return gone();
         c.t = t;
+        if (setLook(id, t.style)) nav();
         if (!t.members || !t.members[c.me]) {
           drop(id);
           invite(c);
@@ -163,7 +189,7 @@ const Ekip = (() => {
   function invite(c) {
     const n = Object.keys(c.t.members || {}).length;
     c.chat = null;
-    box.innerHTML = `<div class="invite">${sign(c.id, c.t.name)}<h1>${esc(c.t.name)}</h1><p class="sub">Bu ekibe davet edildin. ${count_(n)} var. Katılınca ekibin kurgularını ve sohbetini görürsün.</p><button class="btn main" type="button" data-t="join">Ekibe katıl</button></div>`;
+    box.innerHTML = `<div class="invite">${sign(c.id, c.t.name)}<h1>${esc(c.t.name)}</h1>${c.t.style && c.t.style.m ? `<p class="motto">${esc(c.t.style.m)}</p>` : ""}<p class="sub">Bu ekibe davet edildin. ${count_(n)} var. Katılınca ekibin kurgularını ve sohbetini görürsün.</p><button class="btn main" type="button" data-t="join">Ekibe katıl</button></div>`;
   }
   function skeleton(c) {
     box.innerHTML = `<header class="thead" id="tHead"></header>
@@ -212,14 +238,15 @@ const Ekip = (() => {
       ),
       rooms = Object.entries(t.rooms || {}).sort((a, b) => b[1].t - a[1].t);
     document.title = `${t.name} | Play Maybe`;
+    box.style.setProperty("--team", color(c.id));
     put(
       $("#tHead"),
-      `${sign(c.id, t.name)}<div><h1>${esc(t.name)}</h1><p class="sub">${count_(mem.length)}, ${rooms.length} kurgu</p></div><span class="stack">${mem
+      `${sign(c.id, t.name)}<div><h1>${esc(t.name)}</h1>${t.style && t.style.m ? `<p class="motto">${esc(t.style.m)}</p>` : ""}<p class="sub">${count_(mem.length)}, ${rooms.length} kurgu</p></div><span class="stack">${mem
         .slice(0, 5)
         .map(([u, n]) => avatar(u, n))
         .join(
           "",
-        )}</span><span class="two"><button class="btn line" type="button" data-t="link">Davet linki</button><button class="btn main" type="button" data-t="new">Yeni kurgu</button></span>`,
+        )}</span><span class="two">${own ? `<button class="btn line" type="button" data-t="style">Ekip stili</button>` : ""}<button class="btn line" type="button" data-t="link">Davet linki</button><button class="btn main" type="button" data-t="new">Yeni kurgu</button></span>`,
     );
     put(
       $("#tRooms"),
@@ -294,6 +321,7 @@ const Ekip = (() => {
       go("#yaz");
       $("#startText").focus();
     } else if (a === "pick") pick(c);
+    else if (a === "style") styleForm(c);
     else if (a === "in") Hesap.askIn();
     else if (a === "name")
       askTeam("Ekibin adı", "Üyelerin hepsi yeni adı görür.", c.t.name, "Kaydet", n => Ortak.team.rename(c.id, n));
@@ -339,6 +367,76 @@ const Ekip = (() => {
       toast("Olmadı. Bağlantını kontrol et.");
     }
   };
+
+  /* ---------- Ekip stili (yalnızca kurucu) ---------- */
+  function styleForm(c) {
+    const st = c.t.style || {},
+      c0 = st.c ?? PALETTE.indexOf(tone(c.id));
+    dlg.innerHTML = `<form id="sF" class="stf"><h2 id="dlgT">Ekip stili</h2><p class="sub">Bütün üyeler aynı görünümü görür. <a class="lnk" href="#r=ekip-stili">Nasıl kullanılır?</a></p>
+      <div class="stprev" aria-hidden="true"><span class="av sq" id="sPv"></span><span><b>${esc(c.t.name)}</b><small id="sPm"></small></span></div>
+      <fieldset><legend class="fl">Renk</legend><div class="sw8">${PALETTE.map((p, i) => `<label><input type="radio" name="sc" value="${i}"${i === c0 ? " checked autofocus" : ""}><i style="--p:${p}"></i><span class="vh">Renk ${i + 1}</span></label>`).join("")}</div></fieldset>
+      <label class="fl" for="sK">İşaret</label><input class="field" id="sK" maxlength="3" autocomplete="off" placeholder="${first(c.t.name)}" value="${esc(st.k || "")}"><p class="hint">En çok üç harf ya da rakam. Boş bırakırsan adın ilk harfi görünür.</p>
+      <label class="fl" for="sM">Slogan</label><input class="field" id="sM" maxlength="80" autocomplete="off" placeholder="Örneğin: Her cuma bir yeni son" value="${esc(st.m || "")}">
+      <label class="fl" for="sT">Ekip kurgularının teması</label><select class="field" id="sT">${THEMES.map(([k, n]) => `<option value="${k}"${(st.th || "") === k ? " selected" : ""}>${esc(n)}</option>`).join("")}</select><p class="hint">Ekipte başlatılan yeni kurgular bu temayla açılır.</p>
+      <p class="err" id="sE" role="status"></p>
+      <div class="dacts">${c.t.style ? `<button class="btn" type="button" data-d="reset">Varsayılana dön</button>` : ""}<button class="btn" type="button" data-d="x">Vazgeç</button><button class="btn main" type="submit">Kaydet</button></div></form>`;
+    const f = $("#sF"),
+      val = () => {
+        const k = $("#sK")
+            .value.replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü]/g, "")
+            .slice(0, 3)
+            .toLocaleUpperCase("tr"),
+          m = $("#sM").value.trim().replace(/\s+/g, " "),
+          th = $("#sT").value,
+          o = { c: +f.querySelector("[name=sc]:checked").value };
+        if (k) o.k = k;
+        if (m) o.m = m;
+        if (th) o.th = th;
+        return o;
+      },
+      prev = () => {
+        const o = val(),
+          pv = $("#sPv");
+        pv.style.setProperty("--p", PALETTE[o.c]);
+        pv.className = "av sq" + (o.k && o.k.length > 1 ? " k" + o.k.length : "");
+        pv.innerHTML = mark(o.k, c.t.name);
+        $("#sPm").textContent = o.m || "";
+      };
+    prev();
+    f.oninput = () => {
+      $("#sE").textContent = "";
+      prev();
+    };
+    f.onclick = async e => {
+      const d = e.target.closest("[data-d]");
+      if (!d) return;
+      if (d.dataset.d === "x") return dlg.close();
+      d.disabled = true;
+      try {
+        await Ortak.team.style(c.id, null);
+        dlg.close();
+        toast("Ekip varsayılan görünümüne döndü.");
+      } catch (x) {
+        d.disabled = false;
+        $("#sE").textContent = "Olmadı. Bağlantını kontrol edip yeniden dene.";
+      }
+    };
+    f.querySelector('a[href="#r=ekip-stili"]').onclick = () => dlg.close();
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const b = f.querySelector(".main");
+      b.disabled = true;
+      try {
+        await Ortak.team.style(c.id, val());
+        dlg.close();
+        toast("Ekip stili kaydedildi.");
+      } catch (x) {
+        b.disabled = false;
+        $("#sE").textContent = "Olmadı. Yalnızca ekibin kurucusu stili değiştirebilir.";
+      }
+    };
+    dlg.showModal();
+  }
 
   /* ---------- Kurguyu ekibe alma ---------- */
   const entry = s => ({
@@ -407,6 +505,12 @@ const Ekip = (() => {
     const id = goal;
     goal = null;
     if (!id || !list[id]) return;
+    const th = looks[id] && looks[id].th;
+    if (th && !s.theme) {
+      s.theme = th;
+      save();
+      if (S && S.id === s.id) applyTheme();
+    }
     try {
       await add(s, id);
       if (S && S.id === s.id) {

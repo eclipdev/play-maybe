@@ -618,6 +618,7 @@ const Ortak = (() => {
       },
       join: async (id, me) => call("PUT", "teams/" + id + "/members/" + (await auth()).uid, me),
       rename: (id, name) => call("PUT", "teams/" + id + "/name", name),
+      style: (id, st) => (st ? call("PUT", "teams/" + id + "/style", st) : call("DELETE", "teams/" + id + "/style")),
       lock: (id, on) => call("PUT", "teams/" + id + "/closed", on ? true : null),
       /* Çıkarılan kişi ekibin kurgularındaki yerini de kaybeder. */
       async kick(id, u, rooms) {

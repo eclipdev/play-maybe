@@ -13,11 +13,13 @@ const PAGES = {
   kurgu: "Topluluk",
   sayilar: "Sayılar",
   bildirilen: "Bildirilenler",
+  rehber: "Rehber",
 };
 let page = "yaz",
   postId = null,
   teamId = null,
   personId = null,
+  guideId = null,
   visit = 0;
 const setHash = (h, replace) => {
   try {
@@ -59,6 +61,7 @@ function showPage() {
   else if (page === "bildirimler") Sosyal.drawInbox();
   else if (page === "profil") Sosyal.drawEdit();
   else if (page === "kisi") Sosyal.drawPerson(personId);
+  else if (page === "rehber") Rehber.draw(guideId);
 }
 /* Kurgu kartı: ağacın küçük hali kurgunun kendi temasında görünür. */
 const tile = (s, x = "") =>
@@ -100,6 +103,7 @@ async function route() {
     n = ++visit;
   if (!m) {
     const p = h.slice(1);
+    guideId = null;
     home(
       PAGES[p] && p !== "kurgu" && p !== "ekip" && p !== "kisi" ? p : { ana: "yaz", kesfet: "topluluk" }[p] || "yaz",
     );
@@ -114,6 +118,11 @@ async function route() {
   if (k === "e") {
     teamId = v;
     home("ekip");
+    return;
+  }
+  if (k === "r") {
+    guideId = v;
+    home("rehber");
     return;
   }
   if (k === "u") {

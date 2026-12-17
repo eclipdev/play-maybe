@@ -476,7 +476,7 @@
     "teams": {
       "$t": {
         ".read": "auth != null && $t.length >= 20 && (data.child('closed').val() !== true || data.child('owner').val() === auth.uid || data.child('members/' + auth.uid).exists())",
-        ".write": "auth != null && $t.length >= 20 && ((!newData.exists() && data.child('owner').val() === auth.uid) || (newData.child('name').isString() && newData.child('owner').isString() && ((!data.exists() && newData.child('owner').val() === auth.uid) || data.child('owner').val() === auth.uid || ((data.child('members/' + auth.uid).exists() || (data.child('closed').val() !== true && newData.child('members/' + auth.uid).exists())) && newData.child('name').val() === data.child('name').val() && newData.child('closed').val() === data.child('closed').val() && newData.child('owner').val() === data.child('owner').val()))))",
+        ".write": "auth != null && $t.length >= 20 && ((!newData.exists() && data.child('owner').val() === auth.uid) || (newData.child('name').isString() && newData.child('owner').isString() && ((!data.exists() && newData.child('owner').val() === auth.uid) || data.child('owner').val() === auth.uid || ((data.child('members/' + auth.uid).exists() || (data.child('closed').val() !== true && newData.child('members/' + auth.uid).exists())) && newData.child('name').val() === data.child('name').val() && newData.child('closed').val() === data.child('closed').val() && newData.child('owner').val() === data.child('owner').val() && newData.child('style').exists() === data.child('style').exists()))))",
         "name": {
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
         },
@@ -533,6 +533,24 @@
             "$x": {
               ".validate": false
             }
+          }
+        },
+        "style": {
+          ".validate": "root.child('teams/' + $t + '/owner').val() === auth.uid && newData.hasChildren(['c'])",
+          "c": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9 && newData.val() % 1 === 0"
+          },
+          "k": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 3"
+          },
+          "m": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 80"
+          },
+          "th": {
+            ".validate": "newData.isString() && newData.val().matches(/^(gece|defter|orman|seker|ekran)$/)"
+          },
+          "$x": {
+            ".validate": false
           }
         },
         "$x": {

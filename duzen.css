@@ -1486,3 +1486,218 @@ button.post {
 .ptools[hidden] {
   display: none;
 }
+
+/* ---------- Rehber ve güncelleme notları ---------- */
+#rehberBox {
+  max-width: 720px;
+}
+.rlist {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+.rg {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.rg summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+.rg summary::-webkit-details-marker {
+  display: none;
+}
+.rg summary b {
+  font-weight: 600;
+}
+.rg summary small {
+  color: var(--faint);
+  font-size: 13px;
+  text-align: right;
+}
+.rg summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.rg ol {
+  margin: 0;
+  padding: 0 16px 16px 36px;
+  display: grid;
+  gap: 8px;
+  color: var(--soft);
+  line-height: 1.55;
+  max-width: 62ch;
+}
+.rg[open] summary {
+  padding-bottom: 10px;
+}
+#r-notlar {
+  margin-top: 36px;
+}
+.rnotes {
+  display: grid;
+  gap: 18px;
+  margin-top: 12px;
+}
+.rnote h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.rnote ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  color: var(--soft);
+  line-height: 1.5;
+}
+#dlg .rnotes {
+  margin: 14px 0 4px;
+  max-height: 50vh;
+  overflow: auto;
+}
+.note span {
+  color: var(--faint);
+  margin: 0 4px;
+}
+@media (max-width: 560px) {
+  .rg summary {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .rg summary small {
+    text-align: left;
+  }
+}
+
+/* ---------- Ekip stili ---------- */
+.av.k2 {
+  font-size: 0.78em;
+  letter-spacing: -0.02em;
+}
+.av.k3 {
+  font-size: 0.62em;
+  letter-spacing: -0.03em;
+}
+.thead > .av.k2,
+.invite .av.k2 {
+  font-size: 17px;
+}
+.thead > .av.k3,
+.invite .av.k3 {
+  font-size: 14px;
+}
+.motto {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+#teamBox .thead {
+  padding-top: 14px;
+  border-top: 3px solid var(--team, transparent);
+}
+.tm small {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+}
+.stf fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.stprev {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--fill);
+}
+.stprev .av {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  font-size: 18px;
+}
+.stprev .av.k2 {
+  font-size: 16px;
+}
+.stprev .av.k3 {
+  font-size: 13px;
+}
+.stprev > span:last-child {
+  min-width: 0;
+  display: grid;
+}
+.stprev small {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.sw8 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sw8 label {
+  position: relative;
+  cursor: pointer;
+}
+.sw8 input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.sw8 i {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--p);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  transition: transform 160ms var(--ease-out);
+}
+.sw8 input:checked + i {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 4px var(--ink);
+}
+.sw8 input:focus-visible + i {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.sw8 label:active i {
+  transform: scale(0.94);
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.hint {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--faint);
+}
+.rnote h3 small {
+  font-weight: 400;
+  color: var(--faint);
+  margin-left: 6px;
+}

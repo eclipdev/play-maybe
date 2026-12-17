@@ -410,11 +410,36 @@ try {
   await can.shot("ekip-davet");
   await can.js(`$("#teamBox [data-t=join]").click()`);
   ok("ekibe katilir", (await can.until(`$("#tMem")`)) && (await ada.until(`$("#tMem").textContent.includes("Can")`)));
+  // Ekip stili: yalnızca kurucu değiştirir, herkes görür, yeni kurgular ekibin temasıyla açılır
+  ok(
+    "stil dugmesi yalniz kurucuda",
+    (await ada.until(`$("#tHead [data-t=style]")`)) && !(await can.js(`return !!$("#tHead [data-t=style]")`)),
+  );
+  await ada.js(`$("#tHead [data-t=style]").click();await w(200)`);
+  ok("stil penceresi", await ada.until(`dlg.open&&$("#sF")`));
+  await ada.js(
+    `$('#sF [name=sc][value="8"]').click();$("#sK").value="kz";$("#sM").value="Fener bekçileri";$("#sT").value="gece";$("#sF").dispatchEvent(new Event("input"));await w(50)`,
+  );
+  ok("stil onizlemesi", await ada.js(`return $("#sPv").textContent==="KZ"&&$("#sPm").textContent==="Fener bekçileri"`));
+  await ada.shot("ekip-stili");
+  await ada.js(`$("#sF").requestSubmit()`);
+  ok("stil kaydedilir", await ada.until(`!dlg.open&&$("#tHead .motto")?.textContent==="Fener bekçileri"`));
+  ok(
+    "uye stili gorur",
+    await can.until(
+      `$("#tHead .motto")?.textContent==="Fener bekçileri"&&$("#tHead .av").textContent==="KZ"&&$("#teamNav .av").textContent==="KZ"`,
+    ),
+  );
+  ok(
+    "uye stili degistiremez",
+    await can.js(`try{await Ortak.team.style("${tid}",{c:1});return false}catch(e){return true}`),
+  );
   await ada.js(`$("#tHead [data-t=new]").click();await w(300)`);
   ok("ekipte yeni kurgu", await ada.js(`return page==="yaz"&&!$("#goal").hidden`));
   await type(ada, "#startText", "Fener sönüyor. Kıyıda biri el sallıyor.");
   await ada.js(`$("#startForm").requestSubmit()`);
   ok("kurgu ekipte acilir", await ada.until(`S&&S.team==="${tid}"&&crew&&crew.closed`));
+  ok("ekip temasiyla acilir", await ada.js(`return S.theme==="gece"&&document.documentElement.dataset.tema==="gece"`));
   await type(ada, "#title", "Fener");
   const r3 = await ada.js("return S.room");
   ok(
@@ -585,6 +610,43 @@ try {
   await efe.until(`$("#personBox [data-so=block]")`);
   await efe.js(`$("#personBox [data-so=block]").click()`);
   ok("engellenir", await efe.until(`$("#personBox [data-so=unblock]")`));
+
+  // 9. Rehber ve güncelleme notları
+  await efe.js(`go("#rehber")`);
+  ok(
+    "rehber acilir",
+    await efe.until(`page==="rehber"&&document.querySelectorAll("#rehberBox .rg").length===Rehber.GUIDES.length`),
+  );
+  ok("guncelleme notlari rehberde", await efe.js(`return $("#rehberBox .rnotes").textContent.includes("Ekip stili")`));
+  ok("menude rehber", await efe.js(`return $('#nav [data-p=rehber]').getAttribute("aria-current")==="page"`));
+  await efe.js(`go("#r=ekip-stili")`);
+  ok("tek konu acik gelir", await efe.until(`$("#r-ekip-stili")?.open&&!$("#r-sahne").open`));
+  await efe.shot("rehber");
+  await efe.view(390, 800);
+  await wait(300);
+  ok("rehber telefonda sigar", await efe.js("return document.documentElement.scrollWidth<=390"));
+  await efe.view(1280, 800);
+  // Siteye dönen kişi yeni sürümü yenileyince notları bir kez görür
+  await efe.js(`localStorage.setItem(Rehber.KEY,"2026-12-04");go("#yaz");location.reload()`);
+  ok("yenileyince yenilikler", await efe.until(`dlg.open&&$("#dlgT")?.textContent==="Yenilikler"`, 8000));
+  ok(
+    "yalniz yeni notlar",
+    await efe.js(
+      `return $("#dlg").textContent.includes("Ekip stili")&&!$("#dlg").textContent.includes("Yazılı sohbet")`,
+    ),
+  );
+  await efe.shot("yenilikler");
+  await efe.js(`$('#dlg [data-d="x"]').click()`);
+  await efe.js("location.reload()");
+  await wait(1500);
+  ok(
+    "ikinci yenilemede cikmaz",
+    await efe.js(`return !dlg.open&&localStorage.getItem(Rehber.KEY)===Rehber.NOTES[0].v`),
+  );
+  // İlk kez gelen kişi görmez
+  await efe.js(`localStorage.clear();location.reload()`);
+  await wait(1800);
+  ok("ilk gelene cikmaz", await efe.js(`return !dlg.open&&localStorage.getItem(Rehber.KEY)===Rehber.NOTES[0].v`));
 
   for (const p of [ada, efe, can, ec])
     ok(`${p.name}: konsolda hata yok`, !p.logs.length, p.logs.slice(0, 3).join("\n"));

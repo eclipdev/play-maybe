@@ -289,6 +289,21 @@ check("uye adi degistiremez", await call(B, "PUT", TT + "/name", "Guney"), false
 check("uye ekibi alamaz", await call(B, "PUT", TT + "/owner", B.uid), false);
 check("uye ekibi silemez", await call(B, "DELETE", TT), false);
 check("kurucu adi degistirir", await call(A, "PUT", TT + "/name", "Guney"), true);
+// Ekip stili
+check("kurucu stil secer", await call(A, "PUT", TT + "/style", { c: 3, k: "KZ", m: "Her cuma bir son", th: "orman" }), true);
+check("uye stili degistiremez", await call(B, "PUT", TT + "/style/c", 1), false);
+check("uye stili silemez", await call(B, "DELETE", TT + "/style"), false);
+check("uye ekip yazarken stil kalir", await call(B, "PUT", TT + "/chat/m9", msj(B)), true);
+check("disaridan stil yazilmaz", await call(X, "PUT", TT + "/style", { c: 1 }), false);
+check("renk araligi", await call(A, "PUT", TT + "/style", { c: 10 }), false);
+check("renk tam sayi", await call(A, "PUT", TT + "/style", { c: 1.5 }), false);
+check("isaret en cok uc", await call(A, "PUT", TT + "/style", { c: 1, k: "ABCD" }), false);
+check("slogan en cok 80", await call(A, "PUT", TT + "/style", { c: 1, m: "x".repeat(81) }), false);
+check("bilinmeyen tema yok", await call(A, "PUT", TT + "/style", { c: 1, th: "kirmizi" }), false);
+check("bilinmeyen alan yok", await call(A, "PUT", TT + "/style", { c: 1, css: "x" }), false);
+check("renksiz stil yok", await call(A, "PUT", TT + "/style", { k: "A" }), false);
+check("uye stili okur", await call(B, "GET", TT + "/style"), true);
+check("kurucu varsayilana doner", await call(A, "DELETE", TT + "/style"), true);
 await call(A, "PATCH", K3, {
   title: "T",
   start: "a",
