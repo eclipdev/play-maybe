@@ -6,10 +6,15 @@ const DIL = (() => {
   const DILLER = { tr: "Türkçe", en: "English", de: "Deutsch", es: "Español" };
   const YER = { tr: "tr", en: "en-GB", de: "de", es: "es" };
   /* surum.py doldurur; sözlük değişince tarayıcı yenisini alır. */
-  const SURUM = {"de": "866c6f70", "en": "806d30ce", "es": "319f6b74"};
+  const SURUM = {"de": "c08025cd", "en": "69b06ebc", "es": "70daade6"};
   const ANAHTAR = "playmaybe-dil";
 
+  /* Arama motorları için her dilin kendi adresi var: ?lang=en. Botlar Türkçe kökü görür. */
+  const parametre = new URLSearchParams(location.search).get("lang");
+  const bot = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview/i.test(navigator.userAgent);
   const secili = () => {
+    if (DILLER[parametre]) return parametre;
+    if (bot) return "tr";
     try {
       const k = localStorage.getItem(ANAHTAR);
       if (DILLER[k]) return k;
@@ -22,6 +27,13 @@ const DIL = (() => {
   };
   const kod = secili();
   document.documentElement.lang = kod;
+  /* ?lang= ile açılan sayfanın kanonik adresi kendisidir. */
+  if (DILLER[parametre] && parametre !== "tr") {
+    const k = document.querySelector('link[rel=canonical]');
+    if (k) k.href = k.href.split("?")[0] + "?lang=" + parametre;
+    const u = document.querySelector('meta[property="og:url"]');
+    if (u) u.setAttribute("content", u.getAttribute("content").split("?")[0] + "?lang=" + parametre);
+  }
 
   if (kod !== "tr") document.write(`<script src="diller/${kod}.js?v=${SURUM[kod]}"><\/script>`);
 
@@ -121,7 +133,15 @@ const DIL = (() => {
       attributes: true,
       attributeFilter: ATTR,
     });
-    const ilk = () => agac(document.documentElement);
+    const ilk = () => {
+      /* Arama ve paylaşım önizlemesi: açıklama, anahtar kelimeler, og ve twitter metinleri. */
+      document
+        .querySelectorAll('meta[name=description],meta[name=keywords],meta[property="og:title"],meta[property="og:description"],meta[property="og:image:alt"],meta[name="twitter:title"],meta[name="twitter:description"]')
+        .forEach(m => m.setAttribute("content", cevir(m.getAttribute("content"))));
+      const loc = document.querySelector('meta[property="og:locale"]');
+      if (loc) loc.setAttribute("content", { en: "en_GB", de: "de_DE", es: "es_ES" }[kod]);
+      agac(document.documentElement);
+    };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ilk);
     ilk();
   }
@@ -136,7 +156,9 @@ const DIL = (() => {
         try {
           localStorage.setItem(ANAHTAR, s.value);
         } catch (e) {}
-        location.reload();
+        const u = new URL(location.href);
+        u.searchParams.delete("lang");
+        location.href = u.href;
       };
     });
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", menu) : menu();

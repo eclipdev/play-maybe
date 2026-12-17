@@ -362,6 +362,23 @@ check(
 check("hatalari baskasi okuyamaz", await call(G, "GET", "hata"), false);
 check("hatalari yonetici okur", await call(E, "GET", "hata"), true);
 check("sayilari yonetici okur", await call(E, "GET", "stat"), true);
+// Firebase konsolundan eklenen yoneticiler
+{
+  const Y = await google("ekip", "Ad.Soyad@ornek.test"),
+    K = "yoneticiler/ad,soyad@ornek,test";
+  check("listede olmayan sayilari okuyamaz", await call(Y, "GET", "stat"), false);
+  check("yonetici listesi siteden yazilamaz", await call(Y, "PUT", K, true), false);
+  check("eclip de listeyi siteden yazamaz", await call(E, "PUT", K, true), false);
+  await fetch(`${DB}/${K}.json?ns=${NS}`, { method: "PUT", headers: { Authorization: "Bearer owner" }, body: "true" });
+  check("kisi kendi kaydini okur", await call(Y, "GET", K), true);
+  check("baskasi kaydi okuyamaz", await call(G, "GET", K), false);
+  check("listedeki yonetici sayilari okur", await call(Y, "GET", "stat"), true);
+  check("listedeki yonetici sikayetleri okur", await call(Y, "GET", "sikayet"), true);
+  check("listedeki yonetici listeyi okur", await call(Y, "GET", "yoneticiler"), true);
+  check("baskasi listeyi okuyamaz", await call(G, "GET", "yoneticiler"), false);
+  await fetch(`${DB}/${K}.json?ns=${NS}`, { method: "DELETE", headers: { Authorization: "Bearer owner" } });
+  check("listeden cikan okuyamaz", await call(Y, "GET", "stat"), false);
+}
 // Sayaclar
 const D = "stat/2026-12-03/";
 check("sayac kimliksiz artar", await call(null, "PUT", D + "gun", { ".sv": { increment: 1 } }), true);

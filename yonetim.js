@@ -1,8 +1,48 @@
 "use strict";
-/* Yalnızca Eclip hesabının gördüğü sayfalar: kullanım sayıları, hatalar ve bildirilen içerik.
-   Yetki tarayıcıda değil database.rules.json içinde denetlenir. */
-const isAdmin = () => Ortak.var && (Ortak.user() || {}).email === Ortak.admin;
-const ONLY = `<p class="sub">Bu sayfa yalnızca Eclip hesabıyla açılır.</p>`;
+/* Yönetim paneli: kullanım sayıları, hatalar, bildirilen içerik ve yönetici listesi.
+   Yöneticiler: Eclip hesabı ve Firebase konsolunda /yoneticiler altına eklenen e-postalar.
+   Yetki tarayıcıda değil database.rules.json içinde denetlenir; buradaki kontrol yalnızca menüyü gösterir. */
+let yonetici = { e: null, ok: false };
+const isAdmin = () => {
+  const u = Ortak.var && Ortak.user();
+  return !!u && (u.email === Ortak.admin || (yonetici.e === u.email && yonetici.ok));
+};
+/* Girişten sonra bir kez sorulur; sonuç değişince menü yeniden çizilir. */
+function adminDenetle(email, sonra) {
+  if (!email || yonetici.e === email) return;
+  yonetici = { e: email, ok: false };
+  Ortak.yoneticiMi(email).then(ok => {
+    if (yonetici.e !== email || !ok) return;
+    yonetici.ok = true;
+    sonra();
+    if (["yonetim", "sayilar", "bildirilen"].includes(page)) showPage();
+  });
+}
+const ONLY = `<p class="sub">Bu sayfa yalnızca yönetici hesaplarıyla açılır.</p>`;
+
+/* ---------- Panel ---------- */
+async function drawPanel() {
+  const box = $("#panelBox");
+  if (!isAdmin()) {
+    box.innerHTML = ONLY;
+    return;
+  }
+  box.innerHTML = `<div class="dacts panelacts"><a class="btn main" href="#sayilar">Kullanım sayıları</a><a class="btn" href="#bildirilen">Bildirilenler</a></div>
+<h2 class="sec">Yöneticiler</h2><div id="admList"><p class="sub">Yükleniyor…</p></div>
+<h2 class="sec">Yönetici eklemek</h2>
+<ol class="adim"><li>Firebase konsolunda Play Maybe projesini aç, Realtime Database bölümüne gir.</li><li>Kökte <b translate="no">yoneticiler</b> düğümü yoksa ekle.</li><li>Altına kişinin e-postasını anahtar olarak ekle, değeri <b translate="no">true</b> olsun. Anahtarda nokta yerine virgül yazılır: <b translate="no">ad,soyad@gmail,com</b></li><li>Kişi siteye o Google hesabıyla girince hesap menüsünde Yönetim paneli görünür.</li></ol>
+<p class="sub">Yöneticiyi kaldırmak için aynı satırı sil. Liste siteden değiştirilemez.</p>
+<h2 class="sec">Arama motorları</h2>
+<p class="sub">Site haritası: <a href="sitemap.xml" target="_blank" rel="noopener" translate="no">playmaybe.com/sitemap.xml</a>. Google Search Console ve Bing Webmaster Tools'a bu adres eklenir.</p>`;
+  try {
+    const l = await Ortak.yoneticiler();
+    $("#admList").innerHTML = `<ul class="flags" translate="no">${[Ortak.admin, ...l.filter(x => x !== Ortak.admin)]
+      .map(e => `<li><b>${esc(e)}</b></li>`)
+      .join("")}</ul>`;
+  } catch (e) {
+    $("#admList").innerHTML = `<p class="sub">Liste okunamadı. Bağlantını kontrol et.</p>`;
+  }
+}
 
 /* ---------- Hata sayımı ----------
    Sunucuya yalnızca dosya adı ve satır numarası gider: hata metni, kurgu ve kimlik gitmez. */

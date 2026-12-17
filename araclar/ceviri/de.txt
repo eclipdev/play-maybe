@@ -907,3 +907,24 @@
 906	Die Seite gibt es jetzt auch auf Englisch, Deutsch und Spanisch. Die Sprache richtet sich nach deinem Browser.
 907	Du kannst die Sprache im Menü unten auf der Seite ändern; deine Wahl wird gespeichert.
 908	Deine Geschichten werden nicht übersetzt, sie bleiben, wie sie sind.
+909	Play Maybe | Verzweigte Spielgeschichten im Team schreiben und spielen
+910	Starte eine Spielidee mit einem Satz, mach daraus mit deinem Team eine verzweigte Geschichte, spiel sie im Browser und mach einen Aufgabenplan daraus. Kostenlos, ohne Installation.
+911	verzweigte Geschichte, interaktive Geschichte schreiben, Spiel-Drehbuch, Dialogbaum, Spielidee, Game-Design-Dokument, gemeinsam Geschichten schreiben, Narrative Design, Twine Alternative, Play Maybe
+912	Spielgeschichten schreiben mit Play Maybe
+913	Play Maybe ist ein kostenloses Werkzeug, mit dem Spielteams verzweigte Geschichten gemeinsam schreiben. Du beginnst mit einer Idee in einem Satz, gibst jeder Szene Entscheidungen und schreibst die Szenen, zu denen sie führen.
+914	Dein Team arbeitet gleichzeitig an derselben Geschichte. Du spielst das Geschriebene im Browser wie ein Spieler; die Prüfung zeigt Sackgassen und abgerissene Zweige. Am Ende bekommst du das Drehbuch, den Aufgabenplan oder eine Twine-Datei.
+915	Welche Daten Play Maybe speichert, wie sie gelöscht werden und welche Regeln in der Community gelten.
+916	Verwaltung
+917	Diese Seite öffnet sich nur für Admin-Konten.
+918	Admins
+919	Admin hinzufügen
+920	Öffne das Play-Maybe-Projekt in der Firebase-Konsole und geh zu Realtime Database.
+921	Füge im Stamm den Knoten
+922	hinzu, falls er fehlt.
+923	Füge darunter die E-Mail der Person als Schlüssel hinzu, mit dem Wert
+924	. Im Schlüssel steht statt jedes Punkts ein Komma:
+925	Wenn sich die Person mit diesem Google-Konto anmeldet, erscheint die Verwaltung im Kontomenü.
+926	Um einen Admin zu entfernen, lösch dieselbe Zeile. Die Liste lässt sich nicht über die Seite ändern.
+927	Suchmaschinen
+928	Sitemap:
+929	. Diese Adresse wird in der Google Search Console und den Bing Webmaster Tools eingetragen.

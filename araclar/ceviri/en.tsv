@@ -912,3 +912,25 @@ yazılmadı	not written
 Site artık İngilizce, Almanca ve İspanyolca da açılır.	The site now also opens in English, German and Spanish. The language is chosen from your browser.
 Dili sayfanın altındaki menüden	You can change the language from the menu at the bottom of the page; your choice is remembered.
 Yazdığın kurgular çevrilmez, olduğu gibi kalır.	The stories you write aren't translated; they stay as they are.
+# Arama motorları ve yönetim paneli 2026-12-18
+Play Maybe | Ekibinle dallanan oyun senaryosu yaz ve oyna	Play Maybe | Write and play branching game stories with your team
+Oyun fikrini bir cümleyle başlat, ekibinle dallanan bir hikâyeye çevir, tarayıcıda oyna ve iş planına dök. Ücretsiz, kurulum gerektirmez.	Start a game idea with one sentence, turn it into a branching story with your team, play it in the browser and turn it into a task plan. Free, nothing to install.
+oyun senaryosu yazma, dallanan hikâye, interaktif hikâye, etkileşimli kurgu, oyun fikri, diyalog ağacı, oyun tasarım belgesi, ekipçe hikâye yazma, Twine alternatifi, Play Maybe	branching narrative, interactive story maker, game writing tool, dialogue tree, choose your own adventure, game design document, collaborative story writing, narrative design, Twine alternative, Play Maybe
+Play Maybe ile oyun senaryosu yazmak	Writing game stories with Play Maybe
+Play Maybe, oyun ekiplerinin dallanan hikâyeyi birlikte yazdığı ücretsiz bir araçtır. Bir cümlelik fikirle başlarsın; her sahneye seçenek ekler, seçeneklerin götürdüğü yeni sahneleri yazarsın.	Play Maybe is a free tool where game teams write branching stories together. You start with a one-sentence idea, add choices to each scene and write the new scenes those choices lead to.
+Ekibin aynı kurguda aynı anda çalışır. Yazdığını tarayıcıda oyuncu gibi oynarsın; çıkmaz sahneleri ve kopuk dalları Kontrol gösterir. Bitince senaryo belgesini, iş planını ya da Twine dosyasını alırsın.	Your team works on the same story at the same time. You play what you wrote in the browser like a player; Check shows dead-end scenes and broken branches. When you're done, you get the script document, the task plan or a Twine file.
+Play Maybe'de hangi verinin tutulduğu, nasıl silindiği ve toplulukta uyulan kurallar.	What data Play Maybe keeps, how it is deleted, and the rules of the community.
+Yönetim paneli	Admin panel
+Bu sayfa yalnızca yönetici hesaplarıyla açılır.	This page opens only for admin accounts.
+Yöneticiler	Admins
+Yönetici eklemek	Adding an admin
+Firebase konsolunda Play Maybe projesini aç, Realtime Database bölümüne gir.	Open the Play Maybe project in the Firebase console and go to Realtime Database.
+Kökte	At the root, add the
+düğümü yoksa ekle.	node if it doesn't exist.
+Altına kişinin e-postasını anahtar olarak ekle, değeri	Under it, add the person's email as a key with the value
+olsun. Anahtarda nokta yerine virgül yazılır:	. In the key, write a comma instead of each dot:
+Kişi siteye o Google hesabıyla girince hesap menüsünde Yönetim paneli görünür.	When the person signs in with that Google account, the Admin panel appears in the account menu.
+Yöneticiyi kaldırmak için aynı satırı sil. Liste siteden değiştirilemez.	To remove an admin, delete the same row. The list can't be changed from the site.
+Arama motorları	Search engines
+Site haritası:	Sitemap:
+. Google Search Console ve Bing Webmaster Tools'a bu adres eklenir.	. Add this address to Google Search Console and Bing Webmaster Tools.

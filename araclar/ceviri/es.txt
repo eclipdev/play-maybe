@@ -907,3 +907,24 @@
 906	El sitio ahora también se abre en inglés, alemán y español. El idioma se elige según tu navegador.
 907	Puedes cambiar el idioma en el menú al final de la página; tu elección se recuerda.
 908	Las historias que escribes no se traducen; se quedan como están.
+909	Play Maybe | Escribe y juega historias ramificadas para juegos en equipo
+910	Empieza una idea de juego con una frase, conviértela con tu equipo en una historia ramificada, juégala en el navegador y pásala a un plan de tareas. Gratis, sin instalar nada.
+911	historia ramificada, historia interactiva, guion de videojuego, árbol de diálogos, idea de juego, documento de diseño de juego, escritura colaborativa, diseño narrativo, alternativa a Twine, Play Maybe
+912	Escribir historias de juego con Play Maybe
+913	Play Maybe es una herramienta gratuita en la que los equipos de juego escriben juntos historias ramificadas. Empiezas con una idea de una frase, añades opciones a cada escena y escribes las escenas nuevas a las que llevan.
+914	Tu equipo trabaja en la misma historia a la vez. Juegas lo que escribiste en el navegador como un jugador; Revisar muestra escenas sin salida y ramas sueltas. Al terminar, obtienes el guion, el plan de tareas o un archivo de Twine.
+915	Qué datos guarda Play Maybe, cómo se borran y las normas de la comunidad.
+916	Panel de administración
+917	Esta página solo se abre con cuentas de administrador.
+918	Administradores
+919	Añadir un administrador
+920	Abre el proyecto Play Maybe en la consola de Firebase y entra en Realtime Database.
+921	En la raíz, añade el nodo
+922	si no existe.
+923	Debajo, añade el correo de la persona como clave, con el valor
+924	. En la clave, cada punto se escribe como coma:
+925	Cuando la persona entra con esa cuenta de Google, el Panel de administración aparece en el menú de la cuenta.
+926	Para quitar a un administrador, borra esa misma fila. La lista no se puede cambiar desde el sitio.
+927	Buscadores
+928	Mapa del sitio:
+929	. Esta dirección se añade en Google Search Console y Bing Webmaster Tools.

@@ -11,6 +11,7 @@ const PAGES = {
   ekipler: "Ekipler",
   ekip: "Ekipler",
   kurgu: "Topluluk",
+  yonetim: "Yönetim paneli",
   sayilar: "Sayılar",
   bildirilen: "Bildirilenler",
   rehber: "Rehber",
@@ -49,13 +50,14 @@ function showPage() {
   });
   if (page === "bildirimler") $("#bell").setAttribute("aria-current", "page");
   else $("#bell").removeAttribute("aria-current");
-  document.title = page === "yaz" ? "Play Maybe" : PAGES[page] + " | Play Maybe";
+  document.title = page === "yaz" ? "Play Maybe | Ekibinle dallanan oyun senaryosu yaz ve oyna" : PAGES[page] + " | Play Maybe";
   if (page !== "ekip") Ekip.close();
   if (page === "yaz") drawLast();
   else if (page === "topluluk") drawCommunity();
   else if (page === "ekipler") Ekip.drawAll();
   else if (page === "ekip") Ekip.open(teamId);
   else if (page === "kurgu") drawPost();
+  else if (page === "yonetim") drawPanel();
   else if (page === "sayilar") drawNums();
   else if (page === "bildirilen") drawFlags();
   else if (page === "bildirimler") Sosyal.drawInbox();

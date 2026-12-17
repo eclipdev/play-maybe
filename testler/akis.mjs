@@ -510,7 +510,7 @@ try {
   await efe.until(`$("#talk [data-x=crep]")`);
   await efe.js(`$("#talk [data-x=crep]").click();await w(500);$("#postBox [data-x=report]").click();await w(700)`);
   await efe.js(`go("#bildirilen");await w(300)`);
-  ok("baskasi inceleyemez", await efe.js(`return $("#flagBox").textContent.includes("yalnızca Eclip")`));
+  ok("baskasi inceleyemez", await efe.js(`return $("#flagBox").textContent.includes("yalnızca yönetici hesaplarıyla")`));
   const ec = await person("eclip");
   await ec.go();
   await login(ec, "eclipsoftware.dev@gmail.com", "Eclip");
@@ -540,6 +540,14 @@ try {
     ),
   );
   await ec.shot("sayilar");
+  await ec.js(`go("#yonetim")`);
+  ok(
+    "yonetim paneli",
+    await ec.until(
+      `$("#panelBox a[href='#sayilar']")&&$("#admList li")?.textContent==="eclipsoftware.dev@gmail.com"&&[...$("#accMenu").querySelectorAll("[data-h=yon]")].length===1`,
+    ),
+  );
+  await ec.shot("yonetim");
 
   // 8. Profil, takip, bildirim, Keşfet
   const saveProf = async (p, ad) => {

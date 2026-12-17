@@ -303,7 +303,7 @@
         "talk": {
           ".read": "auth != null && $p.length >= 20",
           "$c": {
-            ".write": "(auth != null && ((!data.exists() && newData.exists() && auth.token.firebase.sign_in_provider !== 'anonymous' && newData.child('uid').val() === auth.uid && root.child('vitrin/' + $p).exists()) || (!newData.exists() && (data.child('uid').val() === auth.uid || root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists())))) || (auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true && !newData.exists())",
+            ".write": "(auth != null && ((!data.exists() && newData.exists() && auth.token.firebase.sign_in_provider !== 'anonymous' && newData.child('uid').val() === auth.uid && root.child('vitrin/' + $p).exists()) || (!newData.exists() && (data.child('uid').val() === auth.uid || root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists())))) || (auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true) && !newData.exists())",
             ".validate": "$c.length <= 20 && newData.hasChildren(['uid', 'by', 'text', 't'])",
             "uid": {
               ".validate": "newData.isString()"
@@ -322,7 +322,7 @@
                 ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && data.parent().parent().child('text').exists() && newData.val() === true",
                 ".validate": "newData.val() === true"
               },
-              ".write": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true && !newData.exists()"
+              ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true) && !newData.exists()"
             },
             "re": {
               ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20 && newData.val() !== $c && root.child('plays/' + $p + '/talk/' + newData.val() + '/text').exists() && !root.child('plays/' + $p + '/talk/' + newData.val() + '/re').exists()"
@@ -338,7 +338,7 @@
       ".read": "auth != null",
       ".indexOn": ["t"],
       "$p": {
-        ".write": "(auth != null && root.child('pubs/' + $p).exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists() && !root.child('yasak/' + $p).exists()) || (auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true && !newData.exists())",
+        ".write": "(auth != null && root.child('pubs/' + $p).exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists() && !root.child('yasak/' + $p).exists()) || (auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true) && !newData.exists())",
         ".validate": "newData.hasChildren(['title', 'by', 'want', 't'])",
         "title": {
           ".validate": "newData.isString() && newData.val().length <= 60"
@@ -363,7 +363,7 @@
           ".validate": "newData.isNumber()"
         },
         "r": {
-          ".write": "(auth != null && root.child('vitrin/' + $p + '/t').exists() && newData.val() === (data.exists() ? data.val() : 0) + 1 && !root.child('reports/' + $p + '/' + auth.uid).exists()) || (auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true && !newData.exists())",
+          ".write": "(auth != null && root.child('vitrin/' + $p + '/t').exists() && newData.val() === (data.exists() ? data.val() : 0) + 1 && !root.child('reports/' + $p + '/' + auth.uid).exists()) || (auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true) && !newData.exists())",
           ".validate": "newData.isNumber()"
         },
         "$x": {
@@ -437,7 +437,7 @@
       }
     },
     "stat": {
-      ".read": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true",
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
       "$d": {
         ".validate": "$d.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)",
         "$e": {
@@ -447,18 +447,18 @@
       }
     },
     "yasak": {
-      ".read": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true",
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
       "$p": {
         ".read": "auth != null",
-        ".write": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true",
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
         ".validate": "$p.length >= 20 && newData.val() === true"
       }
     },
     "sikayet": {
-      ".read": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true",
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
       "$p": {
         "$c": {
-          ".write": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true && !newData.exists()",
+          ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true) && !newData.exists()",
           "$u": {
             ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('plays/' + $p + '/talk/' + $c + '/text').exists() && newData.val() === true",
             ".validate": "newData.val() === true"
@@ -467,7 +467,7 @@
       }
     },
     "hata": {
-      ".read": "auth != null && auth.token.email === 'eclipsoftware.dev@gmail.com' && auth.token.email_verified === true",
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
       "$d": {
         ".validate": "$d.matches(/^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$/)",
         "$e": {
@@ -691,6 +691,12 @@
         "$k": {
           ".validate": "newData.val() === false && ($k === 'takip' || $k === 'yorum' || $k === 'yanit' || $k === 'istek' || $k === 'davet' || $k === 'begeni')"
         }
+      }
+    },
+    "yoneticiler": {
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
+      "$e": {
+        ".read": "auth != null && auth.token.email_verified === true && auth.token.email.toLowerCase().replace('.', ',') === $e"
       }
     }
   }

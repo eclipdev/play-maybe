@@ -157,8 +157,9 @@ const Hesap = (() => {
     if (!hint.hidden && !hint.firstChild)
       hint.innerHTML =
         'Yalnızca bu cihazda duruyorlar. <button class="lnk" type="button" id="hintIn">Giriş yaparsan</button> telefonunda da açılır.';
+    if (u && typeof adminDenetle === "function") adminDenetle(u.email, draw);
     if (u)
-      menu.innerHTML = `<p><b>${esc(name)}</b><small>${esc(u.email)}</small><small id="accSt">${esc(state)}</small></p>${isAdmin() ? `<button type="button" role="menuitem" data-h="say">Kullanım sayıları</button><button type="button" role="menuitem" data-h="flag">Bildirilenler</button>` : ""}<button type="button" role="menuitem" data-h="pro">Profilim</button><button type="button" role="menuitem" data-h="bil">Bildirimler</button><button type="button" role="menuitem" data-h="ad">Adını değiştir</button><button type="button" role="menuitem" data-h="cik">Çıkış yap</button><button type="button" role="menuitem" data-h="sil">Hesabımı sil</button>`;
+      menu.innerHTML = `<p><b>${esc(name)}</b><small>${esc(u.email)}</small><small id="accSt">${esc(state)}</small></p>${isAdmin() ? `<button type="button" role="menuitem" data-h="yon">Yönetim paneli</button><button type="button" role="menuitem" data-h="say">Kullanım sayıları</button><button type="button" role="menuitem" data-h="flag">Bildirilenler</button>` : ""}<button type="button" role="menuitem" data-h="pro">Profilim</button><button type="button" role="menuitem" data-h="bil">Bildirimler</button><button type="button" role="menuitem" data-h="ad">Adını değiştir</button><button type="button" role="menuitem" data-h="cik">Çıkış yap</button><button type="button" role="menuitem" data-h="sil">Hesabımı sil</button>`;
   }
 
   const G =
@@ -288,6 +289,7 @@ const Hesap = (() => {
     show(false);
     if (a === "cik") out();
     else if (a === "sil") remove();
+    else if (a === "yon") go("#yonetim");
     else if (a === "say") go("#sayilar");
     else if (a === "flag") go("#bildirilen");
     else if (a === "pro") go("#profil");

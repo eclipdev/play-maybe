@@ -263,3 +263,13 @@ select.dilsec:focus-visible {
   outline: none;
   box-shadow: inset 0 0 0 1.5px var(--stroke), 0 0 0 3px var(--idea);
 }
+
+/* Yönetim paneli */
+.panelacts { margin: 4px 0 8px; }
+ol.adim { padding-left: 1.3em; line-height: 1.6; max-width: 68ch; }
+ol.adim li + li { margin-top: 6px; }
+
+/* Ana sayfada Play Maybe'yi ilk kez görenler için kısa tanıtım */
+.nedir { margin-top: 48px; max-width: 64ch; }
+.nedir h2 { font-size: 19px; letter-spacing: -.01em; margin: 0 0 8px; }
+.nedir p { color: var(--soft); line-height: 1.6; margin: 0 0 10px; }

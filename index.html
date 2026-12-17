@@ -3,19 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Play Maybe</title>
-<meta name="description" content="Oyun fikrini bir cümleyle başlat, ekibinle dallandır, oynat ve somut bir plana dök.">
+<title>Play Maybe | Ekibinle dallanan oyun senaryosu yaz ve oyna</title>
+<meta name="description" content="Oyun fikrini bir cümleyle başlat, ekibinle dallanan bir hikâyeye çevir, tarayıcıda oyna ve iş planına dök. Ücretsiz, kurulum gerektirmez.">
+<meta name="keywords" content="oyun senaryosu yazma, dallanan hikâye, interaktif hikâye, etkileşimli kurgu, oyun fikri, diyalog ağacı, oyun tasarım belgesi, ekipçe hikâye yazma, Twine alternatifi, Play Maybe">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Eclip">
+<link rel="canonical" href="https://playmaybe.com/">
+<link rel="alternate" hreflang="tr" href="https://playmaybe.com/">
+<link rel="alternate" hreflang="en" href="https://playmaybe.com/?lang=en">
+<link rel="alternate" hreflang="de" href="https://playmaybe.com/?lang=de">
+<link rel="alternate" hreflang="es" href="https://playmaybe.com/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://playmaybe.com/">
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta property="og:title" content="Play Maybe">
-<meta property="og:description" content="Oyun fikrini ekibinle dallandır, oynat ve plana dök.">
+<meta property="og:title" content="Play Maybe | Ekibinle dallanan oyun senaryosu yaz ve oyna">
+<meta property="og:description" content="Oyun fikrini bir cümleyle başlat, ekibinle dallanan bir hikâyeye çevir, tarayıcıda oyna ve iş planına dök. Ücretsiz, kurulum gerektirmez.">
+<meta property="og:url" content="https://playmaybe.com/">
+<meta property="og:site_name" content="Play Maybe">
+<meta property="og:locale" content="tr_TR">
 <meta property="og:image" content="https://playmaybe.com/paylas.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Play Maybe logosu">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Play Maybe | Ekibinle dallanan oyun senaryosu yaz ve oyna">
+<meta name="twitter:description" content="Oyun fikrini bir cümleyle başlat, ekibinle dallanan bir hikâyeye çevir, tarayıcıda oyna ve iş planına dök. Ücretsiz, kurulum gerektirmez.">
+<meta name="twitter:image" content="https://playmaybe.com/paylas.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://playmaybe.com/#site","url":"https://playmaybe.com/","name":"Play Maybe","inLanguage":["tr","en","de","es"],"publisher":{"@id":"https://playmaybe.com/#eclip"}},{"@type":"Organization","@id":"https://playmaybe.com/#eclip","name":"Eclip","email":"eclipsoftware.dev@gmail.com","logo":"https://playmaybe.com/icon-512.png"},{"@type":"WebApplication","name":"Play Maybe","url":"https://playmaybe.com/","applicationCategory":"DesignApplication","applicationSubCategory":"Oyun senaryosu ve dallanan hikâye yazma","operatingSystem":"Web","browserRequirements":"JavaScript gerektirir","inLanguage":["tr","en","de","es"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"image":"https://playmaybe.com/paylas.png","description":"Oyun fikrini bir cümleyle başlat, ekibinle dallanan bir hikâyeye çevir, tarayıcıda oyna ve iş planına dök. Ücretsiz, kurulum gerektirmez.","featureList":["Bir cümlelik fikirden sahne taslağı","Ekipçe aynı anda dallanan hikâye yazma","Tarayıcıda oynanabilir önizleme","Kontrol: çıkmaz sahne ve kopuk dal uyarıları","İş planı ve senaryo belgesi","Twine dosyası olarak dışa aktarma","Türkçe, İngilizce, Almanca ve İspanyolca arayüz"],"publisher":{"@id":"https://playmaybe.com/#eclip"}}]}</script>
 <meta name="theme-color" content="#f1f2f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +40,7 @@
 <link rel="stylesheet" href="stil.css?v=a4b3bde2">
 <link rel="stylesheet" href="ekler.css?v=3c064642">
 <link rel="stylesheet" href="duzen.css?v=31b3d5ab">
-<link rel="stylesheet" href="kimlik.css?v=0d370133">
+<link rel="stylesheet" href="kimlik.css?v=83413523">
 </head>
 <body>
 
@@ -55,6 +72,11 @@
     <div class="starters" id="starters"></div>
     <div id="lastBox" hidden></div>
     <div id="dash"></div>
+    <section class="nedir" aria-labelledby="nedirT">
+      <h2 id="nedirT">Play Maybe ile oyun senaryosu yazmak</h2>
+      <p>Play Maybe, oyun ekiplerinin dallanan hikâyeyi birlikte yazdığı ücretsiz bir araçtır. Bir cümlelik fikirle başlarsın; her sahneye seçenek ekler, seçeneklerin götürdüğü yeni sahneleri yazarsın.</p>
+      <p>Ekibin aynı kurguda aynı anda çalışır. Yazdığını tarayıcıda oyuncu gibi oynarsın; çıkmaz sahneleri ve kopuk dalları Kontrol gösterir. Bitince senaryo belgesini, iş planını ya da Twine dosyasını alırsın.</p>
+    </section>
   </section>
   <section id="p-kurgular" hidden>
     <div class="ph"><h1>Kurgularım</h1><button class="btn main" type="button" id="newBtn">Yeni kurgu</button></div>
@@ -98,6 +120,10 @@
   <section id="p-rehber" hidden>
     <div id="rehberBox"></div>
   </section>
+  <section id="p-yonetim" hidden>
+    <h1>Yönetim paneli</h1>
+    <div id="panelBox"></div>
+  </section>
   <section id="p-sayilar" hidden>
     <h1>Kullanım sayıları</h1>
     <div id="numBox"></div>
@@ -119,16 +145,16 @@
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 <div id="toast" role="status"><span id="toastText"></span><button type="button" id="toastBtn" hidden></button></div>
 
-<script src="dil.js?v=870597cb"></script>
+<script src="dil.js?v=60a75be0"></script>
 <script src="ayar.js?v=2d959213"></script>
-<script src="ortak.js?v=a643081a"></script>
+<script src="ortak.js?v=5b74d2b5"></script>
 <script src="kontrol.js?v=d525913f"></script>
 <script src="temel.js?v=06526055"></script>
 <script src="yuzey.js?v=8b299d96"></script>
 <script src="kart.js?v=e949172c"></script>
 <script src="uygulama.js?v=67b63073"></script>
 <script src="birlikte.js?v=572e2fec"></script>
-<script src="hesap.js?v=37014b3e"></script>
+<script src="hesap.js?v=0ff38b64"></script>
 <script src="yapayzeka.js?v=0b3552fc"></script>
 <script src="dallar.js?v=1e0df16e"></script>
 <script src="yan.js?v=f7c8b6ee"></script>
@@ -140,11 +166,11 @@
 <script src="sohbet.js?v=9443c92b"></script>
 <script src="ses.js?v=cf1df969"></script>
 <script src="yeni.js?v=7920cf82"></script>
-<script src="yonetim.js?v=7a8d962b"></script>
+<script src="yonetim.js?v=31bbb1ba"></script>
 <script src="ekipler.js?v=90d754e5"></script>
 <script src="sosyal.js?v=e67976b0"></script>
 <script src="rehber.js?v=85ff35f4"></script>
-<script src="sayfalar.js?v=27abf40e"></script>
+<script src="sayfalar.js?v=8e997672"></script>
 <script src="acilis.js?v=b52c0a18"></script>
 </body>
 </html>

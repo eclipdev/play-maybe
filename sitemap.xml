@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://playmaybe.com/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://playmaybe.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/?lang=en</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://playmaybe.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/?lang=de</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://playmaybe.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/?lang=es</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://playmaybe.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/gizlilik.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/gizlilik.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/gizlilik.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/gizlilik.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://playmaybe.com/gizlilik.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/gizlilik.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/gizlilik.html?lang=en</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/gizlilik.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/gizlilik.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/gizlilik.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://playmaybe.com/gizlilik.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/gizlilik.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/gizlilik.html?lang=de</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/gizlilik.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/gizlilik.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/gizlilik.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://playmaybe.com/gizlilik.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/gizlilik.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/gizlilik.html?lang=es</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/gizlilik.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/gizlilik.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/gizlilik.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://playmaybe.com/gizlilik.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/gizlilik.html"/>
+  </url>
+</urlset>

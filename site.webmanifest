@@ -1,7 +1,7 @@
 {
   "name": "Play Maybe",
   "short_name": "Play Maybe",
-  "description": "Oyun fikrini ekibinle dallandır, oynat ve plana dök.",
+  "description": "Oyun fikrini bir cümleyle başlat, ekibinle dallanan bir hikâyeye çevir, tarayıcıda oyna ve iş planına dök.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
@@ -21,5 +21,11 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "categories": [
+    "games",
+    "productivity",
+    "education"
+  ],
+  "id": "./"
 }

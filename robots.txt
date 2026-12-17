@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /araclar/
+Disallow: /testler/
+
+Sitemap: https://playmaybe.com/sitemap.xml

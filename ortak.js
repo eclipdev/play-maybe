@@ -674,6 +674,15 @@ const Ortak = (() => {
     ban: pub => call("PATCH", "", { ["yasak/" + pub]: true, ["vitrin/" + pub]: null }),
     unban: pub => call("DELETE", "yasak/" + pub),
     bans: async () => Object.keys((await call("GET", "yasak")) || {}),
+    /* Yöneticiler Firebase konsolunda /yoneticiler altına eklenir: anahtar e-postanın noktaları virgüle çevrilmiş hali. */
+    yoneticiAnahtar: e => String(e || "").toLowerCase().replace(/\./g, ","),
+    async yoneticiMi(e) {
+      return (await call("GET", "yoneticiler/" + encodeURIComponent(this.yoneticiAnahtar(e))).catch(() => null)) === true;
+    },
+    yoneticiler: async () =>
+      Object.entries((await call("GET", "yoneticiler")) || {})
+        .filter(([, v]) => v === true)
+        .map(([k]) => k.replace(/,/g, ".")),
     clearComment: (pub, id) =>
       call("PATCH", "", { ["plays/" + pub + "/talk/" + id + "/r"]: null, ["sikayet/" + pub + "/" + id]: null }),
     cutComment: (pub, id) =>
