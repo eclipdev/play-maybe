@@ -1,0 +1,249 @@
+/* Play Maybe kimliği. Logodan gelir: kalın mürekkep dış çizgi, yuvarlak uçlar, iki yol rengi.
+   Turkuaz oyuncunun geçtiği yol ve sayılar, mor fikirler ve seçili yer. Diğer her şey kâğıt ve mürekkep.
+   Bu dosya en son yüklenir; kaldırılırsa site eski görünümüne döner. */
+:root {
+  --ground: #edf2f1;
+  --card: #fff;
+  --ink: #17141f;
+  --soft: #4d4860;
+  --faint: #7c7690;
+  --ring: rgba(23, 20, 31, 0.16);
+  --fill: #e2ebe9;
+  --fill2: #d3e0dd;
+  --edge: #aebcb9;
+  --stroke: #17141f;
+  --sun: #33d6cc;
+  --on-sun: #17141f;
+  --idea: #9d8afa;
+  --on-idea: #17141f;
+  --bar: rgba(255, 255, 255, 0.86);
+  --shadow: 0 0 0 2px var(--stroke), 0 4px 0 2px var(--stroke);
+  --line: 0 0 0 2px var(--stroke);
+  --font: "Rubik", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #1a1724;
+    --card: #252132;
+    --ink: #f3f1f8;
+    --soft: #b8b2c9;
+    --faint: #8f89a3;
+    --ring: rgba(255, 255, 255, 0.12);
+    --fill: #302b41;
+    --fill2: #3b354f;
+    --edge: #4f4867;
+    --stroke: #5f5780;
+    --cat-line: #8f89a3;
+    --bar: rgba(37, 33, 50, 0.86);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #1a1724;
+  --card: #252132;
+  --ink: #f3f1f8;
+  --soft: #b8b2c9;
+  --faint: #8f89a3;
+  --ring: rgba(255, 255, 255, 0.12);
+  --fill: #302b41;
+  --fill2: #3b354f;
+  --edge: #4f4867;
+  --stroke: #5f5780;
+  --cat-line: #8f89a3;
+  --bar: rgba(37, 33, 50, 0.86);
+  color-scheme: dark;
+}
+
+/* Yazı: tek aile, yuvarlak uçlu, logonun çizgisiyle aynı karakterde. */
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+#p-yaz h1 {
+  font-size: clamp(30px, 4.2vw, 40px);
+}
+
+/* Düğmeler: logodaki gibi yuvarlak uçlu ve dış çizgili. Ana düğme çıkartma gibi kalkık durur, basınca yerine oturur. */
+.btn,
+.btn.line {
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--stroke);
+}
+.btn.main {
+  background: var(--sun);
+  color: var(--on-sun);
+  font-weight: 600;
+  box-shadow:
+    0 0 0 2px var(--stroke),
+    0 3px 0 2px var(--stroke);
+  transition:
+    transform 120ms var(--ease-out),
+    box-shadow 120ms var(--ease-out);
+}
+.btn.main:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 2px var(--stroke);
+}
+.btn:disabled {
+  box-shadow: inset 0 0 0 2px var(--edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn.main:active {
+    transform: none;
+  }
+}
+
+/* Menü: seçili sayfa mor bir etiket gibi işaretlenir. */
+#nav {
+  box-shadow: 2px 0 0 var(--stroke);
+}
+#nav nav a,
+#teamNav a {
+  border-radius: 999px;
+  color: var(--soft);
+}
+#nav a[aria-current] {
+  color: var(--on-idea);
+  background: var(--idea);
+  box-shadow: 0 0 0 2px var(--stroke);
+}
+.n {
+  box-shadow: 0 0 0 1.5px var(--stroke);
+}
+
+/* Başlangıç kutusu: oyunun ilk sayfası. */
+.startbox {
+  border-radius: 22px;
+}
+
+/* Hazır başlangıçlar birer dal: her biri logodaki oklardan biriyle, turkuaz ve mor sırayla. */
+.starters .row {
+  gap: 12px;
+  color: var(--ink);
+}
+.starters .row::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: var(--sun);
+  -webkit-mask: var(--ok) center / contain no-repeat;
+  mask: var(--ok) center / contain no-repeat;
+}
+.starters .row:nth-child(even)::before {
+  background: var(--idea);
+  transform: scaleX(-1);
+}
+.starters {
+  --ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 15 14 4M6 3.5h8.5V12' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media (hover: hover) and (pointer: fine) {
+  .starters .row:hover {
+    background: var(--card);
+    box-shadow: 0 0 0 2px var(--stroke);
+  }
+}
+
+/* Pencereler ve kartlar dış çizgiyle ayrılır, bulanık gölge yok. */
+dialog {
+  border-radius: 20px;
+}
+dialog::backdrop {
+  background: rgba(23, 20, 31, 0.5);
+}
+
+/* Oyunculardan gelen fikirler mor: oyuncunun yolu turkuaz kalır, ikisi karışmaz. */
+.idea {
+  background: color-mix(in srgb, var(--idea) 24%, var(--card));
+}
+.idea .btn {
+  background: var(--idea);
+  color: var(--on-idea);
+}
+
+/* Araç çubuğundaki düğmeler çizgisiz kalır; yalnızca ana iş (Oyna) çıkartma gibi durur. */
+.bar .btn:not(.main) {
+  background: transparent;
+  box-shadow: none;
+}
+.bar .btn.main,
+.top .bar .btn.main {
+  background: var(--sun);
+  color: var(--on-sun);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn.main:hover,
+  .bar .btn.main:hover,
+  .top .bar .btn.main:hover {
+    background: color-mix(in srgb, var(--sun) 82%, var(--card));
+  }
+}
+.brand img {
+  width: 30px;
+  height: 30px;
+}
+
+/* Alanlar ve etiketler aynı mürekkep çizgiyle; odak mor halka. */
+.field {
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--stroke);
+}
+.field:focus {
+  box-shadow:
+    inset 0 0 0 2px var(--stroke),
+    0 0 0 3px var(--idea);
+}
+.tg {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--stroke);
+  color: var(--ink);
+}
+
+/* Sekmeler ve süzgeçler: seçili olan menüdeki gibi mor. */
+.modes {
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+}
+.modes button,
+.halls button {
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px var(--stroke);
+  color: var(--ink);
+}
+.modes button[aria-pressed="true"],
+.halls button[aria-pressed="true"] {
+  background: var(--idea);
+  color: var(--on-idea);
+  box-shadow: inset 0 0 0 2px var(--stroke);
+}
+
+/* Kurgu kartlarının üstüne gelince kart çıkartma gibi kalkar. */
+@media (hover: hover) and (pointer: fine) {
+  .sc .open:hover,
+  button.post:hover {
+    box-shadow: var(--shadow);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #nav a[aria-current]:hover {
+    background: var(--idea);
+  }
+}
+
+/* Telefonda alt menü: seçili sekme mor ve yuvarlak köşeli bir etiket. */
+@media (max-width: 860px) {
+  #nav {
+    box-shadow: 0 -2px 0 var(--stroke);
+  }
+  #nav nav a,
+  #nav nav a[aria-current] {
+    border-radius: 16px;
+  }
+  #nav nav a[aria-current] {
+    background: var(--idea);
+  }
+}

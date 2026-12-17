@@ -133,6 +133,16 @@ const Rehber = (() => {
   /* En yeni en üstte. v yalnızca karşılaştırma içindir, ekranda tarih görünür. */
   const NOTES = [
     {
+      v: "2026-12-17e",
+      t: "Yeni görünüm",
+      d: "17 Aralık 2026",
+      l: [
+        "Site yeni logomuzun çizgisiyle yenilendi: kalın dış çizgiler, turkuaz ve mor.",
+        "Turkuaz oyuncunun yolunu ve ana düğmeleri, mor oyunculardan gelen fikirleri ve bulunduğun sayfayı gösterir.",
+        "Yazı tipi değişti; açık ve koyu temada her şey aynı yerde.",
+      ],
+    },
+    {
       v: "2026-12-17d",
       t: "Kurgularım yalnızca senin",
       d: "17 Aralık 2026",
