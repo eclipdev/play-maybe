@@ -928,3 +928,41 @@
 927	Buscadores
 928	Mapa del sitio:
 929	. Esta dirección se añade en Google Search Console y Bing Webmaster Tools.
+930	Foro
+931	Título
+932	Reportado. Los administradores lo revisarán.
+933	Este tema no existe
+934	Busco equipo
+935	El foro necesita conexión a internet.
+936	Volver al foro
+937	No se pudo enviar. Revisa tu conexión y vuelve a intentarlo en un momento.
+938	Abrir un tema
+939	Inicia sesión para abrir temas y responder. Para leer no hace falta.
+940	Tema abierto.
+941	No se pudo cargar el tema. Revisa tu conexión.
+942	Tema borrado.
+943	Tipo de tema
+944	Borrar el tema y sus respuestas: pulsa de nuevo
+945	No se pudieron cargar los temas. Revisa tu conexión.
+946	Abrir tema
+947	Buscamos guionista para nuestro juego de terror
+948	Comparto mi historia
+949	¿Qué buscas o qué quieres preguntar? Con detalles es más fácil recibir respuestas.
+950	Puede que se haya borrado o que el enlace esté incompleto.
+951	Pulsa de nuevo para borrar
+952	Pregunta, encuentra compañeros de equipo y pide opiniones sobre tu idea o tu historia. Las normas están en la página
+953	privacidad y normas de la comunidad
+954	.
+955	Respuesta borrada.
+956	Escribe tu respuesta
+957	{} reportes
+958	Aún no hay temas de este tipo.
+959	Aún no hay temas. Abre el primero.
+960	Aún no hay respuestas.
+961	Inicia sesión para responder.
+962	Tu respuesta
+963	Texto
+964	Todos
+965	Pregunta
+966	Los temas y respuestas que publicas en el foro
+967	los ve cualquiera que abra la aplicación, junto con el nombre de tu cuenta de Google o de tu perfil. Puedes borrar tu tema o tu respuesta cuando quieras; al borrar un tema también se borran sus respuestas. Quien abrió un tema puede borrar las respuestas de ese tema.

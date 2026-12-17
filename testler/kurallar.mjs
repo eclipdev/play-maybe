@@ -543,5 +543,41 @@ check("sayaclari baskasi okuyamaz", await call(G, "GET", "stat"), false);
   check("kaydetme ozel", await call(T, "PUT", "users/" + S.uid + "/saved/" + VP, Date.now()), false);
   check("kaydetme", await call(S, "PUT", "users/" + S.uid + "/saved/" + VP, Date.now()), true);
 }
+// Forum
+{
+  const F1 = await google("forum1"),
+    F2 = await google("forum2"),
+    F3 = await google("forum3"),
+    Y = await google("eclip", "eclipsoftware.dev@gmail.com"),
+    sv = { ".sv": "timestamp" },
+    konu = u => ({ u: u.uid, n: "Deniz", b: "Ekip arıyorum", x: "Korku oyunu için yazar lazım.", t: sv, k: "ekip" }),
+    yanit = u => ({ u: u.uid, n: "Ada", x: "Ben varım.", t: sv }),
+    K = "forum/" + id("f");
+  check("anonim konu acamaz", await call(X, "PATCH", "", { [K]: konu(X), ["lim/" + X.uid]: sv }), false);
+  check("hiz siniri olmadan konu yok", await call(F1, "PUT", K, konu(F1)), false);
+  check("baskasi adina konu yok", await call(F1, "PATCH", "", { [K]: konu(F2), ["lim/" + F1.uid]: sv }), false);
+  check("yanlis kategori yok", await call(F1, "PATCH", "", { [K]: { ...konu(F1), k: "reklam" }, ["lim/" + F1.uid]: sv }), false);
+  check("konu acilir", await call(F1, "PATCH", "", { [K]: konu(F1), ["lim/" + F1.uid]: sv }), true);
+  check("konu okunur", await call(X, "GET", K), true);
+  check("liste okunur", await call(X, "GET", "forum"), true);
+  check("oturumsuz okunmaz", await call(null, "GET", "forum"), false);
+  check("konu degistirilemez", await call(F1, "PUT", K + "/x", "Baska metin"), false);
+  check("baskasi konuyu silemez", await call(F2, "DELETE", K), false);
+  await wait(2100);
+  const R = "forumy/" + K.slice(6) + "/" + id("y");
+  check("yanit yazilir", await call(F2, "PATCH", "", { [R]: yanit(F2), ["lim/" + F2.uid]: sv }), true);
+  check("hemen ikinci yanit yok", await call(F2, "PATCH", "", { [R + "b"]: yanit(F2), ["lim/" + F2.uid]: sv }), false);
+  check("olmayan konuya yanit yok", await call(F1, "PATCH", "", { ["forumy/yok/" + id("y")]: yanit(F1), ["lim/" + F1.uid]: sv }), false);
+  check("konu bildirilir", await call(F2, "PUT", K + "/r/" + F2.uid, true), true);
+  check("baskasi adina bildirim yok", await call(F2, "PUT", K + "/r/" + F1.uid, true), false);
+  check("yanit bildirilir", await call(F1, "PUT", R + "/r/" + F1.uid, true), true);
+  check("baskasi yaniti silemez", await call(F3, "DELETE", R), false);
+  check("yazan yanitini siler", await call(F2, "DELETE", R), true);
+  check("yonetici konuyu siler", await call(Y, "PATCH", "", { [K]: null, ["forumy/" + K.slice(6)]: null }), true);
+  await wait(2100);
+  const K2 = "forum/" + id("f");
+  await call(F1, "PATCH", "", { [K2]: konu(F1), ["lim/" + F1.uid]: sv });
+  check("yazan konuyu ve yanitlari siler", await call(F1, "PATCH", "", { [K2]: null, ["forumy/" + K2.slice(6)]: null }), true);
+}
 console.log(bad ? bad + " test kaldi" : "hepsi gecti");
 process.exit(bad ? 1 : 0);

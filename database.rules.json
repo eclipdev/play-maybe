@@ -698,6 +698,73 @@
       "$e": {
         ".read": "auth != null && auth.token.email_verified === true && auth.token.email.toLowerCase().replace('.', ',') === $e"
       }
+    },
+    "forum": {
+      ".read": "auth != null",
+      ".indexOn": ["t"],
+      "$k": {
+        ".write": "(auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && !data.exists() && $k.length <= 24 && newData.child('u').val() === auth.uid && newData.parent().parent().child('lim/' + auth.uid).val() === now) || (auth != null && data.exists() && !newData.exists() && (data.child('u').val() === auth.uid || (auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true))))",
+        ".validate": "newData.hasChildren(['u', 'n', 'b', 'x', 't', 'k'])",
+        "u": {
+          ".validate": "newData.isString()"
+        },
+        "n": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+        },
+        "b": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 100"
+        },
+        "x": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 2000"
+        },
+        "t": {
+          ".validate": "newData.isNumber() && (newData.val() === now || newData.val() === data.val())"
+        },
+        "k": {
+          ".validate": "newData.val() === 'soru' || newData.val() === 'fikir' || newData.val() === 'ekip' || newData.val() === 'paylas' || newData.val() === 'diger'"
+        },
+        "r": {
+          "$u": {
+            ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && auth.uid === $u && root.child('forum/' + $k + '').exists()",
+            ".validate": "newData.val() === true"
+          }
+        },
+        "$x": {
+          ".validate": false
+        }
+      }
+    },
+    "forumy": {
+      ".read": "auth != null",
+      "$k": {
+        ".write": "auth != null && !newData.exists() && (root.child('forum/' + $k + '/u').val() === auth.uid || (auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true)))",
+        ".indexOn": ["t"],
+        "$r": {
+          ".write": "(auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && !data.exists() && $r.length <= 24 && root.child('forum/' + $k).exists() && newData.child('u').val() === auth.uid && newData.parent().parent().parent().child('lim/' + auth.uid).val() === now) || (auth != null && data.exists() && !newData.exists() && (data.child('u').val() === auth.uid || (auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true))))",
+          ".validate": "newData.hasChildren(['u', 'n', 'x', 't'])",
+          "u": {
+            ".validate": "newData.isString()"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+          },
+          "x": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 1000"
+          },
+          "t": {
+            ".validate": "newData.isNumber() && (newData.val() === now || newData.val() === data.val())"
+          },
+          "r": {
+            "$u": {
+              ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && auth.uid === $u && root.child('forumy/' + $k + '/' + $r + '').exists()",
+              ".validate": "newData.val() === true"
+            }
+          },
+          "$x": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }

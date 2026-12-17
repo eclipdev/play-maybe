@@ -548,6 +548,26 @@ try {
     ),
   );
   await ec.shot("yonetim");
+  // Forum: Efe konu açar, Eclip yanıtlar, Efe yanıtı bildirir, Eclip konuyu siler
+  await efe.js(`go("#forum")`);
+  ok("forum acilir", await efe.until(`$("#fYeni")&&$("#fList .sub, #fList a")`));
+  await efe.js(`$("#fK").value="ekip";$("#fB").value="Korku oyunu için yazar arıyoruz";$("#fX").value="Bodrum katında geçen bir hikâye.";$("#fYeni [type=submit]").click()`);
+  ok("konu acilir", await efe.until(`location.hash.startsWith("#f=")&&$("#konuBox h1")?.textContent==="Korku oyunu için yazar arıyoruz"`, 8000));
+  const fid = await efe.js(`return location.hash.slice(3)`);
+  await ec.js(`go("#f=${fid}")`);
+  ok("baskasi konuyu gorur", await ec.until(`$("#konuBox .fx")?.textContent==="Bodrum katında geçen bir hikâye."`));
+  await ec.js(`$("#fYx").value="Ben yazarım.";$("#fY [type=submit]").click()`);
+  ok("yanit gorunur", await ec.until(`$("#konuBox .talk [data-r] p")?.textContent==="Ben yazarım."`, 8000));
+  await efe.js(`Forum.konu("${fid}")`);
+  ok("konu sahibi yaniti gorur", await efe.until(`$("#konuBox .talk [data-r]")`));
+  await ec.js(`go("#forum")`);
+  ok("forum listesinde konu", await ec.until(`$("#fList a[href='#f=${fid}']")`));
+  await ec.js(`go("#f=${fid}")`);
+  await ec.until(`$("#konuBox [data-fo=sil]")`);
+  await ec.js(`$("#konuBox [data-fo=sil]").click()`);
+  ok("silmek iki basis ister", await ec.until(`$("#konuBox [data-fo=sil2]")`));
+  await ec.js(`$("#konuBox [data-fo=sil2]").click()`);
+  ok("yonetici konuyu siler", await ec.until(`location.hash==="#forum"&&!$("#fList a[href='#f=${fid}']")&&$("#fList li")`, 8000));
 
   // 8. Profil, takip, bildirim, Keşfet
   const saveProf = async (p, ad) => {
@@ -583,7 +603,7 @@ try {
   ok("takip edilir", await efe.until(`$("#personBox [data-so=follow]")?.textContent==="Takip ediliyor"`));
   ok("takipci sayisi", await efe.until(`$("#personBox .counts b")?.textContent==="1"`));
   await efe.shot("profil-sayfa");
-  await wait(600);
+  await wait(2800); // bildirim hız sınırına takılırsa 2,3 sn sonra yeniden gönderilir
   await can.js("await Sosyal.poll()");
   ok("zil sayisi", await can.until(`$("#bellN").textContent==="1"&&!$("#bellN").hidden`));
   await can.js(`go("#bildirimler")`);

@@ -928,3 +928,41 @@
 927	Suchmaschinen
 928	Sitemap:
 929	. Diese Adresse wird in der Google Search Console und den Bing Webmaster Tools eingetragen.
+930	Forum
+931	Titel
+932	Gemeldet. Die Admins sehen es sich an.
+933	Dieses Thema gibt es nicht
+934	Suche ein Team
+935	Das Forum braucht eine Internetverbindung.
+936	Zurück zum Forum
+937	Konnte nicht gesendet werden. Prüf deine Verbindung und versuch es gleich noch einmal.
+938	Thema eröffnen
+939	Melde dich an, um Themen zu eröffnen und zu antworten. Zum Lesen brauchst du keine Anmeldung.
+940	Thema eröffnet.
+941	Das Thema konnte nicht geladen werden. Prüf deine Verbindung.
+942	Thema gelöscht.
+943	Art des Themas
+944	Thema und Antworten löschen: noch einmal drücken
+945	Die Themen konnten nicht geladen werden. Prüf deine Verbindung.
+946	Thema eröffnen
+947	Wir suchen jemanden zum Schreiben für unser Horrorspiel
+948	Ich teile meine Geschichte
+949	Was suchst du, was willst du fragen? Mit Details bekommst du leichter Antworten.
+950	Es wurde vielleicht gelöscht oder der Link ist unvollständig.
+951	Zum Löschen noch einmal drücken
+952	Stell Fragen, finde Teammitglieder, hol dir Rückmeldung zu deiner Idee oder Geschichte. Die Regeln stehen auf der Seite
+953	Datenschutz und Community-Regeln
+954	.
+955	Antwort gelöscht.
+956	Schreib deine Antwort
+957	{} Meldungen
+958	Noch keine Themen dieser Art.
+959	Noch keine Themen. Eröffne das erste.
+960	Noch keine Antworten.
+961	Melde dich an, um zu antworten.
+962	Deine Antwort
+963	Text
+964	Alle
+965	Frage
+966	Deine Forenthemen und Antworten
+967	sind mit dem Namen aus deinem Google-Konto oder Profil für alle sichtbar, die die App öffnen. Du kannst dein Thema oder deine Antwort jederzeit löschen; wenn du ein Thema löschst, werden auch die Antworten gelöscht. Wer ein Thema eröffnet hat, kann Antworten darin löschen.

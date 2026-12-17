@@ -11,6 +11,8 @@ const PAGES = {
   ekipler: "Ekipler",
   ekip: "Ekipler",
   kurgu: "Topluluk",
+  forum: "Forum",
+  konu: "Forum",
   yonetim: "Yönetim paneli",
   sayilar: "Sayılar",
   bildirilen: "Bildirilenler",
@@ -21,6 +23,7 @@ let page = "yaz",
   teamId = null,
   personId = null,
   guideId = null,
+  forumId = null,
   visit = 0;
 const setHash = (h, replace) => {
   try {
@@ -44,7 +47,7 @@ function go(h) {
 function showPage() {
   for (const p in PAGES) $("#p-" + p).hidden = p !== page;
   document.querySelectorAll("#nav [data-p]").forEach(a => {
-    const on = a.dataset.p === ({ kurgu: "topluluk", ekip: "ekipler", kisi: "topluluk" }[page] || page);
+    const on = a.dataset.p === ({ kurgu: "topluluk", ekip: "ekipler", kisi: "topluluk", forum: "topluluk", konu: "topluluk" }[page] || page);
     if (on) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
@@ -57,6 +60,8 @@ function showPage() {
   else if (page === "ekipler") Ekip.drawAll();
   else if (page === "ekip") Ekip.open(teamId);
   else if (page === "kurgu") drawPost();
+  else if (page === "forum") Forum.liste();
+  else if (page === "konu") Forum.konu(forumId);
   else if (page === "yonetim") drawPanel();
   else if (page === "sayilar") drawNums();
   else if (page === "bildirilen") drawFlags();
@@ -94,7 +99,9 @@ $("#back").onclick = () =>
       ? play.post && play.post.title
         ? "#t=" + play.post.pub
         : "#topluluk"
-      : page === "ekip"
+      : page === "konu"
+        ? "#f=" + forumId
+        : page === "ekip"
         ? "#e=" + teamId
         : "#kurgular",
   );
@@ -107,7 +114,7 @@ async function route() {
     const p = h.slice(1);
     guideId = null;
     home(
-      PAGES[p] && p !== "kurgu" && p !== "ekip" && p !== "kisi" ? p : { ana: "yaz", kesfet: "topluluk" }[p] || "yaz",
+      PAGES[p] && p !== "kurgu" && p !== "ekip" && p !== "kisi" && p !== "konu" ? p : { ana: "yaz", kesfet: "topluluk" }[p] || "yaz",
     );
     return;
   }
@@ -120,6 +127,11 @@ async function route() {
   if (k === "e") {
     teamId = v;
     home("ekip");
+    return;
+  }
+  if (k === "f") {
+    forumId = v;
+    home("konu");
     return;
   }
   if (k === "r") {

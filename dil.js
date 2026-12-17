@@ -6,7 +6,7 @@ const DIL = (() => {
   const DILLER = { tr: "Türkçe", en: "English", de: "Deutsch", es: "Español" };
   const YER = { tr: "tr", en: "en-GB", de: "de", es: "es" };
   /* surum.py doldurur; sözlük değişince tarayıcı yenisini alır. */
-  const SURUM = {"de": "c08025cd", "en": "69b06ebc", "es": "70daade6"};
+  const SURUM = {"de": "691d9342", "en": "77b42997", "es": "a739e5dc"};
   const ANAHTAR = "playmaybe-dil";
 
   /* Arama motorları için her dilin kendi adresi var: ?lang=en. Botlar Türkçe kökü görür. */
@@ -86,6 +86,8 @@ const DIL = (() => {
       }
     if (t === undefined) return m;
     if (Array.isArray(t)) t = t[1];
+    /* Kaynak ", ..." ile başlayıp çeviri kelimeyle başlıyorsa önceki kelimeden bir boşlukla ayrılır. */
+    if (/^[,;:]/.test(c) && !/^[\s.,;:!?]/.test(t)) t = " " + t;
     const i = m.indexOf(c);
     /* Noktalama ile başlayan çeviri, önündeki kelimeye yapışır: "adresine yaz." -> "." */
     return (/^[.,;:!?]/.test(t) ? m.slice(0, i).replace(/\s+$/, "") : m.slice(0, i)) + t + m.slice(i + c.length);

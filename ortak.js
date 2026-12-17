@@ -893,6 +893,47 @@ const Ortak = (() => {
       return Object.entries((await call("GET", "plays/" + pub + "/join")) || {}).map(([id, j]) => ({ id, ...j }));
     },
     dropJoin: (pub, id) => call("DELETE", "plays/" + pub + "/join/" + id),
+    /* Forum: konular forum/$k, yanıtlar forumy/$k/$r. Yetki, uzunluk ve hız sınırı kurallarda. */
+    forum: (() => {
+      const sv = { ".sv": "timestamp" },
+        ad = () =>
+          String(
+            (typeof Sosyal !== "undefined" && Sosyal.myName()) ||
+              (typeof db !== "undefined" && db.name) ||
+              (Ortak.user() || {}).name ||
+              "Adsız",
+          ).slice(0, 40),
+        list = x => Object.entries(x || {}).map(([id, v]) => ({ id, ...v })),
+        /* Hız sınırı iki saniyede bir yazı; arka arkaya basılırsa bir kez bekleyip yeniden dener. */
+        yaz = async (yol, v) => {
+          const w = await auth(),
+            git = () => call("PATCH", "", { [yol]: { ...v, u: w.uid, n: ad(), t: sv }, ["lim/" + w.uid]: sv });
+          try {
+            await git();
+          } catch (e) {
+            await wait(2300);
+            await git();
+          }
+        };
+      return {
+        konular: async () =>
+          list(await call("GET", "forum", undefined, { query: 'orderBy="t"&limitToLast=100' })).sort((a, b) => b.t - a.t),
+        konu: id => call("GET", "forum/" + id),
+        yanitlar: async id => list(await call("GET", "forumy/" + id)).sort((a, b) => a.t - b.t),
+        async ac(k, b, x) {
+          const id = key().slice(0, 20);
+          await yaz("forum/" + id, { k, b, x });
+          return id;
+        },
+        yanitla: (id, x) => yaz("forumy/" + id + "/" + key().slice(0, 20), { x }),
+        sil: id => call("PATCH", "", { ["forum/" + id]: null, ["forumy/" + id]: null }),
+        yanitSil: (id, r) => call("DELETE", "forumy/" + id + "/" + r),
+        async bildir(id, r) {
+          const w = await auth();
+          await call("PUT", (r ? "forumy/" + id + "/" + r : "forum/" + id) + "/r/" + w.uid, true);
+        },
+      };
+    })(),
     async comments(pub) {
       const t = (await call("GET", "plays/" + pub + "/talk")) || {};
       return Object.entries(t)
