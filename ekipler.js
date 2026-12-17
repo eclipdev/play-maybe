@@ -74,6 +74,8 @@ const Ekip = (() => {
 
   /* ---------- Menü ve liste ---------- */
   function nav() {
+    /* Sayfa yüklenirken sekme değişirse sayfalar.js henüz çalışmamış olabilir; menüyü açılış çizer. */
+    if (typeof page === "undefined") return;
     const sum = Object.values(fresh).reduce((a, b) => a + b, 0);
     $('#nav [data-p="ekipler"]').hidden = !Ortak.var;
     $('#nav [data-p="ekipler"] span').innerHTML = "Ekipler" + badge(sum);
