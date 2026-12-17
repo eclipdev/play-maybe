@@ -32,11 +32,15 @@ try {
     db = Object.assign(db, j);
   }
 } catch (e) {}
-db.mine.forEach(tidy);
-/* Eski sürümlerin herkese koyduğu örnek kurgu: dokunulmamışsa kaldırılır, düzenlenmişse sahte oyuncu fikirleri silinir. */
-db.mine = db.mine.filter(s => s.id !== "yedigun" || s.m || s.room);
-for (const s of db.mine)
+/* Eski sürümlerin herkese koyduğu örnek kurgu: dokunulmamışsa kaldırılır, düzenlenmişse sahte oyuncu fikirleri silinir.
+   Tarayıcı kaydından ya da başka sekmeden geri gelmesin diye her okumada uygulanır. */
+const oldSample = s => s.id === "yedigun" && !s.m && !s.room;
+const fix = s => {
+  tidy(s);
   for (const k in s.scenes) s.scenes[k].ideas = s.scenes[k].ideas.filter(i => i.by !== "Örnek oyuncu");
+  return s;
+};
+db.mine = db.mine.filter(s => !oldSample(s)).map(fix);
 let sv = 0,
   S = null;
 /* Site iki sekmede açıksa her sekme yalnızca kendi açık kurgusunu yazar, diğerlerini kayıttaki halinden alır. */
@@ -48,12 +52,13 @@ function mergeTabs() {
     o = JSON.parse(localStorage.getItem("playmaybe1") || "null");
   } catch (e) {}
   if (!o || !Array.isArray(o.mine)) return;
+  o.mine = o.mine.filter(s => !oldSample(s));
   const theirs = new Map(o.mine.map(s => [s.id, s])),
     mineIds = new Set(db.mine.map(s => s.id));
   db.mine = db.mine
     .filter(s => s === S || theirs.has(s.id) || !known.has(s.id))
-    .map(s => (s === S || ours.has(s.id) || !theirs.has(s.id) ? s : tidy(theirs.get(s.id))));
-  for (const s of o.mine) if (!mineIds.has(s.id) && !known.has(s.id)) db.mine.push(tidy(s));
+    .map(s => (s === S || ours.has(s.id) || !theirs.has(s.id) ? s : fix(theirs.get(s.id))));
+  for (const s of o.mine) if (!mineIds.has(s.id) && !known.has(s.id)) db.mine.push(fix(s));
   if (!db.name && o.name) db.name = o.name;
   db.posts = { ...o.posts, ...db.posts };
   db.gone = { ...o.gone, ...db.gone };

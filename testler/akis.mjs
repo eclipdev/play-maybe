@@ -171,6 +171,18 @@ try {
       `return typeof SEVEN==="undefined"&&!db.mine.some(x=>x.id==="yedigun")&&!JSON.stringify(db.mine).includes("Örnek oyuncu")`,
     ),
   );
+  // Eski sürümden kalan, dokunulmamış örnek tarayıcı kaydından geri gelmez
+  await ada.js(
+    `const o=JSON.parse(localStorage.getItem("playmaybe1"));o.mine.push({id:"yedigun",title:"Susuz Köy",start:"a",scenes:{a:{id:"a",text:"x",end:true,options:[],ideas:[{id:"i",text:"y",by:"Örnek oyuncu",votes:{ornek0:true}}],votes:{},log:[]}},plan:{},theme:""});localStorage.setItem("playmaybe1",JSON.stringify(o));location.reload()`,
+  ).catch(() => {});
+  await wait(1500);
+  await ada.js(`saveNow();await w(200)`);
+  ok(
+    "eski ornek kayittan geri gelmez",
+    await ada.js(
+      `return !db.mine.some(x=>x.id==="yedigun")&&!localStorage.getItem("playmaybe1").includes("Örnek oyuncu")&&!$("#mineList").textContent.includes("Susuz Köy")`,
+    ),
+  );
   await type(ada, "#startText", "Gemide su azalıyor. Kaptan seni çağırıyor.");
   await ada.js(`$("#startForm").requestSubmit();await w(500)`);
   ok("kurgu baslar", await ada.until("S&&Object.keys(S.scenes).length===1"));
