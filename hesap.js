@@ -220,7 +220,7 @@ const Hesap = (() => {
     dlg.showModal();
   }
   function clean() {
-    db.mine = [SEVEN()];
+    db.mine = [];
     known.clear();
     localStorage.removeItem("playmaybe1");
     db.name = "";

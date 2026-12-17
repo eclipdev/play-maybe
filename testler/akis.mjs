@@ -166,9 +166,9 @@ try {
   await ada.go();
   await ada.js(`db.name="Ada";saveNow()`);
   ok(
-    "ornek kurgu okula uygun ve eksiksiz",
+    "ornek kurgu yok, liste bos baslar",
     await ada.js(
-      `const s=SEVEN(),k=Kontrol.check(s).filter(x=>x.level==="hata").length,t=JSON.stringify(s);return s.title==="Susuz Köy"&&!k&&ends(s)===4&&!/kumar|slot|silah|kurşun/i.test(t)&&db.mine.some(x=>x.title==="Susuz Köy")`,
+      `return typeof SEVEN==="undefined"&&!db.mine.some(x=>x.id==="yedigun")&&!JSON.stringify(db.mine).includes("Örnek oyuncu")`,
     ),
   );
   await type(ada, "#startText", "Gemide su azalıyor. Kaptan seni çağırıyor.");
@@ -575,7 +575,7 @@ try {
   await can.shot("bildirimler");
   // Can kurgusunu türüyle gösterir, Efe Keşfet'te ve ana sayfasında görür
   await can.js(
-    `const s=make(uid(),"Kayıp Fener",{a:["Fener söndü. Gemiler kayalara yaklaşıyor.",[["Feneri yak","b"],["Köye koş","b"]]],b:["Gemiler limana giriyor.","son"]});db.mine.unshift(s);saveNow();openStory(s,{});openSheet("paylas");await togglePost(true);await w(600)`,
+    `const make=(id,title,o)=>{const sc={};for(const k in o){const[t,n]=o[k];sc[k]={id:k,text:t,end:n==="son",options:n==="son"?[]:n.map(([x,to])=>({id:uid(),text:x,to})),ideas:[],votes:{},log:[]}}return{id,title,start:Object.keys(o)[0],scenes:sc,plan:{},theme:""}};const s=make(uid(),"Kayıp Fener",{a:["Fener söndü. Gemiler kayalara yaklaşıyor.",[["Feneri yak","b"],["Köye koş","b"]]],b:["Gemiler limana giriyor.","son"]});db.mine.unshift(s);saveNow();openStory(s,{});openSheet("paylas");await togglePost(true);await w(600)`,
   );
   ok("kurgu toplulukta", await can.until("S&&S.post"));
   await can.js(
@@ -694,7 +694,7 @@ try {
   ok(
     "yalniz yeni notlar",
     await efe.js(
-      `return $("#dlg").textContent.includes("Ekip stili")&&!$("#dlg").textContent.includes("Yazılı sohbet")`,
+      `return $("#dlg").textContent.includes("Kurgularım yalnızca senin")&&!$("#dlg").textContent.includes("Yazılı sohbet")`,
     ),
   );
   await efe.shot("yenilikler");

@@ -19,7 +19,7 @@ const GENRE = {
   diger: "Diğer",
 };
 const STAGE = { fikir: "Fikir", plan: "Planlanıyor", yapim: "Yazılıyor", test: "Deneniyor", bitti: "Tamamlandı" };
-/* Web sürümünde Firebase, örnek sürümde yalnızca bu tarayıcı */
+/* Firebase bağlantısı yoksa (yerel geliştirme) yalnızca bu tarayıcı */
 const Meydan = Ortak.var
   ? Ortak
   : {

@@ -34,7 +34,7 @@ const Rehber = (() => {
         "Sayaç kurgunun saydığı tek şeydir: para, güven, gün ya da yardımcı sayısı.",
         "Bir sahne kartında “Daha fazla”ya, sonra “Sayaç ekle”ye bas. Sayacın adını ve oyun başlarken kaç olduğunu yaz.",
         "Her seçeneğin altındaki “… değişmiyor” yazısına dokun: o seçenek seçilince sayaç artsın ya da azalsın.",
-        "Aynı yerde “en az kaç gerekir” sorusuna bir sayı yazarsan seçenek ancak sayaç o değere ulaşınca açılır. Örnek kurgu Susuz Köy'de kemeri onarmak için üç yardımcı gerekir.",
+        "Aynı yerde “en az kaç gerekir” sorusuna bir sayı yazarsan seçenek ancak sayaç o değere ulaşınca açılır.",
       ],
     },
     {
@@ -133,6 +133,16 @@ const Rehber = (() => {
   /* En yeni en üstte. v yalnızca karşılaştırma içindir, ekranda tarih görünür. */
   const NOTES = [
     {
+      v: "2026-12-17d",
+      t: "Kurgularım yalnızca senin",
+      d: "17 Aralık 2026",
+      l: [
+        "Herkese hazır gelen Susuz Köy örneği kaldırıldı. Kurgularım artık yalnızca senin yazdıklarını gösterir.",
+        "Örneği değiştirdiysen o artık senin kurgundur ve yerinde durur.",
+        "Google ile girerken açılan pencerede artık playmaybe.com adı yazar.",
+      ],
+    },
+    {
       v: "2026-12-17c",
       t: "Yanıtlar, davetler ve bildirim ayarları",
       d: "17 Aralık 2026",
@@ -162,7 +172,6 @@ const Rehber = (() => {
         "Takip ve bildirimler: takip, yorum, katılma isteği ve “Devamını isterim” bildirimleri zile düşer.",
         "Ana Sayfa: takip ettiklerinin yeni kurguları ve kaydettiğin kurgular burada.",
         "Keşfet: tür, durum ve etikete göre süzme, Yaratıcılar listesi.",
-        "Yeni örnek kurgu: Susuz Köy.",
       ],
     },
     {

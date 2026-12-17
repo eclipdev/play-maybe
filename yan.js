@@ -244,19 +244,6 @@ function vDisa() {
     .join("")}</ul>${TOOLS}${vYedek()}`;
 }
 async function download(name, text) {
-  if (window.claude && claude.use) {
-    const d = await claude.use("downloads").catch(() => null);
-    if (d) {
-      try {
-        await d.save({ filename: name, data: text });
-      } catch (e) {
-        if (!/declin|cancel|dismiss/.test(e.code || "")) toast("İndirilemedi. Kopyala düğmesini kullan.");
-      }
-      return;
-    }
-    toast("Burada indirme kapalı. Kopyala düğmesini kullan.");
-    return;
-  }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
   a.download = name;

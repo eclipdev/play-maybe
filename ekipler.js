@@ -467,7 +467,7 @@ const Ekip = (() => {
         : "Ekibe eklenemedi. Bağlantını kontrol edip yeniden dene.",
     );
   function pick(c) {
-    const l = db.mine.filter(s => s.id !== "yedigun" && s.team !== c.id);
+    const l = db.mine.filter(s => s.team !== c.id);
     dlg.innerHTML = `<h2 id="dlgT">Hangi kurguyu ekleyeceksin?</h2><p class="sub">Ekipteki herkes onu açıp yazabilir.</p><ul class="list" style="margin-top:12px">${l.map(s => `<li><button class="row" type="button" data-id="${esc(s.id)}">${thumb(s)}<span style="min-width:0"><b>${esc(s.title || "Adsız kurgu")}</b><small>${info(s)}</small></span></button></li>`).join("") || `<li class="sub" style="padding:0 12px">Eklenebilecek kurgun yok. “Yeni kurgu” ile başla.</li>`}</ul><div class="dacts"><button class="btn" type="button" data-d="x">Vazgeç</button></div>`;
     dlg.querySelector("[data-d]").onclick = () => dlg.close();
     dlg.querySelector("ul").onclick = async e => {

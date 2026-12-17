@@ -88,4 +88,3 @@ node testler/akis.mjs
 
 Sonuncusu görünmez tarayıcıda dört kişiyle yazar, yazışır, ekip kurar, sesli konuşur, oynar, yorum yapar ve inceler. Her yayından önce çalıştır.
 
-Tek dosyalık örnek sürüm `python tek-dosya.py ../playmaybe.html` ile üretilir.

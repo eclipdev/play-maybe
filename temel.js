@@ -1,5 +1,5 @@
 "use strict";
-/* Ortak yardımcılar, örnek kurgular ve tarayıcıdaki kayıt. */
+/* Ortak yardımcılar ve tarayıcıdaki kayıt. */
 const $ = s => document.querySelector(s);
 const esc = s =>
   String(s ?? "").replace(
@@ -19,134 +19,24 @@ const cut = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
 const X =
   '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
-/* Örnekler: [metin, [[seçenek, hedef]…] ya da "son", fikirler] */
-function make(id, title, o) {
-  const scenes = {};
-  for (const k in o) {
-    const [t, n, i] = o[k];
-    scenes[k] = {
-      id: k,
-      text: t,
-      end: n === "son",
-      options: n === "son" ? [] : n.map(([text, to]) => ({ id: uid(), text, to: to || null })),
-      ideas: (i || []).map(([text, by, n]) => ({ id: uid(), text, by, votes: fake(n) })),
-      votes: {},
-      log: [],
-    };
-  }
-  return { id, title, start: Object.keys(o)[0], scenes, plan: {}, theme: "" };
-}
-const fake = n => Object.fromEntries(Array.from({ length: n || 0 }, (_, i) => ["ornek" + i, true]));
-/* Herkesin Kurgularım'da gördüğü örnek. Okul ortamına uygun olmalı: şiddet, kumar, para hırsı yok.
-   Kimlik "yedigun" eski sürümle aynı kalır; dokunulmamış eski örnek açılışta bununla değişir. */
-const SEVEN = () => {
-  const s = make("yedigun", "Susuz Köy", {
-    a: [
-      "Köyün kuyusu bir gecede kurudu. Muhtar seni çağırıyor: “Üç gün içinde su bulamazsak hasat yanar.”",
-      [
-        ["Kuyuya in", "b"],
-        ["Derenin yolunu izle", "c"],
-      ],
-    ],
-    b: [
-      "Kuyunun dibinde taştan bir kapı var. Arkasından su sesi geliyor.",
-      [
-        ["Kapıyı zorla", "d"],
-        ["Arkadaşlarını çağır", "e"],
-      ],
-      [["Önce ip bağlardım", "Örnek oyuncu", 3]],
-    ],
-    c: [
-      "Dere ormanda ikiye ayrılıyor. Bir kolun önüne dallar yığılmış.",
-      [
-        ["Dalları temizle", "f"],
-        ["Yukarı doğru yürü", "g"],
-      ],
-    ],
-    d: ["Kapı yerinden oynamıyor. Bileğin sızlıyor, ama ardındaki su sesi daha yakın.", [["Arkadaşlarını çağır", "e"]]],
-    e: [
-      "Arkadaşlarınla haritayı açıyorsunuz. Eski bir su kemeri çizilmiş, bir de orman yolu.",
-      [
-        ["Su kemerine git", "h"],
-        ["Ormana git", "f"],
-      ],
-    ],
-    f: [
-      "Dalların altında bir kunduz yuvası çıkıyor. Suyu tutan onlar.",
-      [
-        ["Yuvayı koru, kanal aç", "i"],
-        ["Yuvayı taşı", "j"],
-      ],
-      [["Köylülere sorardım", "Örnek oyuncu", 1]],
-    ],
-    g: [
-      "Tepede terk edilmiş bir su değirmeni buluyorsun. Çarkı kırık.",
-      [
-        ["Çarkı onar", "k"],
-        ["Köye dön", "e"],
-      ],
-    ],
-    h: [
-      "Kemerin taşlarından biri düşmüş. Yerine koymak için birkaç kişi gerekiyor.",
-      [
-        ["Taşı birlikte kaldırın", "l"],
-        ["Köyden yardım topla", "e"],
-      ],
-    ],
-    i: ["Su hem köye hem yuvaya yetiyor. Köylüler kanala senin adını veriyor.", "son"],
-    j: ["Köye su geliyor ama kunduzlar gidiyor. Bir yıl sonra dere yeniden kuruyor.", "son"],
-    k: ["Değirmen dönmeye başlıyor. Köye su ve un birlikte geliyor.", "son"],
-    l: ["Taş yerine oturuyor, su kemerden köye akıyor. Kuyu yeniden doluyor.", "son"],
-  });
-  s.theme = "orman";
-  /* Örnek sayaç: yardım eden arkadaş sayısı. Kemeri onarmak için en az üç kişi gerekir. */
-  s.cn = "Yardımcı";
-  s.cs = 1;
-  const set = (k, t, x) =>
-    Object.assign(
-      s.scenes[k].options.find(o => o.text === t),
-      x,
-    );
-  set("b", "Arkadaşlarını çağır", { d: 2 });
-  set("d", "Arkadaşlarını çağır", { d: 2 });
-  set("h", "Taşı birlikte kaldırın", { min: 3 });
-  set("h", "Köyden yardım topla", { d: 2 });
-  return s;
-};
 const STARTERS = [
   "Bir kasabada herkes aynı rüyayı görüyor, sen hariç.",
   "Okulun bodrumunda, haritada olmayan bir kapı buluyorsun.",
   "Babanın eski telefonuna yarının tarihiyle bir mesaj geliyor.",
 ];
 
-let db = { mine: [SEVEN()], ideas: {}, me: uid() + uid(), posts: {}, seen: {}, gone: {} };
+let db = { mine: [], ideas: {}, me: uid() + uid(), posts: {}, seen: {}, gone: {} };
 try {
   const j = JSON.parse(localStorage.getItem("playmaybe1") || localStorage.getItem("playforge2") || "null");
   if (j && Array.isArray(j.mine)) {
-    if (!localStorage.getItem("playmaybe1")) {
-      const o = j.mine.find(x => x.id === "yedigun");
-      if (o) {
-        o.id = uid();
-        o.title = cut((o.title || "Örnek") + ", önceki", 60);
-      }
-      j.mine.unshift(SEVEN());
-    }
     db = Object.assign(db, j);
   }
 } catch (e) {}
 db.mine.forEach(tidy);
-/* Hesaptan önce yazılmış kurgular da ilk girişte hesaba gitsin; dokunulmamış örnek gitmesin. */
-{
-  const t = s =>
-      Object.values(s.scenes)
-        .map(x => x.text + x.options.map(o => o.text).join())
-        .join(),
-    e = t(SEVEN());
-  for (const s of db.mine)
-    if (!s.m && (s.id !== "yedigun" || s.room || (t(s) !== e && s.title !== "7 Days to Pay"))) s.m = Date.now();
-  /* Dokunulmamış örnek her zaman güncel halinden açılır. */
-  db.mine = db.mine.map(s => (s.id === "yedigun" && !s.m ? SEVEN() : s));
-}
+/* Eski sürümlerin herkese koyduğu örnek kurgu: dokunulmamışsa kaldırılır, düzenlenmişse sahte oyuncu fikirleri silinir. */
+db.mine = db.mine.filter(s => s.id !== "yedigun" || s.m || s.room);
+for (const s of db.mine)
+  for (const k in s.scenes) s.scenes[k].ideas = s.scenes[k].ideas.filter(i => i.by !== "Örnek oyuncu");
 let sv = 0,
   S = null;
 /* Site iki sekmede açıksa her sekme yalnızca kendi açık kurgusunu yazar, diğerlerini kayıttaki halinden alır. */
@@ -210,7 +100,6 @@ let at = null,
   tree = false,
   play = null,
   linking = null,
-  ai = null,
   sugs = [];
 const opts = s => s.options.filter(o => o.text.trim());
 const parentOf = id => {
