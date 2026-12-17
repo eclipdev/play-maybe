@@ -77,11 +77,31 @@
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/dallanan-hikaye.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/branching-story.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/verzweigte-geschichte.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://playmaybe.com/historia-ramificada.html"/>
   </url>
   <url>
     <loc>https://playmaybe.com/branching-story.html</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/dallanan-hikaye.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/branching-story.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/verzweigte-geschichte.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://playmaybe.com/historia-ramificada.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/verzweigte-geschichte.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/dallanan-hikaye.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/branching-story.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/verzweigte-geschichte.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://playmaybe.com/historia-ramificada.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/historia-ramificada.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/dallanan-hikaye.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/branching-story.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/verzweigte-geschichte.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://playmaybe.com/historia-ramificada.html"/>
   </url>
 </urlset>
