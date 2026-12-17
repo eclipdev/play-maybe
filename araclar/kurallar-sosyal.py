@@ -31,11 +31,11 @@ r["followers"] = {".read": "auth != null", "$v": {"$u": {
     ".write": f"({G} && auth.uid === $u) || (auth != null && auth.uid === $v && !newData.exists())",
     ".validate": f"newData.val() === true && {root}.child('follows/' + $u + '/' + $v).val() === true"}}}
 K = " || ".join(f"newData.val() === '{k}'" for k in ["takip", "yorum", "yanit", "istek", "davet", "begeni"])
-same = " && ".join(f"newData.child('{k}').val() === data.child('{k}').val()" for k in ["k", "from", "t", "ref", "x"])
+same = " && ".join(f"newData.child('{k}').val() === data.child('{k}').val()" for k in ["k", "from", "t", "ref", "x", "n"])
 r["inbox"] = {"$u": {".read": "auth != null && auth.uid === $u", ".indexOn": ["t"], "$n": {
     ".write": f"auth != null && (auth.uid === $u || (!data.exists() && {G}))",
     ".validate": "newData.hasChildren(['k', 'from', 't']) && $n.length <= 24 && (data.exists() ? (" + same + ") : (newData.child('from').val() === auth.uid && newData.child('t').val() === now && $u !== auth.uid && !root.child('blocks/' + $u + '/' + auth.uid).exists() && " + root + ".child('lim/' + auth.uid).val() === now && !newData.child('seen').exists()))",
-    "k": {".validate": K}, "from": txt(40), "ref": txt(60), "x": txt(80),
+    "k": {".validate": K}, "from": txt(40), "n": txt(40), "ref": txt(60), "x": txt(80),
     "t": {".validate": "newData.isNumber()"}, "seen": {".validate": "newData.val() === true"},
     "$x": {".validate": False}}}}
 r["lim"] = {"$u": {".read": "auth != null && auth.uid === $u", ".write": "auth != null && auth.uid === $u",

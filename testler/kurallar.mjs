@@ -359,16 +359,31 @@ check("sayaclari baskasi okuyamaz", await call(G, "GET", "stat"), false);
   check("baskasinin profili yazilamaz", await call(T, "PUT", "profiles/" + S.uid, prof("Sahte", "acik")), false);
   check("bilinmeyen yetenek yok", await call(S, "PUT", "profiles/" + S.uid + "/skills/hacker", true), false);
   check("png gorsel yok", await call(S, "PUT", "profiles/" + S.uid + "/pic", "data:image/png;base64,AAAA"), false);
-  check("buyuk gorsel yok", await call(S, "PUT", "profiles/" + S.uid + "/pic", "data:image/jpeg;base64," + "A".repeat(70000)), false);
+  check(
+    "buyuk gorsel yok",
+    await call(S, "PUT", "profiles/" + S.uid + "/pic", "data:image/jpeg;base64," + "A".repeat(70000)),
+    false,
+  );
   check("kucuk jpeg olur", await call(S, "PUT", "profiles/" + S.uid + "/pic", "data:image/jpeg;base64,AAAA"), true);
   check("acik profil okunur", await call(T, "GET", "profiles/" + S.uid), true);
   check("kesfet ozeti yazilir", await call(S, "PUT", "people/" + S.uid, { name: "Selin", t: Date.now() - 1000 }), true);
   check("gizliye gecerken ozet kalamaz", await call(S, "PUT", "profiles/" + S.uid + "/vis", "gizli"), false);
-  check("gizli + ozet silme birlikte", await call(S, "PATCH", "", { ["profiles/" + S.uid + "/vis"]: "gizli", ["people/" + S.uid]: null }), true);
+  check(
+    "gizli + ozet silme birlikte",
+    await call(S, "PATCH", "", { ["profiles/" + S.uid + "/vis"]: "gizli", ["people/" + S.uid]: null }),
+    true,
+  );
   check("gizli profil okunmaz", await call(T, "GET", "profiles/" + S.uid), false);
   check("gizli profil sahibine acik", await call(S, "GET", "profiles/" + S.uid), true);
-  check("gizliyken ozet yazilamaz", await call(S, "PUT", "people/" + S.uid, { name: "Selin", t: Date.now() - 1000 }), false);
-  await call(S, "PATCH", "", { ["profiles/" + S.uid + "/vis"]: "acik", ["people/" + S.uid]: { name: "Selin", t: Date.now() - 1000 } });
+  check(
+    "gizliyken ozet yazilamaz",
+    await call(S, "PUT", "people/" + S.uid, { name: "Selin", t: Date.now() - 1000 }),
+    false,
+  );
+  await call(S, "PATCH", "", {
+    ["profiles/" + S.uid + "/vis"]: "acik",
+    ["people/" + S.uid]: { name: "Selin", t: Date.now() - 1000 },
+  });
   await call(T, "PUT", "profiles/" + T.uid, prof("Tuna", "acik"));
   // Takip
   const fol = (a, b) => ({ ["follows/" + a.uid + "/" + b.uid]: true, ["followers/" + b.uid + "/" + a.uid]: true });
@@ -380,14 +395,25 @@ check("sayaclari baskasi okuyamaz", await call(G, "GET", "stat"), false);
   check("takipciyi cikarabilir", await call(S, "DELETE", "followers/" + S.uid + "/" + T.uid), true);
   // Bildirim + hiz siniri
   const note = (from, to, k, n) => ({
-    ["inbox/" + to.uid + "/" + n]: { k, from: from.uid, t: sv, ref: "x", x: "Merhaba" },
+    ["inbox/" + to.uid + "/" + n]: { k, from: from.uid, t: sv, ref: "x", x: "Merhaba", n: "Tuna" },
     ["lim/" + from.uid]: sv,
   });
   check("bildirim gider", await call(T, "PATCH", "", note(T, S, "takip", "n1")), true);
   check("hiz siniri", await call(T, "PATCH", "", note(T, S, "takip", "n2")), false);
   await wait(2200);
-  check("sinirsiz yazma yok (lim yok)", await call(T, "PUT", "inbox/" + S.uid + "/n3", { k: "takip", from: T.uid, t: sv }), false);
-  check("baskasi adina bildirim yok", await call(T, "PATCH", "", { ["inbox/" + S.uid + "/n4"]: { k: "takip", from: Z.uid, t: sv }, ["lim/" + T.uid]: sv }), false);
+  check(
+    "sinirsiz yazma yok (lim yok)",
+    await call(T, "PUT", "inbox/" + S.uid + "/n3", { k: "takip", from: T.uid, t: sv }),
+    false,
+  );
+  check(
+    "baskasi adina bildirim yok",
+    await call(T, "PATCH", "", {
+      ["inbox/" + S.uid + "/n4"]: { k: "takip", from: Z.uid, t: sv },
+      ["lim/" + T.uid]: sv,
+    }),
+    false,
+  );
   check("bilinmeyen tur yok", await call(T, "PATCH", "", note(T, S, "reklam", "n5")), false);
   check("kendine bildirim yok", await call(S, "PATCH", "", note(S, S, "takip", "n6")), false);
   check("bildirim baskasina gizli", await call(T, "GET", "inbox/" + S.uid), false);
@@ -406,9 +432,27 @@ check("sayaclari baskasi okuyamaz", await call(G, "GET", "stat"), false);
   // Begeni sayaci
   const VP = id("v");
   const VR = id("r");
-  check("vitrin icin oda", await call(S, "PATCH", "rooms/" + VR, { title: "Kuyu", start: "a", pub: VP, ["members/" + S.uid]: true, "scenes/a": scene }), true);
+  check(
+    "vitrin icin oda",
+    await call(S, "PATCH", "rooms/" + VR, {
+      title: "Kuyu",
+      start: "a",
+      pub: VP,
+      ["members/" + S.uid]: true,
+      "scenes/a": scene,
+    }),
+    true,
+  );
   await call(S, "PUT", "pubs/" + VP, VR);
-  const vpost = await call(S, "PATCH", "vitrin/" + VP, { title: "Kuyu", by: "Selin", want: "oyna", t: Date.now(), u: S.uid, g: "macera", s: "yapim" });
+  const vpost = await call(S, "PATCH", "vitrin/" + VP, {
+    title: "Kuyu",
+    by: "Selin",
+    want: "oyna",
+    t: Date.now(),
+    u: S.uid,
+    g: "macera",
+    s: "yapim",
+  });
   check("vitrine yazar ve tur", vpost, true);
   check("yazar baskasi olamaz", await call(S, "PUT", "vitrin/" + VP + "/u", T.uid), false);
   check("bilinmeyen tur yok (vitrin)", await call(S, "PUT", "vitrin/" + VP + "/g", "kumar"), false);
@@ -418,7 +462,11 @@ check("sayaclari baskasi okuyamaz", await call(G, "GET", "stat"), false);
   check("sayac tek basina artmaz", await call(Z, "PUT", "vitrin/" + VP + "/lk", 50), false);
   check("uye bile sisiremez", await call(S, "PUT", "vitrin/" + VP + "/lk", 50), false);
   check("begenmeden sayac artmaz", await call(T, "PATCH", "", { ["vitrin/" + VP + "/lk"]: 2 }), false);
-  check("begeni geri alinir", await call(Z, "PATCH", "", { ["plays/" + VP + "/done/" + Z.uid + "/l"]: false, ["vitrin/" + VP + "/lk"]: 0 }), true);
+  check(
+    "begeni geri alinir",
+    await call(Z, "PATCH", "", { ["plays/" + VP + "/done/" + Z.uid + "/l"]: false, ["vitrin/" + VP + "/lk"]: 0 }),
+    true,
+  );
   check("kaydetme ozel", await call(T, "PUT", "users/" + S.uid + "/saved/" + VP, Date.now()), false);
   check("kaydetme", await call(S, "PUT", "users/" + S.uid + "/saved/" + VP, Date.now()), true);
 }

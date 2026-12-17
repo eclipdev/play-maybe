@@ -37,112 +37,80 @@ function make(id, title, o) {
   return { id, title, start: Object.keys(o)[0], scenes, plan: {}, theme: "" };
 }
 const fake = n => Object.fromEntries(Array.from({ length: n || 0 }, (_, i) => ["ornek" + i, true]));
+/* Herkesin Kurgularım'da gördüğü örnek. Okul ortamına uygun olmalı: şiddet, kumar, para hırsı yok.
+   Kimlik "yedigun" eski sürümle aynı kalır; dokunulmamış eski örnek açılışta bununla değişir. */
 const SEVEN = () => {
-  const s = make("yedigun", "7 Days to Pay", {
-    a: ["Telefon çalıyor. “Borcunu unutmadın değil mi Tarık?” 64.000 TL için yedi günün var.", [["Dükkânı aç", "b"]]],
-    b: [
-      "2. gün. Yolda Jamal önünü kesiyor. “Biraz para verebilir misin?”",
+  const s = make("yedigun", "Susuz Köy", {
+    a: [
+      "Köyün kuyusu bir gecede kurudu. Muhtar seni çağırıyor: “Üç gün içinde su bulamazsak hasat yanar.”",
       [
-        ["Para ver", "c"],
-        ["Verme", "d"],
+        ["Kuyuya in", "b"],
+        ["Derenin yolunu izle", "c"],
       ],
-      [["Dükkânda iş teklif ederdim", "Örnek oyuncu", 2]],
+    ],
+    b: [
+      "Kuyunun dibinde taştan bir kapı var. Arkasından su sesi geliyor.",
+      [
+        ["Kapıyı zorla", "d"],
+        ["Arkadaşlarını çağır", "e"],
+      ],
+      [["Önce ip bağlardım", "Örnek oyuncu", 3]],
     ],
     c: [
-      "3. gün. Jamal dükkânın kapısında. “Bomba gibiyim. Biraz takılalım mı?”",
+      "Dere ormanda ikiye ayrılıyor. Bir kolun önüne dallar yığılmış.",
       [
-        ["Takıl", "e"],
-        ["İşin olduğunu söyle", "g"],
+        ["Dalları temizle", "f"],
+        ["Yukarı doğru yürü", "g"],
       ],
     ],
-    d: ["3. gün. Jamal sana kızgın. Laf lafı açıyor, kavga çıkıyor. Jamal ortadan kayboluyor.", [["Dükkâna dön", "f"]]],
+    d: ["Kapı yerinden oynamıyor. Bileğin sızlıyor, ama ardındaki su sesi daha yakın.", [["Arkadaşlarını çağır", "e"]]],
     e: [
-      "4. gün. Jamal seni kuzenlerinin kumarhanesine götürüyor. Slot makinesi boş.",
+      "Arkadaşlarınla haritayı açıyorsunuz. Eski bir su kemeri çizilmiş, bir de orman yolu.",
       [
-        ["Slot oyna", "h"],
-        ["Para koyma", "g"],
+        ["Su kemerine git", "h"],
+        ["Ormana git", "f"],
       ],
     ],
     f: [
-      "4. gün. Yaşlı bir teyze eşinden kalan radyoyu getiriyor. “Beş parasız kaldım” diyor.",
+      "Dalların altında bir kunduz yuvası çıkıyor. Suyu tutan onlar.",
       [
-        ["Ücretsiz tamir et", "i"],
-        ["Geri çevir", null],
+        ["Yuvayı koru, kanal aç", "i"],
+        ["Yuvayı taşı", "j"],
+      ],
+      [["Köylülere sorardım", "Örnek oyuncu", 1]],
+    ],
+    g: [
+      "Tepede terk edilmiş bir su değirmeni buluyorsun. Çarkı kırık.",
+      [
+        ["Çarkı onar", "k"],
+        ["Köye dön", "e"],
       ],
     ],
     h: [
-      "Makaralar duruyor. Üç yedi. Borcun büyük kısmı önünde duruyor.",
+      "Kemerin taşlarından biri düşmüş. Yerine koymak için birkaç kişi gerekiyor.",
       [
-        ["Parayı al, çık", "j"],
-        ["Bir el daha oyna", "g"],
+        ["Taşı birlikte kaldırın", "l"],
+        ["Köyden yardım topla", "e"],
       ],
     ],
-    g: [
-      "5. gün. Bir müşteri bilgisayarını bırakıyor. Borca iki gün kaldı.",
-      [
-        ["Tamir et", "k"],
-        ["Gizlice mining yükle", "l"],
-      ],
-      [["Müşteriye borcumu anlatırdım", "Örnek oyuncu"]],
-    ],
-    i: [
-      "5. gün. Bir müşteri bilgisayarını bırakıyor. Jamal'dan hâlâ ses yok.",
-      [
-        ["Tamir et", "m"],
-        ["Gizlice mining yükle", "l"],
-      ],
-    ],
-    k: ["7. gün. Telefonda tek cümle var: “Dışarı çık.” Paran yetmiyor, kaçıyorsun.", [["Çıkmaz sokağa sap", "n"]]],
-    m: ["7. gün. Telefonda tek cümle var: “Dışarı çık.” Paran yetmiyor, yalnızsın.", [["Kaç", "o"]]],
-    j: ["Parayı masaya koyuyorsun. Sayıyorlar ve gidiyorlar. Borç bitti.", "son"],
-    l: ["Dükkâna polisler geliyor. Tutuklanıyorsun.", "son"],
-    n: ["Tam köşeye sıkıştığın anda Jamal ve kuzenleri geliyor, seni oradan çıkarıyorlar.", "son"],
-    o: ["Kurtuldum dediğin anda arkandan Jamal yaklaşıyor. Tek kurşun.", "son"],
+    i: ["Su hem köye hem yuvaya yetiyor. Köylüler kanala senin adını veriyor.", "son"],
+    j: ["Köye su geliyor ama kunduzlar gidiyor. Bir yıl sonra dere yeniden kuruyor.", "son"],
+    k: ["Değirmen dönmeye başlıyor. Köye su ve un birlikte geliyor.", "son"],
+    l: ["Taş yerine oturuyor, su kemerden köye akıyor. Kuyu yeniden doluyor.", "son"],
   });
-  /* Örnek üye dalları: aynı sahnenin iki farklı düşüncesi */
-  const dal = (id, by, text, how, o, v) =>
-    (s.scenes[id] = {
-      id,
-      text,
-      how,
-      by,
-      end: false,
-      altOf: "f",
-      options: o.map(t => ({ id: uid(), text: t, to: null })),
-      ideas: [],
-      votes: fake(v),
-      log: [],
-    });
-  dal(
-    "f2",
-    "Örnek yazar",
-    "4. gün. Teyzenin radyosunun içinden eşinin yazdığı mektuplar çıkıyor.",
-    "Radyo sökülürken mektup parçaları bulunur, oyuncu onları sıraya dizer.",
-    ["Mektupları oku", "Olduğu gibi geri ver"],
-    2,
-  );
-  dal(
-    "f3",
-    "Örnek yazar",
-    "4. gün. Teyze radyoyu bırakıyor ve gidiyor. Radyo geceleri kendi kendine açılıyor.",
-    "",
-    ["Frekansı takip et", "Fişini çek"],
-    1,
-  );
-  s.theme = "gece";
-  /* Örneğin parası sayılır: kumarhaneye giden yol tam 64.000 eder. */
-  s.cn = "Para";
-  s.cs = 10000;
-  const pay = (k, t, x) =>
+  s.theme = "orman";
+  /* Örnek sayaç: yardım eden arkadaş sayısı. Kemeri onarmak için en az üç kişi gerekir. */
+  s.cn = "Yardımcı";
+  s.cs = 1;
+  const set = (k, t, x) =>
     Object.assign(
       s.scenes[k].options.find(o => o.text === t),
       x,
     );
-  pay("b", "Para ver", { d: -2000 });
-  pay("e", "Slot oyna", { d: 56000 });
-  pay("g", "Tamir et", { d: 3000 });
-  pay("i", "Tamir et", { d: 3000 });
-  pay("h", "Parayı al, çık", { min: 64000 });
+  set("b", "Arkadaşlarını çağır", { d: 2 });
+  set("d", "Arkadaşlarını çağır", { d: 2 });
+  set("h", "Taşı birlikte kaldırın", { min: 3 });
+  set("h", "Köyden yardım topla", { d: 2 });
   return s;
 };
 const STARTERS = [
@@ -159,7 +127,7 @@ try {
       const o = j.mine.find(x => x.id === "yedigun");
       if (o) {
         o.id = uid();
-        o.title = cut((o.title || "7 Days to Pay") + ", önceki", 60);
+        o.title = cut((o.title || "Örnek") + ", önceki", 60);
       }
       j.mine.unshift(SEVEN());
     }
@@ -174,7 +142,8 @@ db.mine.forEach(tidy);
         .map(x => x.text + x.options.map(o => o.text).join())
         .join(),
     e = t(SEVEN());
-  for (const s of db.mine) if (!s.m && (s.id !== "yedigun" || s.room || t(s) !== e)) s.m = Date.now();
+  for (const s of db.mine)
+    if (!s.m && (s.id !== "yedigun" || s.room || (t(s) !== e && s.title !== "7 Days to Pay"))) s.m = Date.now();
   /* Dokunulmamış örnek her zaman güncel halinden açılır. */
   db.mine = db.mine.map(s => (s.id === "yedigun" && !s.m ? SEVEN() : s));
 }

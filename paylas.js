@@ -42,7 +42,19 @@ function vPaylas() {
           .map(([k, w]) => `<option value="${k}"${p.want === k ? " selected" : ""}>${w[0]}</option>`)
           .join(
             "",
-          )}</select><label class="fl" for="pnote">Kısa not</label><input class="field" id="pnote" data-s="note" maxlength="90" placeholder="Örneğin: Çizer ve ses tasarımcısı arıyoruz." value="${esc(p.note || "")}">
+          )}</select><label class="fl" for="pnote">Kısa not</label><input class="field" id="pnote" data-s="note" maxlength="90" placeholder="Örneğin: Çizer ve ses tasarımcısı arıyoruz." value="${esc(p.note || "")}"><div class="two2"><span><label class="fl" for="pgen">Tür</label><select class="field" id="pgen" data-s="gen"><option value="">Seç</option>${Object.entries(
+          GENRE,
+        )
+          .map(([k, t]) => `<option value="${k}"${p.g === k ? " selected" : ""}>${t}</option>`)
+          .join(
+            "",
+          )}</select></span><span><label class="fl" for="pst">Durum</label><select class="field" id="pst" data-s="st">${Object.entries(
+          STAGE,
+        )
+          .map(([k, t]) => `<option value="${k}"${(p.s || "yapim") === k ? " selected" : ""}>${t}</option>`)
+          .join(
+            "",
+          )}</select></span></div><label class="fl" for="ptags">Etiketler</label><input class="field" id="ptags" data-s="tags" maxlength="80" placeholder="Örneğin: okul, uzay, bulmaca" value="${esc(p.tags || "")}">
   <h3>Gelenler</h3>${
     i
       ? `<ul>${row_(i.talk ? `${i.talk} yorum` : "Henüz yorum yok", "", `<button class="btn" type="button" data-s="talk">Yorumları aç</button>`)}</ul><p class="sub">${i.st.total ? `${i.st.total} kişi bitirdi${i.st.likes ? `, ${i.st.likes} kişi devamını istiyor` : ""}.` : "Henüz bitiren olmadı."}</p>${
@@ -71,7 +83,7 @@ async function incoming() {
     if (Ortak.var) {
       const p = await Ortak.postOf(id),
         had = s.post;
-      if (p) s.post = { want: p.want, note: p.note || "", t: p.t };
+      if (p) s.post = { want: p.want, note: p.note || "", t: p.t, g: p.g || "", s: p.s || "", tags: p.tags || "" };
       else if (had && Date.now() - had.t > 8000) delete s.post;
       if (!!had !== !!s.post) saveNow();
     }
@@ -97,6 +109,9 @@ const postData = () => ({
   by: db.name || "Adsız",
   want: S.post.want,
   note: S.post.note || "",
+  g: S.post.g || "",
+  s: S.post.s || "yapim",
+  tags: S.post.tags || "",
   ...(S.post.t ? { t: S.post.t } : {}),
 });
 let pt = 0;
@@ -117,6 +132,7 @@ async function togglePost(on) {
     S.m = Date.now();
     try {
       await Meydan.post(pubId(), postData());
+      if (Ortak.var && Ortak.user()) Ortak.social.claim(pubId());
       say("topluluk", 1);
       saveNow();
       toast(e ? "Toplulukta göründü. Yarım yolları da tamamlarsan oynayan sıkışmaz." : "Kurgun toplulukta göründü.");
@@ -242,14 +258,22 @@ SH.addEventListener("change", e => {
     save();
     drawSheet();
   } else if (a === "pub") togglePost(t.checked);
-  else if (a === "want") {
+  else if (a === "gen" || a === "st") {
+    S.post[a === "gen" ? "g" : "s"] = t.value;
+    saveNow();
+    syncPost();
+  } else if (a === "want") {
     S.post.want = t.value;
     saveNow();
     syncPost();
   }
 });
 SH.addEventListener("input", e => {
-  if (e.target.dataset.s === "note") {
+  if (e.target.dataset.s === "tags") {
+    S.post.tags = e.target.value;
+    save();
+    syncPost();
+  } else if (e.target.dataset.s === "note") {
     S.post.note = e.target.value;
     save();
     syncPost();

@@ -692,6 +692,121 @@ const Ortak = (() => {
     faults: async from =>
       (await call("GET", "hata", undefined, { query: 'orderBy="$key"&startAt="' + from + '"' })) || {},
 
+    /* Sosyal: profil, takip, kaydetme, engel ve bildirim. Yalnız Google ile girenler için;
+       yetki ve hız sınırı kurallarda (database.rules.json), burada yalnızca istek kurulur. */
+    social: (() => {
+      const me = async () => (await auth()).uid,
+        sv = { ".sv": "timestamp" },
+        nameOf = () =>
+          (typeof Sosyal !== "undefined" && Sosyal.myName()) || (typeof db !== "undefined" && db.name) || "",
+        keys = async path => Object.keys((await call("GET", path, undefined, { query: "shallow=true" })) || {});
+      return {
+        me,
+        profile: uid => call("GET", "profiles/" + uid).catch(() => null),
+        async saveProfile(p) {
+          const u = await me(),
+            open = p.vis === "acik",
+            prof = {
+              name: p.name,
+              bio: p.bio || "",
+              likes: p.likes || "",
+              skills: p.skills || {},
+              vis: open ? "acik" : "gizli",
+              t: sv,
+            };
+          if (p.pic) prof.pic = p.pic;
+          await call("PATCH", "", {
+            ["profiles/" + u]: prof,
+            ["people/" + u]: open ? { name: p.name, skills: p.skills || {}, t: sv } : null,
+          });
+        },
+        async dropProfile() {
+          const u = await me();
+          const out = await keys("follows/" + u);
+          const b = {
+            ["profiles/" + u]: null,
+            ["people/" + u]: null,
+            ["follows/" + u]: null,
+            ["inbox/" + u]: null,
+            ["blocks/" + u]: null,
+            ["lim/" + u]: null,
+          };
+          out.forEach(v => (b["followers/" + v + "/" + u] = null));
+          await call("PATCH", "", b);
+        },
+        people: async () =>
+          Object.entries((await call("GET", "people", undefined, { query: 'orderBy="t"&limitToLast=200' })) || {}).map(
+            ([uid, x]) => ({ uid, ...x }),
+          ),
+        following: uid => keys("follows/" + uid),
+        followers: uid => keys("followers/" + uid),
+        async follow(v, on) {
+          const u = await me();
+          await call("PATCH", "", {
+            ["follows/" + u + "/" + v]: on ? true : null,
+            ["followers/" + v + "/" + u]: on ? true : null,
+          });
+        },
+        async block(v, on) {
+          const u = await me();
+          const b = { ["blocks/" + u + "/" + v]: on ? true : null };
+          if (on)
+            Object.assign(b, {
+              ["followers/" + u + "/" + v]: null,
+              ["follows/" + u + "/" + v]: null,
+              ["followers/" + v + "/" + u]: null,
+            });
+          await call("PATCH", "", b);
+        },
+        blocked: async () => keys("blocks/" + (await me())),
+        saved: async () => (await call("GET", "users/" + (await me()) + "/saved")) || {},
+        async save(pub, on) {
+          await call("PUT", "users/" + (await me()) + "/saved/" + pub, on ? sv : null);
+        },
+        /* Bildirim: alıcının kutusuna yazılır. Kural 2 saniyede bir izin verir; sınıra takılırsa bir kez bekleyip yeniden dener. */
+        async notify(to, k, ref, x) {
+          const u = await me();
+          if (!to || to === u) return;
+          const send = () =>
+            call("PATCH", "", {
+              ["inbox/" + to + "/" + key().slice(0, 20)]: {
+                k,
+                from: u,
+                t: sv,
+                ref: String(ref || "").slice(0, 60),
+                x: String(x || "").slice(0, 80),
+                n: String(nameOf() || "").slice(0, 40),
+              },
+              ["lim/" + u]: sv,
+            });
+          try {
+            await send();
+          } catch (e) {
+            await wait(2300);
+            await send().catch(() => {});
+          }
+        },
+        inbox: async () =>
+          Object.entries(
+            (await call("GET", "inbox/" + (await me()), undefined, { query: 'orderBy="t"&limitToLast=60' })) || {},
+          )
+            .map(([id, n]) => ({ id, ...n }))
+            .sort((a, b) => b.t - a.t),
+        async seen(ids) {
+          const u = await me(),
+            b = {};
+          ids.forEach(id => (b["inbox/" + u + "/" + id + "/seen"] = true));
+          if (ids.length) await call("PATCH", "", b);
+        },
+        drop: async id => call("DELETE", "inbox/" + (await me()) + "/" + id),
+        /* Topluluktaki kurgunun yazarı ve beğeni sayacı */
+        async claim(pub) {
+          await call("PUT", "vitrin/" + pub + "/u", await me()).catch(() => {});
+        },
+        tag: (pub, f) => call("PATCH", "vitrin/" + pub, f),
+      };
+    })(),
+
     /* Topluluk: yayınlanan kurgular, bitirenler, beğenenler ve katılmak isteyenler */
     async posts(all) {
       const t = await call("GET", "vitrin", undefined, { query: 'orderBy="t"&limitToLast=100' });
@@ -707,6 +822,9 @@ const Ortak = (() => {
         by: p.by,
         want: p.want,
         note: p.note || "",
+        g: p.g || null,
+        s: p.s || null,
+        tags: p.tags || null,
         t: p.t || { ".sv": "timestamp" },
       }),
     unpost: pub => call("DELETE", "vitrin/" + pub),
@@ -715,9 +833,21 @@ const Ortak = (() => {
       const w = await auth();
       await call("PUT", "plays/" + pub + "/done/" + w.uid + "/e", e);
     },
+    /* Beğeni: oyunu oynayan kişinin işareti + vitrindeki sayaç aynı istekte (kural ikisini birlikte ister). */
     async like(pub, on) {
-      const w = await auth();
-      await call("PUT", "plays/" + pub + "/done/" + w.uid + "/l", on ? true : null);
+      const w = await auth(),
+        l = "plays/" + pub + "/done/" + w.uid + "/l";
+      for (let i = 0; i < 2; i++) {
+        const [was, n] = await Promise.all([call("GET", l), call("GET", "vitrin/" + pub + "/lk")]);
+        if (!!was === !!on) return;
+        try {
+          return await call("PATCH", "", {
+            [l]: on ? true : null,
+            ["vitrin/" + pub + "/lk"]: (n || 0) + (on ? 1 : -1),
+          });
+        } catch (e) {}
+      }
+      await call("PUT", l, on ? true : null);
     },
     async stats(pub) {
       const t = Object.values((await call("GET", "plays/" + pub + "/done")) || {}),

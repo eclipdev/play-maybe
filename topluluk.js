@@ -6,6 +6,19 @@ const WANT = {
   devir: ["Fikrimi devretmek istiyorum", "Fikrini devrediyor", "Bu fikri devralmak istiyorum"],
   takas: ["Fikir takası istiyorum", "Fikir takası istiyor", "Takas önermek istiyorum"],
 };
+/* Keşfet süzgeçleri: kurallardaki listeyle aynı anahtarlar (database.rules.json, vitrin/g ve vitrin/s) */
+const GENRE = {
+  macera: "Macera",
+  gizem: "Gizem",
+  gerilim: "Gerilim",
+  bilimkurgu: "Bilimkurgu",
+  fantastik: "Fantastik",
+  gunluk: "Günlük hayat",
+  komedi: "Komedi",
+  egitim: "Eğitici",
+  diger: "Diğer",
+};
+const STAGE = { fikir: "Fikir", plan: "Planlanıyor", yapim: "Yazılıyor", test: "Deneniyor", bitti: "Tamamlandı" };
 /* Web sürümünde Firebase, örnek sürümde yalnızca bu tarayıcı */
 const Meydan = Ortak.var
   ? Ortak
@@ -112,6 +125,7 @@ function joinForm(p) {
     saveNow();
     try {
       await Meydan.join(p.pub, { name, contact, text });
+      if (p.u && Ortak.var && Ortak.user()) Ortak.social.notify(p.u, "istek", p.pub, p.title);
       dlg.close();
       toast("İsteğin ekibe gitti.");
     } catch (x) {

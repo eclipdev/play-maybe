@@ -165,6 +165,12 @@ try {
   const ada = await person("ada");
   await ada.go();
   await ada.js(`db.name="Ada";saveNow()`);
+  ok(
+    "ornek kurgu okula uygun ve eksiksiz",
+    await ada.js(
+      `const s=SEVEN(),k=Kontrol.check(s).filter(x=>x.level==="hata").length,t=JSON.stringify(s);return s.title==="Susuz Köy"&&!k&&ends(s)===4&&!/kumar|slot|silah|kurşun/i.test(t)&&db.mine.some(x=>x.title==="Susuz Köy")`,
+    ),
+  );
   await type(ada, "#startText", "Gemide su azalıyor. Kaptan seni çağırıyor.");
   await ada.js(`$("#startForm").requestSubmit();await w(500)`);
   ok("kurgu baslar", await ada.until("S&&Object.keys(S.scenes).length===1"));
@@ -497,6 +503,88 @@ try {
     ),
   );
   await ec.shot("sayilar");
+
+  // 8. Profil, takip, bildirim, Keşfet
+  const saveProf = async (p, ad) => {
+    await p.js(`go("#profil")`);
+    await p.until(`$("#profF")`);
+    await type(p, "#pfName", ad);
+    await type(p, "#pfBio", "Bulmaca oyunları yazıyorum.");
+    await p.js(
+      `document.querySelector("#profF [name=sk][value=yazar]").click();document.querySelector("#profF [name=vis][value=acik]").click();$("#pfAge").checked=true;$("#profF").requestSubmit()`,
+    );
+    return p.until(`$("#toastText").textContent.includes("toplulukta görünüyor")`);
+  };
+  await can.js(`go("#profil")`);
+  await can.until(`$("#profF")`);
+  await can.js(
+    `document.querySelector("#profF [name=vis][value=acik]").click();$("#pfAge").checked=false;$("#profF").requestSubmit();await w(300)`,
+  );
+  ok("13 yas onayi istenir", await can.js(`return $("#pfE").textContent.includes("13 yaş")`));
+  ok("profil kaydedilir", await saveProf(can, "Can"));
+  await can.shot("profil-duzen");
+  ok("efe profili", await saveProf(efe, "Efe"));
+  const canId = await can.js("return await Ortak.social.me()");
+  /* Benzetici verisi testler arasında kalır: önceki koşudan kalan takip, engel ve bildirimleri temizle. */
+  await efe.js(`await Ortak.social.block("${canId}",false);await Ortak.social.follow("${canId}",false)`);
+  await can.js(`for(const n of await Ortak.social.inbox())await Ortak.social.drop(n.id);await Sosyal.poll()`);
+  await efe.js(`go("#u=${canId}")`);
+  ok("profil sayfasi", await efe.until(`$("#personBox h1")?.textContent==="Can"`));
+  await efe.js(`$("#personBox [data-so=follow]").click()`);
+  ok("takip edilir", await efe.until(`$("#personBox [data-so=follow]")?.textContent==="Takip ediliyor"`));
+  ok("takipci sayisi", await efe.until(`$("#personBox .counts b")?.textContent==="1"`));
+  await efe.shot("profil-sayfa");
+  await wait(600);
+  await can.js("await Sosyal.poll()");
+  ok("zil sayisi", await can.until(`$("#bellN").textContent==="1"&&!$("#bellN").hidden`));
+  await can.js(`go("#bildirimler")`);
+  ok(
+    "bildirim yazilir",
+    await can.until(`$("#inboxBox").textContent.includes("Efe")&&$("#inboxBox").textContent.includes("takip etmeye")`),
+  );
+  ok("gorulunce zil susar", await can.until(`$("#bellN").hidden`));
+  await can.shot("bildirimler");
+  // Can kurgusunu türüyle gösterir, Efe Keşfet'te ve ana sayfasında görür
+  await can.js(
+    `const s=make(uid(),"Kayıp Fener",{a:["Fener söndü. Gemiler kayalara yaklaşıyor.",[["Feneri yak","b"],["Köye koş","b"]]],b:["Gemiler limana giriyor.","son"]});db.mine.unshift(s);saveNow();openStory(s,{});openSheet("paylas");await togglePost(true);await w(600)`,
+  );
+  ok("kurgu toplulukta", await can.until("S&&S.post"));
+  await can.js(
+    `const g=$("#pgen");g.value="gizem";g.dispatchEvent(new Event("change",{bubbles:true}));await w(1200);$("#back").click();await w(300)`,
+  );
+  const canPub = await can.js("return db.mine.find(s=>s.title==='Kayıp Fener').pub");
+  await wait(800);
+  ok("yazar kimligi vitrinde", await efe.js(`return (await Ortak.postOf("${canPub}")).u==="${canId}"`));
+  ok("tur vitrinde", await efe.js(`return (await Ortak.postOf("${canPub}")).g==="gizem"`));
+  await efe.js(`posts=[];go("#topluluk")`);
+  await efe.until(`$("#otherList").textContent.includes("Kayıp Fener")`);
+  await efe.js(`const f=$("#fgen");f.value="macera";f.onchange({target:f})`);
+  ok("tur suzgeci eler", await efe.until(`!$("#otherList").textContent.includes("Kayıp Fener")`));
+  await efe.js(`const f=$("#fgen");f.value="gizem";f.onchange({target:f})`);
+  ok(
+    "tur suzgeci bulur",
+    await efe.until(
+      `$("#otherList").textContent.includes("Kayıp Fener")&&$("#otherList").textContent.includes("Gizem")`,
+    ),
+  );
+  await efe.shot("kesfet");
+  await efe.js(`document.querySelector("#modes [data-m=kisi]").click()`);
+  ok("yaraticilar listesi", await efe.until(`$("#crowdList").textContent.includes("Can")`));
+  await efe.js(`posts=[];go("#yaz")`);
+  ok("takip edilenin kurgusu anasayfada", await efe.until(`$("#dashFeed")?.textContent.includes("Kayıp Fener")`));
+  await efe.shot("ana-sayfa");
+  await efe.js(`go("#t=${canPub}")`);
+  await efe.until(`$("#cT")`);
+  ok("yazar linki", await efe.js(`return !!$("#postBox a[href='#u=${canId}']")`));
+  await efe.js(`$("#postBox [data-x=save]").click();await w(500)`);
+  ok("kaydedilir", await efe.until(`$("#postBox [data-x=save]").textContent==="Kaydedildi"`));
+  await efe.js(`$("#cT").value="Feneri sevdim";$("#cF").requestSubmit();await w(2600)`);
+  await can.js(`go("#bildirimler");await Sosyal.poll()`);
+  ok("yorum bildirimi", await can.until(`$("#inboxBox").textContent.includes("Feneri sevdim")`));
+  await efe.js(`go("#u=${canId}")`);
+  await efe.until(`$("#personBox [data-so=block]")`);
+  await efe.js(`$("#personBox [data-so=block]").click()`);
+  ok("engellenir", await efe.until(`$("#personBox [data-so=unblock]")`));
 
   for (const p of [ada, efe, can, ec])
     ok(`${p.name}: konsolda hata yok`, !p.logs.length, p.logs.slice(0, 3).join("\n"));

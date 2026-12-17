@@ -163,6 +163,7 @@ async function cardAction(a, s, btn) {
     redoEnd();
     try {
       await Meydan.like(p.pub, on);
+      if (on && p.u && Ortak.var && Ortak.user()) Ortak.social.notify(p.u, "begeni", p.pub, p.title);
     } catch (e) {
       play.liked = !on;
       redoEnd();

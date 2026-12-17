@@ -2,9 +2,12 @@
 /* Sayfalar: Yaz, Kurgularım, Topluluk ve topluluktaki her kurgunun kendi sayfası.
    Adres: #yaz  #kurgular  #topluluk  #t=<kurgu>  #k=<kendi kurgun>  #b=<yazma linki>  #o=<oynama linki>  #e=<ekip> */
 const PAGES = {
-  yaz: "Yaz",
+  yaz: "Ana Sayfa",
   kurgular: "Kurgularım",
-  topluluk: "Topluluk",
+  topluluk: "Keşfet",
+  bildirimler: "Bildirimler",
+  profil: "Profilim",
+  kisi: "Profil",
   ekipler: "Ekipler",
   ekip: "Ekipler",
   kurgu: "Topluluk",
@@ -14,13 +17,21 @@ const PAGES = {
 let page = "yaz",
   postId = null,
   teamId = null,
+  personId = null,
   visit = 0;
 const setHash = (h, replace) => {
   try {
     if (location.hash !== h) history[replace ? "replaceState" : "pushState"](null, "", h);
   } catch (e) {}
 };
-const pageHash = () => (page === "kurgu" ? "#t=" + postId : page === "ekip" ? "#e=" + teamId : "#" + page);
+const pageHash = () =>
+  page === "kurgu"
+    ? "#t=" + postId
+    : page === "ekip"
+      ? "#e=" + teamId
+      : page === "kisi"
+        ? "#u=" + personId
+        : "#" + page;
 function go(h) {
   setHash(h);
   route();
@@ -30,10 +41,12 @@ function go(h) {
 function showPage() {
   for (const p in PAGES) $("#p-" + p).hidden = p !== page;
   document.querySelectorAll("#nav [data-p]").forEach(a => {
-    const on = a.dataset.p === ({ kurgu: "topluluk", ekip: "ekipler" }[page] || page);
+    const on = a.dataset.p === ({ kurgu: "topluluk", ekip: "ekipler", kisi: "topluluk" }[page] || page);
     if (on) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  if (page === "bildirimler") $("#bell").setAttribute("aria-current", "page");
+  else $("#bell").removeAttribute("aria-current");
   document.title = page === "yaz" ? "Play Maybe" : PAGES[page] + " | Play Maybe";
   if (page !== "ekip") Ekip.close();
   if (page === "yaz") drawLast();
@@ -43,6 +56,9 @@ function showPage() {
   else if (page === "kurgu") drawPost();
   else if (page === "sayilar") drawNums();
   else if (page === "bildirilen") drawFlags();
+  else if (page === "bildirimler") Sosyal.drawInbox();
+  else if (page === "profil") Sosyal.drawEdit();
+  else if (page === "kisi") Sosyal.drawPerson(personId);
 }
 /* Kurgu kartı: ağacın küçük hali kurgunun kendi temasında görünür. */
 const tile = (s, x = "") =>
@@ -51,7 +67,9 @@ function drawLast() {
   Ekip.target();
   const l = [...db.mine].sort((a, b) => (b.m || 0) - (a.m || 0)).slice(0, 3);
   $("#lastBox").hidden = !l.length;
-  $("#lastBox").innerHTML = `<h2 class="sec">Son kurguların</h2><ul class="grid">${l.map(s => tile(s)).join("")}</ul>`;
+  $("#lastBox").innerHTML =
+    `<div class="sh"><h2 class="sec">Devam eden kurguların</h2><a class="lnk" href="#kurgular">Tümü</a></div><ul class="grid">${l.map(s => tile(s)).join("")}</ul>`;
+  Sosyal.drawDash();
 }
 $("#lastBox").onclick = e => {
   const b = e.target.closest("[data-id]");
@@ -82,7 +100,9 @@ async function route() {
     n = ++visit;
   if (!m) {
     const p = h.slice(1);
-    home(PAGES[p] && p !== "kurgu" && p !== "ekip" ? p : "yaz");
+    home(
+      PAGES[p] && p !== "kurgu" && p !== "ekip" && p !== "kisi" ? p : { ana: "yaz", kesfet: "topluluk" }[p] || "yaz",
+    );
     return;
   }
   const [, k, v] = m;
@@ -94,6 +114,11 @@ async function route() {
   if (k === "e") {
     teamId = v;
     home("ekip");
+    return;
+  }
+  if (k === "u") {
+    personId = v;
+    home("kisi");
     return;
   }
   if (k === "k") {
@@ -158,30 +183,52 @@ addEventListener("popstate", route);
 let posts = [],
   loaded = false,
   failed = false;
-const look = { q: "", want: "", sort: "yeni" };
+const look = { q: "", want: "", sort: "yeni", g: "", s: "", mode: "kurgu" };
 const wantOf = p => WANT[p.want] || WANT.oyna;
-const meta = p => [p.by || "", p.plays ? `${p.plays} kez oynandı` : ""].filter(Boolean).map(esc).join(", ");
+const meta = p =>
+  [p.by || "", p.plays ? `${p.plays} kez oynandı` : "", p.lk ? `${p.lk} kişi devamını istiyor` : ""]
+    .filter(Boolean)
+    .map(esc)
+    .join(", ");
+const chips = p =>
+  [
+    GENRE[p.g],
+    STAGE[p.s],
+    ...String(p.tags || "")
+      .split(",")
+      .map(t => t.trim())
+      .filter(Boolean)
+      .slice(0, 3),
+  ]
+    .filter(Boolean)
+    .map(t => `<i class="tg">${esc(t)}</i>`)
+    .join("");
+/* Topluluk kartı: Keşfet, profil ve ana sayfa aynı kartı kullanır. */
+const postCard = p =>
+  `<li><button class="post" type="button" data-p="${esc(p.pub)}"><b>${esc(p.title || "Adsız kurgu")}</b><span>${esc(cut(p.line || "", 140))}</span>${p.want !== "oyna" ? `<em>${wantOf(p)[1]}${p.note ? `: ${esc(p.note)}` : ""}</em>` : p.note ? `<em>${esc(p.note)}</em>` : ""}${chips(p) ? `<span class="tgs">${chips(p)}</span>` : ""}<small>${meta(p)}</small></button></li>`;
 function paintPosts() {
+  $("#otherList").hidden = look.mode !== "kurgu";
+  $("#crowd").hidden = look.mode !== "kisi";
+  $("#postTools").hidden = $("#wants").hidden = look.mode !== "kurgu";
+  if (look.mode === "kisi") return Sosyal.paintCrowd();
   const q = look.q.toLocaleLowerCase("tr"),
     l = posts.filter(
       p =>
         (!look.want || p.want === look.want) &&
-        (!q || [p.title, p.line, p.by, p.note].join(" ").toLocaleLowerCase("tr").includes(q)),
+        (!look.g || p.g === look.g) &&
+        (!look.s || (p.s || "yapim") === look.s) &&
+        (!q || [p.title, p.line, p.by, p.note, p.tags].join(" ").toLocaleLowerCase("tr").includes(q)),
     );
   if (look.sort === "cok") l.sort((a, b) => (b.plays || 0) - (a.plays || 0));
+  else if (look.sort === "begeni") l.sort((a, b) => (b.lk || 0) - (a.lk || 0) || (b.plays || 0) - (a.plays || 0));
   $("#otherList").innerHTML =
-    l
-      .map(
-        p =>
-          `<li><button class="post" type="button" data-p="${esc(p.pub)}"><b>${esc(p.title || "Adsız kurgu")}</b><span>${esc(cut(p.line || "", 140))}</span>${p.want !== "oyna" ? `<em>${wantOf(p)[1]}${p.note ? `: ${esc(p.note)}` : ""}</em>` : p.note ? `<em>${esc(p.note)}</em>` : ""}<small>${meta(p)}</small></button></li>`,
-      )
-      .join("") ||
+    l.map(postCard).join("") ||
     `<li class="empty">${
       failed
-        ? "Topluluk yüklenemedi. Bağlantını kontrol edip sayfayı yenile."
+        ? "Keşfet yüklenemedi. Bağlantını kontrol edip sayfayı yenile."
         : !loaded
           ? "Yükleniyor…"
-          : look.q || look.want
+          : look.q || look.want || look.g || look.s
             ? "Buna uyan kurgu yok. Aramayı ya da süzgeci değiştir."
             : `<b>Burada henüz kurgu yok</b>İlkini sen gösterebilirsin. Başkaları oynar, yorum yazar, ekibine katılmak ister.`
     }</li>`;
@@ -196,6 +243,14 @@ async function drawCommunity() {
   ]
     .map(([k, t]) => `<button type="button" data-w="${k}" aria-pressed="${look.want === k}">${t}</button>`)
     .join("");
+  $("#fgen").innerHTML = `<option value="">Her tür</option>${Object.entries(GENRE)
+    .map(([k, t]) => `<option value="${k}"${look.g === k ? " selected" : ""}>${t}</option>`)
+    .join("")}`;
+  $("#fst").innerHTML = `<option value="">Her durum</option>${Object.entries(STAGE)
+    .map(([k, t]) => `<option value="${k}"${look.s === k ? " selected" : ""}>${t}</option>`)
+    .join("")}`;
+  document.querySelectorAll("#modes [data-m]").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === look.mode));
+  if (look.mode === "kisi") Sosyal.drawCrowd();
   paintPosts();
   try {
     posts = await Meydan.posts();
@@ -217,6 +272,22 @@ $("#wants").onclick = e => {
 };
 $("#seek").oninput = e => {
   look.q = e.target.value.trim();
+  paintPosts();
+};
+$("#fgen").onchange = e => {
+  look.g = e.target.value;
+  paintPosts();
+};
+$("#fst").onchange = e => {
+  look.s = e.target.value;
+  paintPosts();
+};
+$("#modes").onclick = e => {
+  const b = e.target.closest("[data-m]");
+  if (!b || look.mode === b.dataset.m) return;
+  look.mode = b.dataset.m;
+  document.querySelectorAll("#modes [data-m]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  if (look.mode === "kisi") Sosyal.drawCrowd();
   paintPosts();
 };
 $("#sort").onchange = e => {
@@ -271,16 +342,25 @@ async function drawPost() {
   const own = db.mine.find(s => (Ortak.var ? s.pub === id : s.post && s.id === id)),
     w = wantOf(p);
   document.title = `${p.title} | Play Maybe`;
-  box.innerHTML = `<h1>${esc(p.title)}</h1><p class="sub">Yazan: ${esc(p.by || "Adsız")}</p><p class="line">${esc(p.line || "")}</p>
+  box.innerHTML = `<h1>${esc(p.title)}</h1><p class="sub">Yazan: ${p.u && Ortak.var ? `<a href="#u=${esc(p.u)}">${esc(p.by || "Adsız")}</a>` : esc(p.by || "Adsız")}</p>${chips(p) ? `<p class="tgs">${chips(p)}</p>` : ""}<p class="line">${esc(p.line || "")}</p>
     ${p.want !== "oyna" || p.note ? `<p class="wants">${p.want !== "oyna" ? `<b>${w[1]}.</b> ` : ""}${esc(p.note || "")}</p>` : ""}
-    <div class="pacts"><button class="btn main" type="button" data-x="play">Oyna</button>${own ? `<button class="btn" type="button" data-x="edit">Kurguyu düzenle</button>` : w[2] ? `<button class="btn" type="button" data-x="join">${w[2]}</button>` : ""}<button class="btn" type="button" data-x="link">Linki kopyala</button></div>
+    <div class="pacts"><button class="btn main" type="button" data-x="play">Oyna</button>${own ? `<button class="btn" type="button" data-x="edit">Kurguyu düzenle</button>` : w[2] ? `<button class="btn" type="button" data-x="join">${w[2]}</button>` : ""}<button class="btn" type="button" data-x="link">Linki kopyala</button>${Ortak.var && Ortak.user() ? `<button class="btn" type="button" data-x="save" aria-pressed="false">Kaydet</button>` : ""}</div>
     <div id="postMap"></div><h2 class="sec">Yorumlar</h2><div id="talk"></div>${own ? "" : `<button class="lnk rep" type="button" data-x="report">Bu kurguyu bildir</button>`}`;
   box.onclick = async e => {
     const x = e.target.closest("[data-x]")?.dataset.x,
       b = e.target.closest("button");
     if (!x) return;
     if (x === "play") busy2(b, () => playPost(id, p));
-    else if (x === "join") joinForm(p);
+    else if (x === "save") {
+      const on = b.getAttribute("aria-pressed") !== "true";
+      try {
+        await Ortak.social.save(id, on);
+        b.setAttribute("aria-pressed", on);
+        b.textContent = on ? "Kaydedildi" : "Kaydet";
+      } catch (err) {
+        toast("Kaydedilemedi. Bağlantını kontrol et.");
+      }
+    } else if (x === "join") joinForm(p);
     else if (x === "edit") {
       openStory(own, {});
       openSheet("paylas");
@@ -320,6 +400,17 @@ async function drawPost() {
   };
   talk = { id, list: null };
   drawTalk(p, own);
+  if (Ortak.var && Ortak.user())
+    Ortak.social
+      .saved()
+      .then(sv => {
+        const b = same() && sv[id] && box.querySelector("[data-x=save]");
+        if (b) {
+          b.setAttribute("aria-pressed", "true");
+          b.textContent = "Kaydedildi";
+        }
+      })
+      .catch(() => {});
   Promise.all([Meydan.fetchPlay(id), Meydan.stats(id)])
     .then(([s, st]) => {
       if (!same() || !s) return;
@@ -380,6 +471,7 @@ function drawTalk(p, own) {
       b.disabled = true;
       try {
         const c = await Meydan.comment(p.pub, { by: db.name, text: v });
+        if (p.u && Ortak.var && Ortak.user()) Ortak.social.notify(p.u, "yorum", p.pub, v);
         (talk.list = talk.list || []).unshift(c);
         if (own) Yeni.mark(own, "talk", [c.id]);
         drawTalk(p, own);

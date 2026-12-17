@@ -147,6 +147,7 @@ const Hesap = (() => {
   function draw() {
     if (S) return;
     const u = Ortak.var && Ortak.user();
+    if (typeof Sosyal !== "undefined") Sosyal.refresh();
     btn.hidden = !Ortak.canGoogle && !u;
     btn.classList.toggle("in", !!u);
     const name = u && (db.name || u.name || u.email || "?");
@@ -157,7 +158,7 @@ const Hesap = (() => {
       hint.innerHTML =
         'Yalnızca bu cihazda duruyorlar. <button class="lnk" type="button" id="hintIn">Giriş yaparsan</button> telefonunda da açılır.';
     if (u)
-      menu.innerHTML = `<p><b>${esc(name)}</b><small>${esc(u.email)}</small><small id="accSt">${esc(state)}</small></p>${isAdmin() ? `<button type="button" role="menuitem" data-h="say">Kullanım sayıları</button><button type="button" role="menuitem" data-h="flag">Bildirilenler</button>` : ""}<button type="button" role="menuitem" data-h="ad">Adını değiştir</button><button type="button" role="menuitem" data-h="cik">Çıkış yap</button><button type="button" role="menuitem" data-h="sil">Hesabımı sil</button>`;
+      menu.innerHTML = `<p><b>${esc(name)}</b><small>${esc(u.email)}</small><small id="accSt">${esc(state)}</small></p>${isAdmin() ? `<button type="button" role="menuitem" data-h="say">Kullanım sayıları</button><button type="button" role="menuitem" data-h="flag">Bildirilenler</button>` : ""}<button type="button" role="menuitem" data-h="pro">Profilim</button><button type="button" role="menuitem" data-h="bil">Bildirimler</button><button type="button" role="menuitem" data-h="ad">Adını değiştir</button><button type="button" role="menuitem" data-h="cik">Çıkış yap</button><button type="button" role="menuitem" data-h="sil">Hesabımı sil</button>`;
   }
 
   const G =
@@ -261,6 +262,7 @@ const Hesap = (() => {
             await Ortak.quit(s);
           }
         await Ekip.leaveAll();
+        await Ortak.social.dropProfile().catch(() => {});
         await Ortak.cloud.wipe();
         await Ortak.deleteAccount();
         state = "";
@@ -288,6 +290,8 @@ const Hesap = (() => {
     else if (a === "sil") remove();
     else if (a === "say") go("#sayilar");
     else if (a === "flag") go("#bildirilen");
+    else if (a === "pro") go("#profil");
+    else if (a === "bil") go("#bildirimler");
     else if (await askName("Ekibin ve topluluk seni bu adla görür.", "Kaydet")) draw();
   };
   addEventListener(
