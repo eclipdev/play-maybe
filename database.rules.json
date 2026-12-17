@@ -42,7 +42,7 @@
         },
         "plan": {
           "$k": {
-            ".validate": "$k.length <= 40",
+            ".validate": "$k.matches(/^[A-Za-z0-9_-]+$/) && $k.length <= 40",
             "text": {
               ".validate": "newData.isString() && newData.val().length <= 120"
             },
@@ -59,7 +59,7 @@
         },
         "scenes": {
           "$s": {
-            ".validate": "$s.length <= 20 && newData.hasChild('text')",
+            ".validate": "$s.matches(/^[A-Za-z0-9_-]+$/) && $s.length <= 20 && newData.hasChild('text')",
             "text": {
               ".validate": "newData.isString() && newData.val().length <= 600"
             },
@@ -85,7 +85,7 @@
             },
             "options": {
               "$o": {
-                ".validate": "$o.length <= 20 && newData.hasChildren(['text', 'n'])",
+                ".validate": "$o.matches(/^[A-Za-z0-9_-]+$/) && $o.length <= 20 && newData.hasChildren(['text', 'n'])",
                 "text": {
                   ".validate": "newData.isString() && newData.val().length <= 90"
                 },
@@ -111,7 +111,7 @@
             },
             "ideas": {
               "$i": {
-                ".validate": "newData.hasChildren(['text', 'by'])",
+                ".validate": "$i.matches(/^[A-Za-z0-9_-]+$/) && newData.hasChildren(['text', 'by'])",
                 "text": {
                   ".validate": "newData.isString() && newData.val().length <= 90"
                 },
@@ -130,7 +130,7 @@
             },
             "log": {
               "$l": {
-                ".validate": "newData.hasChildren(['text', 't'])",
+                ".validate": "$l.matches(/^[A-Za-z0-9_-]+$/) && newData.hasChildren(['text', 't'])",
                 "text": {
                   ".validate": "newData.isString() && newData.val().length <= 600"
                 },
@@ -211,7 +211,7 @@
         "chat": {
           ".indexOn": ["t"],
           "$m": {
-            ".validate": "$m.length <= 20 && newData.hasChildren(['uid', 'by', 'text', 't']) && ((!data.exists() && newData.child('uid').val() === auth.uid && root.child('rooms/' + $r + '/members/' + auth.uid).exists()) || (data.child('uid').val() === newData.child('uid').val() && data.child('text').val() === newData.child('text').val() && data.child('by').val() === newData.child('by').val()))",
+            ".validate": "$m.matches(/^[A-Za-z0-9_-]+$/) && $m.length <= 20 && newData.hasChildren(['uid', 'by', 'text', 't']) && ((!data.exists() && newData.child('uid').val() === auth.uid && root.child('rooms/' + $r + '/members/' + auth.uid).exists()) || (data.child('uid').val() === newData.child('uid').val() && data.child('text').val() === newData.child('text').val() && data.child('by').val() === newData.child('by').val()))",
             "uid": {
               ".validate": "newData.isString()"
             },
@@ -251,7 +251,7 @@
           ".read": "auth != null && root.child('pubs/' + $p).exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists()",
           "$i": {
             ".write": "auth != null && root.child('pubs/' + $p).exists() && ((!data.exists() && newData.exists()) || (!newData.exists() && root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists()))",
-            ".validate": "newData.hasChildren(['scene', 'text', 'by'])",
+            ".validate": "$i.matches(/^[A-Za-z0-9_-]+$/) && newData.hasChildren(['scene', 'text', 'by'])",
             "scene": {
               ".validate": "newData.isString() && root.child('plays/' + $p + '/story/scenes/' + newData.val()).exists()"
             },
@@ -304,7 +304,7 @@
           ".read": "auth != null && $p.length >= 20",
           "$c": {
             ".write": "(auth != null && ((!data.exists() && newData.exists() && auth.token.firebase.sign_in_provider !== 'anonymous' && newData.child('uid').val() === auth.uid && root.child('vitrin/' + $p).exists()) || (!newData.exists() && (data.child('uid').val() === auth.uid || root.child('rooms/' + root.child('pubs/' + $p).val() + '/members/' + auth.uid).exists())))) || (auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true) && !newData.exists())",
-            ".validate": "$c.length <= 20 && newData.hasChildren(['uid', 'by', 'text', 't'])",
+            ".validate": "$c.matches(/^[A-Za-z0-9_-]+$/) && $c.length <= 20 && newData.hasChildren(['uid', 'by', 'text', 't'])",
             "uid": {
               ".validate": "newData.isString()"
             },
@@ -517,7 +517,7 @@
         "chat": {
           ".indexOn": ["t"],
           "$m": {
-            ".validate": "$m.length <= 20 && newData.hasChildren(['uid', 'by', 'text', 't']) && ((!data.exists() && newData.child('uid').val() === auth.uid && root.child('teams/' + $t + '/members/' + auth.uid).exists()) || (data.child('uid').val() === newData.child('uid').val() && data.child('text').val() === newData.child('text').val() && data.child('by').val() === newData.child('by').val()))",
+            ".validate": "$m.matches(/^[A-Za-z0-9_-]+$/) && $m.length <= 20 && newData.hasChildren(['uid', 'by', 'text', 't']) && ((!data.exists() && newData.child('uid').val() === auth.uid && root.child('teams/' + $t + '/members/' + auth.uid).exists()) || (data.child('uid').val() === newData.child('uid').val() && data.child('text').val() === newData.child('text').val() && data.child('by').val() === newData.child('by').val()))",
             "uid": {
               ".validate": "newData.isString()"
             },
@@ -704,7 +704,7 @@
       ".indexOn": ["t"],
       "$k": {
         ".write": "(auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && !data.exists() && $k.length <= 24 && newData.child('u').val() === auth.uid && newData.parent().parent().child('lim/' + auth.uid).val() === now) || (auth != null && data.exists() && !newData.exists() && (data.child('u').val() === auth.uid || (auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true))))",
-        ".validate": "newData.hasChildren(['u', 'n', 'b', 'x', 't', 'k'])",
+        ".validate": "$k.matches(/^[A-Za-z0-9_-]+$/) && newData.hasChildren(['u', 'n', 'b', 'x', 't', 'k'])",
         "u": {
           ".validate": "newData.isString()"
         },
@@ -741,7 +741,7 @@
         ".indexOn": ["t"],
         "$r": {
           ".write": "(auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && !data.exists() && $r.length <= 24 && root.child('forum/' + $k).exists() && newData.child('u').val() === auth.uid && newData.parent().parent().parent().child('lim/' + auth.uid).val() === now) || (auth != null && data.exists() && !newData.exists() && (data.child('u').val() === auth.uid || (auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true))))",
-          ".validate": "newData.hasChildren(['u', 'n', 'x', 't'])",
+          ".validate": "$r.matches(/^[A-Za-z0-9_-]+$/) && newData.hasChildren(['u', 'n', 'x', 't'])",
           "u": {
             ".validate": "newData.isString()"
           },

@@ -68,6 +68,11 @@ check(
   true,
 );
 check("uzun metin reddedilir", await call(B, "PUT", `rooms/${R}/scenes/a/text`, "x".repeat(601)), false);
+// Kimlikler HTML özniteliğine yazılır: tırnaklı ya da boşluklu kimlik reddedilir
+check("tirnakli sahne kimligi reddedilir", await call(B, "PUT", `rooms/${R}/scenes/${encodeURIComponent('x" onx=1')}`, { text: "Bir" }), false);
+check("tirnakli secenek kimligi reddedilir", await call(B, "PUT", `rooms/${R}/scenes/a/options/${encodeURIComponent("o'1")}`, { text: "Git", n: 1 }), false);
+check("duz kimlik kabul edilir", await call(B, "PUT", `rooms/${R}/scenes/k1abc23`, { text: "Bir" }), true);
+check("tirnakli sohbet kimligi reddedilir", await call(B, "PUT", `rooms/${R}/chat/${encodeURIComponent("<b>")}`, { uid: B.uid, by: "B", text: "x", t: { ".sv": "timestamp" } }), false);
 check("tanimsiz alan reddedilir", await call(B, "PUT", `rooms/${R}/scenes/a/virus`, "x"), false);
 check("oda silinemez", await call(B, "DELETE", "rooms/" + R), false);
 check("oyuncu oyunu okur", await call(X, "GET", `plays/${P}/story`), true);

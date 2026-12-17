@@ -67,11 +67,17 @@ function fromFlat(f, keep) {
     for (const k of p) o = o[k] = typeof o[k] === "object" ? o[k] : {};
     o[last] = f[path];
   }
-  const list = o => Object.entries(o || {}).map(([id, v]) => ({ id, ...v })),
+  /* Kimlikler HTML özniteliklerine yazılır; ortak yazılan veriden gelen beklenmedik
+     karakterli kimlik (tırnak, boşluk, <) hiç alınmaz. Uygulamanın ürettikleri harf ve rakamdır. */
+  const ok = k => typeof k === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(k),
+    list = o =>
+      Object.entries(o || {})
+        .filter(([id, v]) => ok(id) && v && typeof v === "object")
+        .map(([id, v]) => ({ ...v, id })),
     scenes = {};
   for (const k in t.scenes || {}) {
     const c = t.scenes[k];
-    if (typeof c.text !== "string") continue;
+    if (!ok(k) || !c || typeof c.text !== "string") continue;
     scenes[k] = {
       ...c,
       id: k,
@@ -80,7 +86,7 @@ function fromFlat(f, keep) {
       options: list(c.options)
         .filter(o => typeof o.text === "string")
         .sort((a, b) => a.n - b.n || (a.id < b.id ? -1 : 1))
-        .map(o => ({ ...o, to: o.to || null })),
+        .map(o => ({ ...o, to: ok(o.to) ? o.to : null })),
       ideas: list(c.ideas)
         .filter(i => i.text)
         .map(i => ({ ...i, votes: i.votes || {} })),
@@ -91,16 +97,16 @@ function fromFlat(f, keep) {
   }
   for (const k in scenes) {
     for (const o of scenes[k].options) if (o.to && !scenes[o.to]) o.to = null;
-    if (scenes[k].altOf && !scenes[scenes[k].altOf]) delete scenes[k].altOf;
+    if (scenes[k].altOf && !(ok(scenes[k].altOf) && scenes[scenes[k].altOf])) delete scenes[k].altOf;
   }
   return {
     ...keep,
     title: t.title || "",
-    start: t.start,
+    start: ok(t.start) ? t.start : undefined,
     theme: t.theme || "",
     cn: t.cn || "",
     cs: t.cs || 0,
-    plan: t.plan || {},
+    plan: Object.fromEntries(Object.entries(t.plan || {}).filter(([k, v]) => ok(k) && v && typeof v === "object")),
     scenes,
   };
 }
