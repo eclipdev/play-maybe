@@ -4,3 +4,5 @@ Geri dönüş etiketi: `geri-donus-2026-12-18` (7624e8a). Sorun olursa: `git pus
 
 ## 2026-12-18 gece
 - Pil %30, yaklaşık 23 dakika. Plan: iki rehber sayfası (tr: dallanan hikaye yazma, en: branching story writing), site haritası, IndexNow.
+- Yapıldı: `dallanan-hikaye.html` (tr) ve `branching-story.html` (en) rehber sayfaları; HowTo yapısal verisi, hreflang, ana sayfa altbilgisinden bağlantı, site haritasına eklendi, IndexNow ile bildirildi. Testler: kontrol hepsi geçti, akış 137/138 (bilinen "uye stili gorur").
+- Sıradaki: de/es rehber sayfaları; "Twine alternatifi", "görsel roman senaryosu", "interaktif hikaye" anahtar kelimeli sayfalar; altbilgi bağlantı metinlerini dil sözlüklerine eklemek; Search Console'da yeni sayfaları URL denetimiyle dizine ekletmek.
