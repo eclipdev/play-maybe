@@ -261,34 +261,200 @@ select.dilsec {
 }
 select.dilsec:focus-visible {
   outline: none;
-  box-shadow: inset 0 0 0 1.5px var(--stroke), 0 0 0 3px var(--idea);
+  box-shadow:
+    inset 0 0 0 1.5px var(--stroke),
+    0 0 0 3px var(--idea);
 }
 
 /* Yönetim paneli */
-.panelacts { margin: 4px 0 8px; }
-ol.adim { padding-left: 1.3em; line-height: 1.6; max-width: 68ch; }
-ol.adim li + li { margin-top: 6px; }
+.panelacts {
+  margin: 4px 0 8px;
+}
+ol.adim {
+  padding-left: 1.3em;
+  line-height: 1.6;
+  max-width: 68ch;
+}
+ol.adim li + li {
+  margin-top: 6px;
+}
 
 /* Ana sayfada Play Maybe'yi ilk kez görenler için kısa tanıtım */
-.nedir { margin-top: 48px; max-width: 64ch; }
-.nedir h2 { font-size: 19px; letter-spacing: -.01em; margin: 0 0 8px; }
-.nedir p { color: var(--soft); line-height: 1.6; margin: 0 0 10px; }
+.nedir {
+  margin-top: 48px;
+  max-width: 64ch;
+}
+.nedir h2 {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+.nedir p {
+  color: var(--soft);
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
 
 /* Forum */
-.fkat { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
-.fkat .chip { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 0; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ring); cursor: pointer; }
-.fkat .chip[aria-pressed="true"] { background: var(--ink); color: var(--ground); box-shadow: none; }
-.flist { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
-.flist a { display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; background: var(--card); color: inherit; text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--ring); }
-.flist a:hover { box-shadow: inset 0 0 0 2px var(--stroke); }
-.flist a:focus-visible { outline: 3px solid var(--idea); outline-offset: 2px; }
-.flist b { font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
-.flist small, .fkonu .sub { color: var(--soft); }
-.flist .tg, .fkonu .tg { justify-self: start; }
-.fyeni { margin-top: 32px; display: grid; gap: 12px; max-width: 640px; }
-.flbl { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
-.flbl .field { font-weight: 400; }
-.fkonu { max-width: 68ch; }
-.fkonu h1 { overflow-wrap: anywhere; margin: 8px 0 4px; }
-.fx { white-space: pre-wrap; line-height: 1.6; overflow-wrap: anywhere; margin: 14px 0 8px; }
-#fY { margin-top: 14px; display: grid; gap: 8px; max-width: 640px; }
+.fkat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+.fkat .chip {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ring);
+  cursor: pointer;
+}
+.fkat .chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--ground);
+  box-shadow: none;
+}
+.flist {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.flist a {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--card);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px var(--ring);
+}
+.flist a:hover {
+  box-shadow: inset 0 0 0 2px var(--stroke);
+}
+.flist a:focus-visible {
+  outline: 3px solid var(--idea);
+  outline-offset: 2px;
+}
+.flist b {
+  font-size: 17px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.flist small,
+.fkonu .sub {
+  color: var(--soft);
+}
+.flist .tg,
+.fkonu .tg {
+  justify-self: start;
+}
+.fyeni {
+  margin-top: 32px;
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+}
+.flbl {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.flbl .field {
+  font-weight: 400;
+}
+.fkonu {
+  max-width: 68ch;
+}
+.fkonu h1 {
+  overflow-wrap: anywhere;
+  margin: 8px 0 4px;
+}
+.fx {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin: 14px 0 8px;
+}
+#fY {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+  max-width: 640px;
+}
+
+/* Telefonda başlangıç kutusunun düğmeleri: metinle aynı kenarda, iki eşit sütun, ana düğme tam genişlik */
+@media (max-width: 520px) {
+  .startbox .acts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    margin: 12px 0 0;
+  }
+  .startbox .acts .btn {
+    width: 100%;
+    justify-content: center;
+    min-width: 0;
+  }
+  .startbox .acts .btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 860px) {
+  /* Üç seçim kutusu tek satırda eşit; biri alt satırda yalnız kalmasın */
+  .seekrow:has(.ptools:not([hidden])) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .seekrow #sort {
+    grid-column: 1 / -1;
+  }
+}
+a.btn {
+  text-decoration: none;
+}
+@media (max-width: 520px) {
+  /* Başlıkta birden çok düğme varsa başlık üstte, düğmeler altta eşit genişlikte */
+  .ph:has(.btn + .btn) {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ph:has(.btn + .btn) h1 {
+    flex: 1 0 100%;
+  }
+  .ph:has(.btn + .btn) .btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+}
+@media (max-width: 520px) {
+  /* Sahne kartının alt düğmeleri: seçenek kutularıyla aynı kenarda, her satır boşluksuz dolar */
+  .card .foot > .btn,
+  .card .foot > .morew > .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+/* Alt menü: beş sekme eşit genişlikte; uzun etiket (ör. Almanca) iki satıra sığar, sekmeden taşmaz */
+nav:has(> a[data-p="yaz"]) a {
+  min-width: 0;
+}
+nav:has(> a[data-p="yaz"]) a span {
+  max-width: 100%;
+  line-height: 1.1;
+  text-align: center;
+}
+@media (max-width: 360px) {
+  nav:has(> a[data-p="yaz"]) {
+    gap: 2px;
+  }
+  nav:has(> a[data-p="yaz"]) a {
+    font-size: 11px;
+    letter-spacing: -0.01em;
+  }
+}
