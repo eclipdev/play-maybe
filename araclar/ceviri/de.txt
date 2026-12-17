@@ -1,0 +1,909 @@
+0	{} ist hier
+1	Ohne Titel
+2	Wie heißt du?
+3	Ein Spieler
+4	Diese Geschichte ist nicht mehr erreichbar. Deine Kopie ist noch da.
+5	Jemand aus dem Team hat die Szene entfernt, in der du warst.
+6	Zu meiner eigenen Geschichte machen
+7	Abbrechen
+8	{} schreibt gerade diesen Text. Er öffnet sich für dich, sobald sie fertig sind.
+9	Deine Meldung ist angekommen. Danke.
+10	Diesen Zweig löschen
+11	Zweige dieser Szene
+12	Schreib diese Szene so, wie du sie dir vorstellst. Der andere Zweig bleibt, wo er ist.
+13	Vielleicht hast du das schon gemeldet.
+14	Zweig gelöscht.
+15	Zweige vergleichen
+16	Meinen Zweig öffnen
+17	Dein Zweig erscheint unter diesem Namen.
+18	Frage ans Team: {}
+19	Rückgängig
+20	Senden fehlgeschlagen. Prüf deine Verbindung.
+21	Wird verglichen…
+22	Eigenen Zweig öffnen
+23	Spielablauf
+24	Spielablauf hinzufügen
+25	Was macht der Spieler hier? Wo, womit, und was steht im Weg?
+26	{} ist jetzt in der Geschichte. Der vorherige Zweig bleibt daneben.
+27	{}: {} Risiko: {}
+28	Widerspruch: {}
+29	Die vorherige Fassung wurde ein eigener Zweig.
+30	Die vorherige Fassung ist zurück.
+31	Erster Zweig
+32	Autor {} entfernen
+33	5 Szenen erreicht
+34	Nach 7 Tagen zurückgekehrt
+35	Geschichte ohne Titel
+36	Neue Leute können nicht mehr über den Link beitreten.
+37	Geöffnete Spiele
+38	An einem anderen Tag zurückgekehrt
+39	Beendete Spiele
+40	Diese Datei ist keine Play-Maybe-Sicherung oder sie ist beschädigt.
+41	Diese Kopie gehört jetzt nur dir.
+42	Diese Geschichte gehört dir
+43	Per Einladung beigetreten
+44	Exporte
+45	Teambeitritte
+46	Team eingeladen
+47	Wiederhergestellte Antworten
+48	Tägliche Besuche
+49	Für alle löschen
+50	Für alle löschen?
+51	Endgültig löschen
+52	Kopierte KI-Anweisungen
+53	Geschichte für alle gelöscht.
+54	Die Geschichte, ihr Spiellink, Kommentare und Anfragen werden endgültig vom Server gelöscht. Kopien, die auf den Geräten des Teams offen sind, bleiben dort. Das lässt sich nicht rückgängig machen.
+55	Die Person kann die Geschichte nicht mehr sehen oder ändern. Neue Beitritte werden auch geschlossen, damit sie nicht über denselben Link zurückkommt.
+56	Fehlgeschlagene Sprachverbindungen
+57	Gegründete Teams
+58	Hergestellte Sprachverbindungen
+59	Wer den Link hat, kann wieder beitreten.
+60	Aus meiner Liste entfernen
+61	Die Fassung von diesem Tag wurde als eigene Geschichte geöffnet.
+62	Das hat nicht geklappt. Prüf deine Verbindung und versuch es noch mal.
+63	Das hat nicht geklappt. Prüf deine Verbindung.
+64	Zähler hinzugefügt
+65	Sprachchat-Beitritte
+66	Löschen fehlgeschlagen. Prüf deine Verbindung und versuch es noch mal.
+67	In der Community gezeigt
+68	Wenn du sie nur aus deiner Liste entfernst, schreibt dein Team weiter. Wenn du sie für alle löschst, lässt sie sich nicht zurückholen.
+69	Mit dem Schreiben begonnen
+70	Gesendete Nachrichten
+71	Sicherung geöffnet.
+72	Wird geladen…
+73	{} entfernen?
+74	Entfernen
+75	Erstbesucher
+76	Mitglied {} entfernen
+77	{} neue Nachricht || {} neue Nachrichten
+78	Schreib deinen Namen, damit dein Team dich erkennt.
+79	Deine Freunde kannst du später mit dem Einladungslink holen.
+80	Verlassen
+81	Prüf deine Verbindung und lade die Seite neu.
+82	Nur die Person, der eine Geschichte gehört, kann sie einem Team hinzufügen.
+83	Du wurdest in dieses Team eingeladen. {} Tritt bei, um die Geschichten und den Chat des Teams zu sehen.
+84	Dieses Team hat noch keine Geschichten
+85	Dieses Team ließ sich nicht öffnen
+86	Du bist nicht in diesem Team
+87	Team dieser Geschichte:
+88	Team dieser Geschichte: {}
+89	Bereich
+90	Alle Mitglieder sehen dasselbe Aussehen.
+91	Einladungslink
+92	Der Einladungslink funktioniert nicht mehr.
+93	Der Einladungslink funktioniert wieder.
+94	Konnte nicht zum Team hinzugefügt werden. Prüf deine Verbindung und versuch es noch mal.
+95	Team beitreten
+96	Team gründen
+97	Die Person kann das Team, seinen Chat und seine Geschichten nicht mehr sehen. Neue Beitritte werden auch geschlossen, damit sie nicht über denselben Link zurückkommt.
+98	Teamname
+99	Du verlierst den Zugang zu den Geschichten und dem Chat des Teams.{} Geschichten, die dir gehören, bleiben bei dir.
+100	Dein Team sieht dich unter diesem Namen.
+101	Gib deinem Team einen Namen.
+102	Team ließ sich nicht öffnen
+103	Ein Team gründen
+104	Thema für Teamgeschichten
+105	Mit einem Team sind eure Geschichten, euer Chat und eure Mitglieder an einem Ort. Wenn du eine Geschichte zum Team hinzufügst, kann sie jeder ohne Einladung öffnen.
+106	Das Team wurde vielleicht gelöscht, oder seine Gründerin bzw. sein Gründer hat dich entfernt. Deine eigenen Geschichten sind noch da.
+107	Team löschen?
+108	Teamstil
+109	Teamstil gespeichert.
+110	Das Team hat wieder sein Standardaussehen.
+111	Das Team und sein Chat werden für alle endgültig gelöscht. Geschichten werden nicht gelöscht, sie bleiben bei ihren Autoren. Das lässt sich nicht rückgängig machen.
+112	Das Team ist für neue Mitglieder geschlossen. Der Link funktioniert erst, wenn es im Bereich Mitglieder wieder geöffnet wird.
+113	Teams öffnen sich in der Webversion.
+114	Neue Geschichten, die im Team begonnen werden, öffnen sich mit diesem Thema.
+115	Alle im Team können sie öffnen und schreiben.
+116	Team verlassen?
+117	Höchstens drei Buchstaben oder Ziffern. Leer lassen, um den ersten Buchstaben des Namens zu zeigen.
+118	Welche Geschichte fügst du hinzu?
+119	Du hast noch kein Team
+120	Noch keine Nachrichten. Nur Teammitglieder sehen, was du schreibst.
+121	Beitritt fehlgeschlagen. Prüf deine Verbindung oder bitte die Gründerin bzw. den Gründer, Beitritte zu öffnen.
+122	Geschichte zum Team hinzugefügt.
+123	Geschichte zum Team hinzugefügt. Alle können sie öffnen und schreiben.
+124	Geschichte aus dem Team entfernt. Ihre Autoren können weiterschreiben.
+125	Team der Geschichte
+126	Team der Geschichte: {}
+127	Der Link ist vielleicht unvollständig, oder das Team ist für neue Mitglieder geschlossen. Bitte die Gründerin bzw. den Gründer, es zu öffnen.
+128	Wie funktioniert das?
+129	Das hat nicht geklappt. Nur wer das Team gegründet hat, kann den Stil ändern.
+130	Vorhandene Geschichte hinzufügen
+131	Neue Geschichte
+132	gerade eben
+133	vor {} Minute || vor {} Minuten
+134	{} Person || {} Personen
+135	vor {} Stunde || vor {} Stunden
+136	{}, {} Geschichten
+137	Zum Beispiel: Jeden Freitag ein neues Ende
+138	Mitglieder
+139	Alle Mitglieder sehen den neuen Namen.
+140	Zeichen
+141	Fangt mit „Neue Geschichte“ gemeinsam an oder füge eine deiner Geschichten hinzu.
+142	, dein Name und deine Notiz sind für alle sichtbar, die die App öffnen.
+143	, der Name, unter dem du schreibst, und die Szene, in der du bist, werden auf dem Server gespeichert. Wer den Schreiblink hat, kann sie sehen und ändern. Wem die Geschichte gehört, kann neue Beitritte schließen und Autoren entfernen.
+144	sind mit deinem Namen für alle sichtbar, die die Seite dieser Geschichte öffnen. Du kannst deinen Kommentar jederzeit löschen.
+145	Weil die Verbindung direkt ist, können die Leute, mit denen du sprichst, technisch deine Internetadresse (IP) sehen. Sprich nicht mit Fremden.
+146	Das Eclip-Team prüft gemeldete Geschichten und Kommentare. Es löscht Kommentare, die gegen die Regeln verstoßen, und entfernt Geschichten aus der Community. Eine entfernte Geschichte bleibt bei ihren Autoren, kann aber nicht wieder in der Community gezeigt werden. Um einer Entscheidung zu widersprechen, schreib an
+147	Eine Geschichte kannst du im Bereich
+148	Wenn du eine Geschichte einem Team hinzufügst, können alle Mitglieder sie öffnen und ändern.
+149	Geschichten, die du gemeinsam schreibst
+150	Auf dieser Seite wird nichts automatisch an eine KI geschickt. Die Schaltfläche „Kopieren“ kopiert deine Geschichte zusammen mit einer Anweisung. Wenn du sie in ein Tool einfügst, gelten dessen Datenschutzregeln.
+151	Damit Geräte einander finden, liegen Verbindungsdaten kurz bei Firebase und werden nach dem Verbinden gelöscht. Außerdem wird der STUN-Server von Google nach deiner Internetadresse gefragt.
+152	Wer den Einladungslink hat, kann dem Team beitreten. Schick den Link nur an Leute, die du kennst. Wem das Team gehört, kann neue Beitritte schließen und Mitglieder entfernen. Solange Beitritte geschlossen sind, sehen nur Mitglieder das Team.
+153	Sprache
+154	Der Teamname, die Namen der Mitglieder, die Namen der Geschichten im Team und der Teamchat werden auf dem Server gespeichert. Teammitglieder und alle mit dem Einladungslink können sie sehen.
+155	Wenn du ein Team verlässt, verschwindet es aus deiner Liste; deine Nachrichten bleiben im Team. Wenn die Person, der das Team gehört, geht, geht es an ein Mitglied über. Wenn das letzte Mitglied geht, wird das Team gelöscht.
+156	Teile nicht deine Wohnadresse, Telefonnummer oder Schule. Triff dich nicht allein mit Fremden.
+157	Wem gehören deine Ideen?
+158	Du musst dich nicht anmelden
+159	Datenschutz und Community-Regeln
+160	Wenn du dich mit Google anmeldest,
+161	Schreib keine Beleidigungen, Hassrede, sexuellen Inhalte oder Texte gegen echte Personen. Diese Regel gilt auch in Chats.
+162	Jeder Chat behält seine letzten 300 Nachrichten; ältere werden gelöscht.
+163	Mein Konto löschen
+164	Wenn du eine Beitrittsanfrage schickst,
+165	Deine eigenen Nachrichten kannst du jederzeit löschen. Wem die Geschichte oder das Team gehört, kann die Nachrichten aller löschen.
+166	Dem Gespräch beitreten
+167	Melde eine Geschichte, die gegen die Regeln verstößt, mit der Schaltfläche
+168	Den Chat einer Geschichte sieht, wer den Schreiblink hat; den Chat eines Teams, wer dessen Einladungslink hat. Sind Beitritte geschlossen, sehen ihn nur Mitglieder. Wer nur mit einem Spiellink gekommen ist, sieht den Chat nicht. Deine Nachricht wird mit deinem Namen und der Sendezeit auf dem Server gespeichert.
+169	Nachrichten sind auf dem Server nicht Ende-zu-Ende verschlüsselt. Schreib keine Passwörter, Adressen oder Telefonnummern.
+170	Dein Mikrofon geht nur an, wenn du
+171	Wenn du spielst
+172	Teilen
+173	Geschichten, die du nicht geteilt hast
+174	Im Kontomenü oben rechts gibt es die Schaltfläche
+175	Der Ton geht direkt und verschlüsselt zwischen den Geräten der Sprechenden. Er läuft nicht über unseren Server und wird nicht aufgezeichnet. Wir können nicht verhindern, dass jemand auf dem eigenen Gerät aufnimmt.
+176	Sprachchat
+177	Sprachchat
+178	Zuletzt aktualisiert: 4. Dezember 2026. Play Maybe wird von Eclip entwickelt.
+179	Als Server nutzen wir Google Firebase; die Daten liegen in einem Rechenzentrum in Europa. Auch die Schriften werden von Google geladen.
+180	Die Community ist ab 13 Jahren.
+181	Community-Regeln
+182	Geschichten, die du in der Community zeigst
+183	Melde einen unangemessenen Kommentar mit der Schaltfläche
+184	Veröffentliche nur Geschichten, die du selbst geschrieben hast oder teilen darfst.
+185	KI
+186	Was du schreibst, gehört dir und den Leuten, mit denen du schreibst. Play Maybe speichert deine Geschichte nur, um sie in der App zu zeigen. Ideen weitergeben oder tauschen bleibt zwischen den Nutzern; wir empfehlen, eure Absprache schriftlich festzuhalten.
+187	Textchat
+188	Deine Kommentare
+189	mit dem Namen und dem Link der Geschichte.
+190	.
+191	erhalten wir deinen Namen, deine E-Mail-Adresse und deine Profilangaben von Google. Deine E-Mail nutzen wir nur, um dein Konto zu erkennen, und zeigen sie niemandem. Dein Google-Passwort sehen wir nie. Deine Geschichten werden in deinem Konto gespeichert und nur du kommst an sie heran.
+192	sieht nur das Team dieser Geschichte deinen Namen, deine Kontaktangaben und deine Nachricht.
+193	aus der Community entfernen. Eine gemeinsame Geschichte, die dir gehört, kannst du dort auch für alle löschen. Wenn dein Text in einer fremden Geschichte oder eine gesendete Anfrage gelöscht werden soll, schreib an
+194	drückst. Es geht aus, wenn du gehst, die Geschichte verlässt oder die Seite schließt.
+195	. Dein Konto, die darin gespeicherten Geschichten und was du in der Community geteilt hast, werden gelöscht. Gemeinsam geschriebene Geschichten bleiben bei deinem Team; gehört dir eine, geht sie an jemanden aus dem Team über. Deine Kommentare zu fremden Geschichten und deine Chatnachrichten bleiben ebenfalls. Wenn du das nicht willst, lösch sie, bevor du dein Konto löschst.
+196	darunter. Zum Melden musst du angemeldet sein.
+197	am Ende des Spiels. Eine Geschichte mit drei Meldungen fällt aus der Liste, dann prüfen wir sie.
+198	bleiben nur in deinem eigenen Browser, wenn du nicht angemeldet bist; löschst du deine Browserdaten, sind sie auch weg.
+199	, werden das erreichte Ende und ob du eine Fortsetzung willst ohne deinen Namen unter deiner anonymen Kennung gespeichert.
+200	Melden
+201	Teams
+202	Du kannst ohne Anmeldung schreiben und spielen. Für gemeinsames Schreiben und die Community bekommt dein Browser automatisch eine anonyme Kennung. Wir nutzen keine Werbe- oder Tracking-Tools. Wir zählen nur Tagessummen wie „wie viele Leute heute kamen, wie viele Geschichten begonnen wurden“. Diese Zähler speichern nicht, wer du bist, was du schreibst oder Angaben zu deinem Gerät. Tritt auf der Seite ein Fehler auf, zählen wir nur, in welcher Zeile welcher Datei er entstand.
+203	Was liegt wo?
+204	Löschen
+205	oder
+206	, auf diesem Gerät
+207	Namen ändern
+208	Keine Verbindung. Es wird synchronisiert, sobald du wieder online bist.
+209	Du hast ein anderes Konto gewählt. Wähl das Konto, das du löschen willst.
+210	Eine Geschichte wurde auf zwei Geräten gleichzeitig geändert. Beide Fassungen sind in deiner Liste.
+211	Dein Team und die Community sehen dich unter diesem Namen.
+212	Wird synchronisiert…
+213	Anmelden
+214	Melde dich an
+215	Anmeldung fehlgeschlagen. Wenn du das in Instagram oder WhatsApp geöffnet hast, öffne die Seite in Chrome oder Safari.
+216	Die Google-Anmeldung ist noch nicht verfügbar. Du kannst ohne Anmeldung weiterschreiben.
+217	Dein Konto wurde gelöscht.
+218	Dein Konto löschen?
+219	Dein Konto, die Geschichten, die nur du geschrieben hast, und was du in der Community geteilt hast, werden endgültig gelöscht. Gemeinsam geschriebene Geschichten und deine Nachrichten bleiben bei deinem Team; deine Kommentare bleiben bei den Geschichten, unter denen du sie geschrieben hast. Das lässt sich nicht rückgängig machen. Zur Sicherheit wählst du dein Google-Konto noch einmal.
+220	Willkommen{}. Deine Geschichten sind in deinem Konto.
+221	Deine Geschichten auf jedem Gerät öffnen
+222	Deine Geschichten wurden in deinem Konto gespeichert.
+223	Deine Geschichten bleiben in deinem Konto und werden von diesem Gerät entfernt. Sie kommen zurück, wenn du dich wieder anmeldest.
+224	Der Browser hat das Anmeldefenster blockiert. Erlaube das Fenster und versuch es noch mal.
+225	Sie sind nur auf diesem Gerät.
+226	Was du schreibst, wird in deinem Konto gespeichert. Du kannst auch ohne Anmeldung weiterschreiben.
+227	die Datenschutzhinweise und Community-Regeln
+228	.
+229	, um sie auch auf deinem Handy zu öffnen.
+230	{}Weiter mit Google
+231	Abmelden
+232	Abgemeldet.
+233	Abmelden?
+234	Start
+235	Suchen
+236	Werkzeuge
+237	Keine Verbindung. Was du schreibst, bleibt auf diesem Gerät und wird gesendet, sobald du wieder online bist.
+238	Spiel die Geschichten anderer, kommentiere und finde Teammitglieder.
+239	Meldungen
+240	Benachrichtigungen
+241	Ein, zwei Sätze reichen. Den Rest baust du Schritt für Schritt.
+242	Gemeinsame Geschichten und Chat mit den Leuten, mit denen du Spiele machst.
+243	Status
+244	Neueste
+245	Am häufigsten fortgesetzt gewünscht
+246	Am meisten gespielt
+247	Konto
+248	Die Heldin wacht in einem Zug auf. In ihrer Tasche steckt der Ausweis einer anderen Person.
+249	Schließen
+250	Entdecken
+251	Zurück zu Entdecken
+252	Nutzungszahlen
+253	Geschichte, Autor oder Schlagwort
+254	Geschichten
+255	Meine Geschichten
+256	Zeig deine Geschichte
+257	Titel der Geschichte
+258	Vom Papier lesen
+259	Was wird gesucht?
+260	Was suchst du?
+261	Wie beginnt das Spiel?
+262	Pascal streicheln
+263	Mein Profil
+264	Anleitung
+265	Anleitung und Neuigkeiten
+266	Seiten
+267	Sortierung
+268	Entwurf erstellen
+269	Thema
+270	Zeig der Community, wer du bist und was du kannst. Wer ein Team sucht, findet dich hier.
+271	Genre
+272	Kreative
+273	Losschreiben
+274	Aus Sicherungsdatei öffnen
+275	Option {}
+276	Was kann die Figur noch tun?
+277	Von vorn spielen
+278	Wenn ich du wäre…
+279	Leere Szene
+280	Idee vorschlagen
+281	Idee entfernen
+282	Meinen Weg ansehen
+283	Zu welcher Szene soll es gehen?
+284	Szene
+285	Was würdest du tun?
+286	Option löschen
+287	schreibt gerade
+288	Zum Beispiel: Zurückgehen
+289	Zum Beispiel: Tür öffnen
+290	Dieselbe Person ist vielleicht auf zwei Arten geschrieben
+291	Eigene Szene öffnen
+292	Eine Szene hat nur eine Option
+293	Diese Szene hat noch keinen Text; der Spieler kann nicht hierher gelangen.
+294	Diese Option öffnet sich nie
+295	Noch keine Fortsetzung
+296	Schreib, wie es weitergeht
+297	Weitere Aufgaben
+298	Alle auf {} ändern
+299	Figuren und Orte
+300	Spielablauf: {}
+301	Das Spiel hier beenden
+302	Der Spieler kann hier hängen bleiben
+303	Der Spieler trifft hier keine Entscheidungen, er geht nur weiter. Wenn das Absicht ist, ist es in Ordnung.
+304	Egal, was der Spieler wählt, es endet am selben Ort. Ein zweites Ende gibt den Entscheidungen Gewicht.
+305	Der Spieler bleibt stecken
+306	Keine Optionen
+307	Die Entscheidung ändert nichts
+308	Nur ein Ende
+309	Die Zeit läuft rückwärts
+310	{} führen zur selben Szene.
+311	{} Szenen führen im Kreis und erreichen nie ein Ende.
+312	{} Szene hat nur eine Option || {} Szenen haben nur eine Option
+313	Bei {} {} sind alle Optionen dieser Szene gesperrt. Lass eine ohne Bedingung.
+314	„{1}“ kommt in {2} Szenen vor, „{3}“ in {4} Szenen.
+315	{}: Aussehen und Stimme ({} Szenen)
+316	Vorschlag
+317	„{}“ braucht mindestens {} {}, aber der Spieler kommt mit so wenig nicht hierher.
+318	In „{}“ hat der Spieler nichts zu tun.
+319	Es ist unklar, was passiert, wenn „{}“ gewählt wird.
+320	Lokaler Nutzer
+321	Dein Team sieht dich unter diesem Namen.
+322	Solange es aus ist, sehen nur Leute mit dem Link die Geschichte.{}
+323	Der Link wurde nicht erstellt. Prüf deine Verbindung und versuch es noch mal.
+324	In der Community zeigen
+325	Zum Beispiel: Schule, Weltraum, Rätsel
+326	Zum Beispiel: Wir suchen jemanden fürs Zeichnen und für Sounddesign.
+327	17. Dezember 2026
+328	4. Dezember 2026
+329	Die Schaltfläche „Baum“ unten zeigt alle Zweige zusammen.
+330	Schreib die ersten ein, zwei Sätze deines Spiels in das Feld auf der Startseite und drück „Losschreiben“.
+331	Start: Neue Geschichten von Leuten, denen du folgst, und gespeicherte Geschichten sind hier.
+332	Wenn du an derselben Stelle bei „mindestens wie viel“ eine Zahl einträgst, öffnet sich die Option erst, wenn der Zähler sie erreicht.
+333	Drück auf der Seite einer kreativen Person, die dir gefällt, „Folgen“. Ihre neuen Geschichten erscheinen auf deiner Startseite.
+334	Wenn du einen Entwurf mit fünf oder mehr Sätzen hast, teilt „Entwurf erstellen“ ihn in Szenen auf.
+335	Benachrichtigungseinstellungen: Wähl auf der Seite „Mein Profil“, welche Benachrichtigungen du bekommst.
+336	Um für eine Szene eine andere Fortsetzung vorzuschlagen, drück auf ihrer Karte „Eigenen Zweig öffnen“. Die Autoren stimmen mit „Diese hier“ ab, und der gewählte Zweig kommt mit „In Geschichte übernehmen“ in die Geschichte.
+337	Drück auf einer Szenenkarte „Mehr“ und dann „Zähler hinzufügen“. Schreib den Namen des Zählers und wie viel es zu Beginn gibt.
+338	Damit eine Szene ein Ende ist, lass sie ohne Optionen.
+339	Schreib einen Slogan: Er steht unter dem Namen auf der Teamseite und auf der Seite, die Eingeladene sehen.
+340	Wenn dir jemand folgt, deine Geschichte kommentiert, auf deinen Kommentar antwortet oder dich in sein Team einlädt, kommt eine Benachrichtigung an der Glocke an.
+341	Gemeinsam schreiben
+342	In mein Team einladen: Auf der Seite einer kreativen Person kannst du sie per Benachrichtigung in eines deiner Teams einladen.
+343	Wer das Team gegründet hat, drückt oben auf der Teamseite auf „Teamstil“.
+344	Wähl die Farbe des Teams. Das Zeichen im Menü, in der Liste und auf der Teamseite nimmt diese Farbe an.
+345	Der Teamchat ist nur für Mitglieder sichtbar. Wenn alle, die du willst, beigetreten sind, schalte im Bereich Mitglieder „Keine neuen Mitglieder“ ein.
+346	Stil deines Teams ändern
+347	Wenn du Teammitglieder suchst, schreib in „Kurze Notiz“, wen du suchst, zum Beispiel jemanden fürs Zeichnen oder für Sounddesign. Wer mitmachen will, schickt dir eine Anfrage.
+348	Thema für Teamgeschichten: Neue Geschichten, die im Team begonnen werden, öffnen sich mit diesem Thema. Das Thema jeder Geschichte lässt sich später einzeln ändern.
+349	Teamseite, „Teamstil“
+350	Schick den „Einladungslink“ von der Teamseite an deine Freunde. Wer ihn öffnet, kann dem Team beitreten.
+351	Teamstil: Wer das Team gegründet hat, kann Farbe, Zeichen, Slogan und das Thema der Teamgeschichten wählen.
+352	Drück auf der Seite Teams „Ein Team gründen“ und gib deinem Team einen Namen.
+353	Teams: dauerhafte Gruppen mit Einladungslink und gemeinsamen Geschichten.
+354	Blockierliste: Sieh die Leute, die du blockiert hast, und heb die Blockierung mit einem Tippen auf. Kommentare blockierter Leute werden auch ausgeblendet.
+355	Blockierte Leute stehen in der Liste „Blockiert“ auf der Seite „Mein Profil“. Dort kannst du die Blockierung aufheben.
+356	Noch keine Idee? Tipp auf einen der Anfänge unter dem Feld.
+357	Das Fenster, das sich bei der Anmeldung mit Google öffnet, zeigt jetzt den Namen playmaybe.com.
+358	Neuigkeiten
+359	Neuigkeiten: Wenn die Seite aktualisiert wird, werden neue Funktionen hier einmal gezeigt.
+360	Wähl im Bereich „Benachrichtigungen“ unten auf der Seite „Mein Profil“, welche Benachrichtigungen du bekommst. Arten, die du ausschaltest, werden dir nie geschickt.
+361	Jede Karte ist eine Szene. Schreib darauf den Text, den der Spieler lesen wird.
+362	Tipp unter jeder Option auf „… ändert sich nicht“: Wenn diese Option gewählt wird, steigt oder sinkt der Zähler.
+363	Das fertige Beispiel, das alle bekommen haben, wurde entfernt. Meine Geschichten zeigt jetzt nur noch, was du geschrieben hast.
+364	Kontomenü, „Mein Profil“
+365	Entdecken: Nach Genre, Status und Schlagwort filtern, dazu die Liste der Kreativen.
+366	Prüfen und Plan
+367	Geschichten-Editor
+368	Geschichten-Editor, untere Leiste
+369	Geschichten-Editor, „Spielen“
+370	Geschichten-Editor, „Teilen“
+371	Geschichten-Editor, „Plan“, ganz unten „Exportieren“
+372	Meine Geschichten gehören nur dir
+373	Deine Geschichten werden auf diesem Gerät gespeichert. Melde dich mit Google an, um sie auf jedem Gerät zu öffnen.
+374	Zeig deine Geschichte in Entdecken
+375	Auf der Seite deiner Geschichte kannst du Kommentare mit „Antworten“ beantworten. Die Antwort steht unter dem Kommentar, und wer ihn geschrieben hat, bekommt eine Benachrichtigung.
+376	Bewahr diese Dateien auch als Sicherung deiner Geschichte auf. „Aus Sicherungsdatei öffnen“ auf der Seite Meine Geschichten holt sie zurück.
+377	Geschichte exportieren
+378	Spielende können am Ende „Ich will mehr“ sagen. Entdecken lässt sich auch nach dieser Zahl sortieren.
+379	Daten für Spiel-Engines: JSON, das Unity, Godot und Unreal lesen können.
+380	Eine kurze Erklärung jeder Funktion von Play Maybe. Tipp auf eine Überschrift, um sie zu öffnen.
+381	Melde dich mit Google an, um ein Profil zu erstellen. Dein Profil ist anfangs verborgen.
+382	Profil und Benachrichtigungen
+383	Profil, Folgen und Benachrichtigungen
+384	Profil: Wer mit Google angemeldet ist, kann ein Profil erstellen. Es ist anfangs verborgen.
+385	Die Anleitung ist da: wie jede Funktion funktioniert, auf einer Seite. Öffne sie über das Menü oder den Link „Anleitung“ unten auf der Seite.
+386	Anleitung und Teamstil
+387	Anleitung öffnen
+388	Szenenkarte, „Mehr“
+389	Szenen und Optionen hinzufügen
+390	Ein Zähler ist das eine, was deine Geschichte zählt: Geld, Vertrauen, Tage oder Zahl der Helfer.
+391	Zähler und Bedingungen nutzen
+392	Drehbuchdokument: Szenen und Aufgabenplan zum Einfügen in Word oder Google Docs.
+393	Die Seite wurde im Stil unseres neuen Logos erneuert: dicke Umrisse, Türkis und Lila.
+394	Chat und Teams
+395	Neu seit deinem letzten Besuch.
+396	Am Ende zeigt „Meinen Weg ansehen“, durch welche Zweige du gegangen bist.
+397	Nur wer das Team gegründet hat, ändert den Stil; alle Mitglieder sehen dasselbe Aussehen.
+398	Folgen und Benachrichtigungen: Folgen, Kommentare, Beitrittsanfragen und „Ich will mehr“ kommen an der Glocke an.
+399	Um in der Community sichtbar zu sein, mach dein Profil öffentlich. Dafür musst du bestätigen, dass du älter als 13 bist.
+400	Du kannst auch jemanden aus der Community per Benachrichtigung einladen: Drück auf der Seite der Person „In mein Team einladen“ und wähl das Team.
+401	Türkis zeigt den Weg des Spielers und die Hauptschaltflächen; Lila zeigt Ideen von Spielenden und die Seite, auf der du bist.
+402	Twine-Datei: öffnet sich im kostenlosen Programm Twine und wird zu einem Webspiel in einer Datei.
+403	Wenn sie nur spielen sollen, schick den Link „Nur spielen“. Spielende hinterlassen Ideen an Szenen mit „Wenn ich du wäre…“.
+404	Im „Chat“ in der Seitenleiste könnt ihr schreiben und einen Sprachchat starten. Bis zu sechs Personen können beitreten; der Ton wird nicht aufgezeichnet.
+405	Antworten, Einladungen und Benachrichtigungseinstellungen
+406	Die Schrift hat sich geändert; im hellen und dunklen Thema ist alles am selben Platz.
+407	Textchat: Jede Geschichte und jedes Team hat einen eigenen Chat.
+408	Neues Aussehen
+409	Neues Seitenlayout: Menü links, eine einzige obere Leiste im Geschichten-Editor.
+410	Antworten auf Kommentare: Jeder Kommentar auf der Seite einer Geschichte lässt sich mit „Antworten“ beantworten. Wer ihn geschrieben hat, bekommt eine Benachrichtigung.
+411	Wenn du das Beispiel geändert hast, ist es jetzt deine Geschichte und bleibt, wo es ist.
+412	Erste Geschichte beginnen
+413	Du kannst jemanden auf der Seite der Person blockieren. Wer blockiert ist, kann dir keine Benachrichtigungen schicken oder dir folgen, und du siehst ihre Kommentare nicht.
+414	Schreib statt des ersten Buchstabens des Namens bis zu drei Buchstaben oder Ziffern als Zeichen, zum Beispiel das Kürzel eures Teams.
+415	„Prüfen“ listet Probleme in der Geschichte auf: leere Szenen, Optionen, die nirgendwohin führen, Wege, auf denen der Spieler stecken bleibt.
+416	„Spielen“ öffnet die Geschichte so, wie Spielende sie sehen. Tipp auf Optionen, um weiterzukommen.
+417	Wähl im Bereich „Teilen“ Genre und Status deiner Geschichte und schreib ein paar Schlagwörter.
+418	Kopier unter „Teilen“ den Link „Gemeinsam schreiben“ und schick ihn an eine Freundin oder einen Freund. Wer ihn öffnet, schreibt in derselben Geschichte.
+419	„Plan“ listet die Aufgaben auf. Du hakst erledigte ab und siehst, wer im Team was beigetragen hat.
+420	Schreib mit „Option hinzufügen“, was der Spieler tun kann, und bau mit „Öffnen“ die Szene, zu der sie führt.
+421	Mit „In der Community zeigen“ kommt deine Geschichte nach Entdecken. Andere spielen und kommentieren sie.
+422	„Zurück zum Schreiben“ bringt dich zur Szene, in der du warst.
+423	„Neue Geschichte“ beginnt eine Geschichte für das Team. „Vorhandene Geschichte hinzufügen“ bringt eine deiner Geschichten ins Team.
+424	Name
+425	Steigt
+426	Sinkt
+427	Der Startwert muss eine Zahl sein.
+428	Leer lassen, damit es immer offen ist
+429	Keine Änderung
+430	Tipp unter jeder Option auf „{} ändert sich nicht“, um es einzustellen.
+431	Schreib die Menge als Zahl.
+432	Wie viel?
+433	Wie viel zu Beginn?
+434	Steigt oder sinkt, je nachdem, was der Spieler wählt. Reicht es nicht, bleiben manche Optionen gesperrt.
+435	Geld, Vertrauen, Leben
+436	Schreib den Namen des Zählers.
+437	Zählereinstellungen
+438	Zähler entfernt.
+439	Wie viel {} braucht man mindestens, um das zu wählen?
+440	Bei Wahl: {}
+441	braucht mindestens {}
+442	{} ändert sich nicht
+443	Deine Antwort an {}
+444	Diese Geschichte ließ sich nicht öffnen. Vielleicht wurde sie entfernt.
+445	Diese Geschichte ist nicht in der Community
+446	Diese Geschichte ist für neue Autoren geschlossen. Bitte die Person, der sie gehört, sie zu öffnen.
+447	Deine laufenden Geschichten
+448	Sucht ein Team
+449	Welche Geschichte zeigst du?
+450	Jedes Genre
+451	Speichern fehlgeschlagen. Prüf deine Verbindung.
+452	Geschichte öffnen
+453	Der Link ließ sich nicht öffnen. Prüf, ob du ihn vollständig kopiert hast, und versuch es noch mal.
+454	Link kopieren
+455	Was hat dir gefallen, wo bist du hängen geblieben?
+456	Gemeinsames Schreiben ist unter dieser Adresse noch nicht verfügbar.
+457	Zahlen
+458	Offen für Tausch
+459	Alle
+460	Nur spielen
+461	Antwort nicht gesendet. Der Kommentar wurde vielleicht gelöscht, oder deine Verbindung ist abgebrochen.
+462	Antwort schreiben
+463	Antworten
+464	Deine Antwort
+465	Deine Antwort erscheint unter diesem Namen.
+466	Vielleicht hat die Person, die sie geschrieben hat, sie entfernt, oder der Link ist unvollständig.
+467	Kommentar gemeldet.
+468	Kommentar nicht gesendet. Deine Verbindung ist vielleicht abgebrochen, oder die Geschichte wurde entfernt.
+469	Kommentar gelöscht.
+470	Dein Kommentar
+471	Dein Kommentar erscheint unter diesem Namen.
+472	{} Mal gespielt || {} Mal gespielt
+473	{} Person will mehr || {} Personen wollen mehr
+474	Das Team „{}“ sieht dich unter diesem Namen.
+475	Sprachchat funktioniert in diesem Browser nicht. Öffne die Seite in Chrome oder Safari.
+476	Beitreten
+477	Das Gespräch ist nicht gestartet. Prüf deine Verbindung und versuch es noch mal.
+478	Das Gespräch wurde in einem anderen Tab geöffnet.
+479	Das Gespräch ist voll. Höchstens {} Personen können gleichzeitig sprechen.
+480	Kein Mikrofon gefunden.
+481	Keine Mikrofonerlaubnis. Erlaube es in den Website-Einstellungen des Browsers und versuch es noch mal.
+482	Stummschaltung aufheben
+483	Eine andere App nutzt das Mikrofon.
+484	Dein Mikrofon wird eingeschaltet
+485	Dein Mikrofon ist aus, und du hast das Gespräch verlassen.
+486	Nur wer dem Gespräch in dieser Geschichte beitritt, hört dich. Der Ton wird nicht aufgezeichnet.
+487	Der Ton geht direkt zwischen euren Geräten, deshalb können die Leute, mit denen du sprichst, technisch deine Internetadresse (IP) sehen. Sprich nicht mit Fremden.
+488	Ton einschalten
+489	Der Browser hält den Ton zurück.
+490	Keine Sprachverbindung mit {}. Eine oder einer von euch sollte in ein anderes Netz wechseln und neu beitreten.
+491	{} hat einen Sprachchat gestartet.
+492	Öffnen
+493	Heute
+494	Gestern
+495	Dein Team sieht deine Nachrichten unter diesem Namen.
+496	Schreib hier mit deinem Team
+497	Senden
+498	Noch keine Nachrichten. Nur die Leute, die diese Geschichte schreiben, sehen, was du schreibst.
+499	Der Chat öffnet sich, sobald du die Geschichte mit jemandem teilst. Nachrichten bleiben bei der Geschichte.
+500	Nachricht nicht gesendet. Prüf deine Verbindung und sende sie noch mal.
+501	Nachricht nicht gelöscht. Prüf deine Verbindung.
+502	Nachricht schreiben
+503	Nachrichten
+504	Nachricht löschen
+505	Deine Nachricht
+506	Szene entfernen
+507	Ich bin älter als 13
+508	Dein Name, dein Foto, deine Beiträge und Geschichten sind sichtbar. Schreib keine Wohnadresse, Schule oder Telefonnummer.
+509	Verstanden, ausblenden
+510	Schreib den Anfang.
+511	Benachrichtigung löschen
+512	Benachrichtigungen gibt es für angemeldete Nutzer. Hier siehst du, wenn dir jemand folgt, deine Geschichte kommentiert oder deinem Team beitreten will.
+513	Benachrichtigungen, {} neu
+514	Schreib einen Namen. Ein Spitzname geht auch.
+515	Wenn jemand deinem Team beitreten will
+516	Wenn jemand mehr von deiner Geschichte will
+517	Wenn dich jemand in sein Team einlädt
+518	Wenn dir jemand folgt
+519	Hier siehst du, wenn dir jemand folgt, deine Geschichte kommentiert oder deinem Team beitreten will.
+520	Diese Benachrichtigungen bekommst du nicht mehr.
+521	Diese Benachrichtigungen sind wieder an.
+522	Diese Datei ließ sich nicht öffnen. Wähl ein anderes Foto.
+523	Dieses Team ist für neue Leute geschlossen. Schalte zuerst auf der Teamseite „Keine neuen Mitglieder“ aus.
+524	Dieses Profil ist nicht sichtbar
+525	Die Einladung geht als Benachrichtigung raus. Wer annimmt, tritt dem Team bei und sieht seine Geschichten und den Chat.
+526	Einladung senden
+527	Einladung gesendet.
+528	Einladung nicht gesendet. Diese Person hat Teameinladungen vielleicht ausgeschaltet.
+529	Das Team ließ sich nicht öffnen. Prüf deine Verbindung.
+530	Blockierung aufgehoben.
+531	Blockierung aufheben
+532	Blockiert. Die Person kann dir nicht folgen und dir keine Benachrichtigungen schicken.
+533	Foto wählen
+534	Melde dich an, um ein Profil zu bekommen, Kreativen zu folgen und von Kommentaren zu deinen Geschichten zu erfahren.
+535	Mit Google anmelden
+536	Anzeigename
+537	Über mich
+538	Noch keine Benachrichtigungen
+539	Geschichtenschreiber
+540	Entfernen
+541	Arten, die du ausschaltest, werden dir nie geschickt.
+542	Figurendesign
+543	Speichern fehlgeschlagen. Prüf deine Verbindung und versuch es noch mal.
+544	Niemand kann dein Profil sehen oder dir folgen.
+545	Du hast niemanden blockiert. Wer blockiert ist, kann dir nicht folgen oder Benachrichtigungen schicken, und du siehst ihre Kommentare nicht.
+546	Geschichten
+547	Wenn jemand deine Geschichte kommentiert
+548	Schick den Link an deine Freunde, damit ihr gemeinsam schreibt oder sie spielen und Ideen hinterlassen.
+549	Die Liste wurde nicht geladen. Lade die Seite neu und versuch es noch mal.
+550	Welche Art von Spielen schreibst du gern? An welchen Projekten hast du gearbeitet?
+551	Was machst du?
+552	Spielen und teilen.
+553	Game Design
+554	Was kann der Spieler tun? Jede Option öffnet eine neue Szene.
+555	Melde dich mit Google an, um ein Profil zu erstellen. Dein Profil erscheint nur in der Community, wenn du das willst.
+556	Profil löschen
+557	Dein Profil wurde gespeichert und ist in der Community sichtbar.
+558	Dein Profil wurde gespeichert. Nur du kannst es sehen.
+559	Dein Profil wurde gelöscht.
+560	Dein Profil löschen?
+561	Dein Profil, deine Folgen und Benachrichtigungen werden gelöscht. Deine Geschichten und Teams bleiben. Das lässt sich nicht rückgängig machen.
+562	Wer darf dein Profil sehen?
+563	Profile gibt es in dieser Version nicht.
+564	Programmierung
+565	Die Person, der sie gehört, hat sie vielleicht verborgen oder gelöscht.
+566	Sounddesign
+567	Füge Optionen hinzu.
+568	Löschen fehlgeschlagen. Prüf deine Verbindung.
+569	Speichere zuerst dein eigenes Profil, bevor du anderen folgst.
+570	Von Leuten, denen du folgst
+571	Die Einstellungen wurden nicht geladen. Lade die Seite neu und versuch es noch mal.
+572	Die Community ist ab 13 Jahren. Wenn du jünger bist, lass dein Profil nur für dich sichtbar.
+573	Nur ich
+574	Neue Benachrichtigungen
+575	Fähigkeit
+576	Wenn jemand auf deinen Kommentar antwortet
+577	Schreib den ersten Moment deines Spiels in ein, zwei Sätzen in das Feld oben.
+578	Min. zuvor
+579	Tg. zuvor
+580	hat deine Geschichte kommentiert{}
+581	Std. zuvor
+582	folgt dir jetzt.
+583	hat dich ins Team „{}“ eingeladen.
+584	Follower
+585	hat auf deinen Kommentar geantwortet{}
+586	In welches Team soll {} eingeladen werden?
+587	{} ist schon in diesem Team.
+588	Zeichnen
+589	Zum Beispiel: Rätsel, Science-Fiction, Pixel-Art
+590	Deine erste Geschichte in drei Schritten
+591	Interessen
+592	will mehr von „{}“.
+593	will dem Team „{}“ beitreten.
+594	Alter Bildschirm
+595	Nachtstraße
+596	Schulheft
+597	Zuckerwatte
+598	Das alte Handy deines Vaters bekommt eine Nachricht mit dem Datum von morgen.
+599	In einer Stadt haben alle denselben Traum, nur du nicht.
+600	Im Keller der Schule findest du eine Tür, die auf keiner Karte steht.
+601	Der Browser kann nicht speichern. Schließ das private Fenster oder schaff Platz, sonst geht verloren, was du schreibst.
+602	Beispielspieler
+603	Dein Name
+604	Ich möchte diese Idee übernehmen
+605	Sonstiges
+606	Ich möchte dem Team beitreten
+607	Ich suche Teammitglieder
+608	Sucht ein Team
+609	Lernspiel
+610	Offen für Ideentausch
+611	Ich möchte Ideen tauschen
+612	Ich möchte meine Idee abgeben
+613	Gibt die Idee ab
+614	Senden fehlgeschlagen. Prüf deine Verbindung und versuch es noch mal.
+615	Alltag
+616	Dein Instagram-Name oder deine E-Mail
+617	Was kannst du beitragen? Was hast du schon gemacht?
+618	In Planung
+619	Wie erreicht man dich?
+620	Ich möchte einen Tausch vorschlagen
+621	Fertig
+622	Nur zum Spielen
+623	Nur das Team dieser Geschichte sieht, was du schreibst. Schreib keine Wohnadresse oder Telefonnummer.
+624	In Arbeit
+625	Füll alle drei Felder aus, damit man dich erreicht.
+626	Deine Anfrage ist beim Team.
+627	, meine Fassung
+628	Verbunden.
+629	Dieser Weg ist fertig.
+630	Idee entfernt.
+631	Deine Idee wurde an dieser Szene hinterlassen.
+632	Deine Idee wurde nicht gesendet. Prüf deine Verbindung und sende sie noch mal.
+633	Deine Idee wurde zur Szene hinzugefügt. Du siehst sie beim Schreiben.
+634	Deine Idee ist bei den Autoren.
+635	Du hast noch keine Geschichten
+636	Die Kopie gehört jetzt dir. Ändere, was du willst.
+637	Geschichte gelöscht.
+638	Aus deiner Liste entfernt. Mit dem Einladungslink öffnet sie sich wieder.
+639	Option gelöscht.
+640	Die Option und die {} Szene darunter wurden gelöscht. || Die Option und die {} Szenen darunter wurden gelöscht.
+641	Zu den Optionen hinzugefügt. Du kannst schreiben, wie es weitergeht.
+642	Löschen
+643	Schreib zuerst einen Satz.
+644	Schreib zuerst die erste Szene.
+645	Schreib deinen ersten Satz mit „Neue Geschichte“.
+646	{2} von {1} Aufgaben erledigt
+647	Dialoge schreiben lassen
+648	Behoben.
+649	Exportieren
+650	Ist die Geschichte stimmig?
+651	Zeichen-Prompts für Figuren
+652	Wer macht es?
+653	Gib es dem Tool, das du nutzt
+654	Die ganze Geschichte wird zusammen mit einer Anweisung kopiert. Einfach einfügen.
+655	Daten für Spiel-Engines
+656	Game-Design-Dokument
+657	Erste Fassung programmieren lassen
+658	Zurück zum Plan
+659	Szenen, Figuren und Aufgabenplan. In Word oder Google Docs einfügen.
+660	Drehbuchdokument
+661	Store-Beschreibung
+662	Stimmigkeit prüfen
+663	Twine-Datei
+664	Unity-Code schreiben lassen
+665	JSON, das Unity, Godot und Unreal lesen können.
+666	Von der KI vorbereiten lassen
+667	Die KI liest die ganze Geschichte, findet Widersprüche wie eine tote Figur, die zurückkommt, und schlägt Korrekturen vor.
+668	Neue Aufgabe
+669	{} Aufgabe hinzugefügt. || {} Aufgaben hinzugefügt.
+670	{2} von {1} Aufgaben erledigt. Mit neuen Szenen kommen auch neue Aufgaben dazu.
+671	{} Szenen, {} Enden. {}
+672	Vorschlag: „{}“
+673	Vorschlag übernehmen
+674	Zum Beispiel: Menümusik finden
+675	Öffnet sich im kostenlosen Programm Twine und wird zu einem Webspiel in einer Datei.
+676	Aufgabe löschen
+677	Das Tool stellt zuerst ein paar Fragen; beantworte sie
+678	Öffnen:
+679	Denkt nach…
+680	Die Antwort
+681	Deine eigene KI nutzen
+682	Kopiert
+683	Füg es in das Tool ein, das du nutzt, und kopier dann die ganze Antwort.
+684	Füg auch ein Foto deines Blatts in den Chat ein
+685	Anweisung kopieren{}
+686	Der Browser hat das Kopieren nicht erlaubt.
+687	Entwurf fertig. Tipp auf eine Szene, um sie zu ändern.
+688	Ein Entwurf braucht mindestens 5 Sätze; schreib noch {}.
+689	Die Antwort wirkt unvollständig. Kopier den ganzen Text des Tools.
+690	Keine Antwort gekommen. Versuch es noch mal.
+691	Füg die Antwort hier ein
+692	Antwort übernehmen
+693	KI wurde nicht erlaubt.
+694	Wird geschrieben…
+695	Zu oft gefragt. Versuch es in ein paar Minuten noch mal.
+696	Füg zuerst die Antwort ein.
+697	{} Neuigkeit || {} Neuigkeiten
+698	{} Geschichte hat Neuigkeiten || {} Geschichten haben Neuigkeiten
+699	Zeigen
+700	Meine Geschichten{}
+701	Es gibt {} neue Idee von Spielenden. || Es gibt {} neue Ideen von Spielenden.
+702	Teilen{}
+703	Neue Idee: „{}“
+704	Beitrittsanfrage
+705	{} neu: {}
+706	, aus der Community ausgeblendet
+707	Diese Seite öffnet sich nur mit einem Eclip-Konto.
+708	Geschichte entfernt. Wer sie geschrieben hat, kann sie nicht erneut veröffentlichen.
+709	Die Geschichte bleibt in der Community.
+710	Die Liste konnte nicht gelesen werden. Prüf deine Verbindung.
+711	Die Zahlen konnten nicht gelesen werden. Prüf deine Verbindung.
+712	Letzte 30 Tage. Prozentwerte beziehen sich auf Erstbesucher. Zähler zählen Browser, nicht Personen.
+713	Wer sie geschrieben hat, kann sie erneut veröffentlichen.
+714	Der Kommentar bleibt.
+715	{} Szene || {} Szenen
+716	{} Ende || {} Enden
+717	gemeinsam
+718	in der Community
+719	{} Person hat es beendet || {} Personen haben es beendet
+720	Geschichte {} löschen
+721	Ein Durchgang dauert {} Entscheidungen.
+722	{} bis {}
+723	Frühere Fassungen ({})
+724	Keine frühere Fassung
+725	Zähler: {}
+726	Zähler hinzufügen
+727	Wiederherstellen
+728	Als Zweig öffnen
+729	Mehr
+730	In Geschichte übernehmen
+731	in einer Geschichte
+732	Keine neuen Mitglieder
+733	Geschichte für alle löschen
+734	Wem diese Geschichte gehört, ist nicht bekannt.
+735	Sie gehört mir
+736	Kopie öffnen
+737	Autoren
+738	Sicherung
+739	Herunterladen
+740	Solange das an ist, funktioniert der Einladungslink nicht.
+741	In keinem Team
+742	Team löschen
+743	Team umbenennen
+744	Team
+745	Team verlassen
+746	Speichern
+747	Farbe
+748	Dein Name
+749	Slogan
+750	Chat
+751	Zurück zum Standard
+752	Deine Mitgliedschaft ist nur in diesem Browser gespeichert.
+753	Alle im Team öffnen die Geschichte und schreiben ohne Einladung.
+754	Wenn ihr mehrere Geschichten mit denselben Leuten schreibt, gründet ein Team.
+755	Wenn du fortfährst, akzeptierst du
+756	Start
+757	Weitergehen lassen
+758	Hinzufügen
+759	Eigene Fassung schreiben
+760	Prüfen
+761	Spielen
+762	Was würden Spielende noch tun?
+763	Das Spiel endet hier.
+764	Was kann der Spieler tun?
+765	Plan
+766	Option hinzufügen
+767	Baum
+768	Mit einer Szene von mir verbinden
+769	{} Problem || {} Probleme
+770	Wenn „{}“ gewählt wird
+771	Braucht mindestens {} {}
+772	Das Spiel ist hier zu Ende.
+773	{} reicht für keine Option. Dieser Weg endet hier.
+774	Dieser Weg ist noch nicht geschrieben.
+775	{} Idee || {} Ideen
+776	Adresse kopieren
+777	Schlagwörter
+778	Eingegangen
+779	Wenn jemand beitreten will, erscheint es hier.
+780	Kurze Notiz
+781	Was möchtest du?
+782	Wählen
+783	Community
+784	Community
+785	Kommentare öffnen
+786	Community-Regeln
+787	Links zum gemeinsamen Schreiben und Spielen öffnen sich in der Webversion. Hier siehst nur du die Community.
+788	Noch keine Kommentare
+789	Noch keine Kommentare.
+790	Noch niemand hat es beendet.
+791	Der Community-Eintrag konnte nicht aktualisiert werden.
+792	Sie ist in der Community. Schreib auch die halbfertigen Wege zu Ende, damit niemand stecken bleibt.
+793	Deine Geschichte ist in der Community.
+794	Diese Geschichte wurde entfernt, weil sie gegen die Community-Regeln verstößt. Wenn das ein Fehler ist, schreib uns.
+795	Konnte nicht in der Community gezeigt werden. Prüf deine Verbindung.
+796	Aus der Community entfernt.
+797	Konnte nicht entfernt werden. Prüf deine Verbindung.
+798	Konnte nicht entfernt werden.
+799	Aufgabe gelöscht.
+800	Wird vorbereitet…
+801	Deine Geschichte spielen
+802	OK
+803	Neuigkeiten
+804	Zähler entfernen
+805	Diese Geschichte melden
+806	Hier gibt es noch keine Geschichten
+807	Jeder Status
+808	Geschichte bearbeiten
+809	Antworten
+810	Kommentar schreiben
+811	Zum Kommentieren anmelden
+812	Kommentare
+813	neu
+814	Schreib zuerst eine Geschichte.
+815	Profil
+816	Abgegeben
+817	Gespeichert
+818	Wird geöffnet…
+819	Dem Gespräch beitreten ({})
+820	{}Szene anhängen
+821	Einladungslink kopieren
+822	Der Chat öffnet sich in der Webversion.
+823	Diese Person blockieren
+824	In mein Team einladen
+825	Blockiert
+826	Noch hat niemand ein Profil erstellt
+827	Gespeichert
+828	Profil bearbeiten
+829	Mein Profil ansehen
+830	Zum Folgen anmelden
+831	Testspieler
+832	Keine Geschichten in der Community.
+833	Alle in der Community
+834	Interessen: {}
+835	Keine Fähigkeiten angegeben
+836	Folgen
+837	Nicht mehr folgen
+838	Mystery
+839	Thriller
+840	Science-Fiction
+841	Fantasy
+842	Komödie
+843	Idee
+844	Im Test
+845	{2} % von {1} Spielenden haben dieses Ende gesehen.
+846	Zurück
+847	Keine halbfertigen Wege, abgebrochenen Entscheidungen oder Zeitfehler.
+848	Wenn du in Ruhe nachdenken willst
+849	Keine Widersprüche gefunden.
+850	Niemand
+851	Wer hat was beigetragen?
+852	{} angenommene Idee || {} angenommene Ideen
+853	{} offener Zweig || {} offene Zweige
+854	Vorbereiten
+855	Kopieren
+856	Datei, Zeile und Häufigkeit. Die Zeilennummern gehören zur Version dieses Tages.
+857	In den letzten 30 Tagen hatten Besucher keine Fehler.
+858	{}, {} Meldungen{}
+859	Keine gemeldeten Geschichten.
+860	Keine gemeldeten Kommentare.
+861	Von dir entfernt
+862	Fehler
+863	Neu
+864	Folge ich
+865	Deine Inhaberschaft ist nur in diesem Browser gespeichert. Melde dich auf der Startseite an, damit sie nicht verloren geht.
+866	Sicherungsdatei
+867	Die ganze Geschichte. Öffnet sich wieder über die Seite Meine Geschichten.
+868	, um sie auf jedem Gerät zu öffnen.
+869	Weiter
+870	Konto:
+871	Moment…
+872	Enden
+873	Szenen
+874	Gemeinsam schreiben
+875	Neue Beitritte sind geschlossen. Der Link funktioniert nur für die Autoren und das Team.
+876	Wer den Link öffnet, schreibt diese Geschichte mit dir und kann chatten; wenn ihr wollt, könnt ihr auch per Sprache reden.
+877	Nur spielen
+878	Wer ihn öffnet, spielt und hinterlässt Ideen mit „Wenn ich du wäre…“.
+879	Wird gelesen…
+880	Wald
+881	Abenteuer
+882	Du
+883	KI fehlende Aufgaben finden lassen
+884	Bei „{1}“ geht es von {3} {2} zurück zu {5} {4}.
+885	Tag
+886	Tag
+887	Nacht
+888	Nacht
+889	Woche
+890	Woche
+891	Kapitel
+892	Kapitel
+893	Monat
+894	Monat
+895	Jahr
+896	Jahr
+897	Zurück zum Schreiben
+898	{} Szenen, {} Enden. Das kürzeste Spiel dauert {} Entscheidungen, das längste {}.
+899	(Ende)
+900	(leer)
+901	Geschrieben von
+902	nicht geschrieben
+903	Aufgabenplan
+904	Englisch, Deutsch und Spanisch
+905	18. Dezember 2026
+906	Die Seite gibt es jetzt auch auf Englisch, Deutsch und Spanisch. Die Sprache richtet sich nach deinem Browser.
+907	Du kannst die Sprache im Menü unten auf der Seite ändern; deine Wahl wird gespeichert.
+908	Deine Geschichten werden nicht übersetzt, sie bleiben, wie sie sind.

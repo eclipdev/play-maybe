@@ -170,7 +170,7 @@ function sweep() {
     for (const k of Object.keys(localStorage)) if (k.startsWith(DAYS) && !ids.has(k)) localStorage.removeItem(k);
   } catch (e) {}
 }
-const dayName = d => new Date(d + "T12:00").toLocaleDateString("tr", { day: "numeric", month: "long" });
+const dayName = d => new Date(d + "T12:00").toLocaleDateString(DIL.yer, { day: "numeric", month: "long" });
 function vYedek() {
   const l = daysOf(S.id);
   return `<h3>Yedek</h3><ul>${row_("Yedek dosyası", "Kurgunun tamamı. Kurgularım sayfasından geri açılır.", `<button class="btn" type="button" data-s="yedek">İndir</button>`)}${l.map((x, i) => row_(dayName(x.d), i ? "" : "Her gün ilk açtığında kurgunun o anki hali bu cihazda saklanır.", `<button class="btn" type="button" data-s="gun" data-k="${i}">Kopyasını aç</button>`)).join("")}</ul>`;

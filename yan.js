@@ -203,7 +203,7 @@ const WRITE = {
   },
   cizim: {
     t: "Karakter çizim komutları",
-    p: "Bu kurgudaki her karakter ve önemli yer için görsel üreten yapay zekâ araçlarında kullanılacak İngilizce çizim komutu yaz. Hepsi aynı üslupta olsun. Her komuttan önce Türkçe ad yaz. Gerçek kişi, marka ya da sanatçı adı kullanma.",
+    p: "Bu kurgudaki her karakter ve önemli yer için görsel üreten yapay zekâ araçlarında kullanılacak İngilizce çizim komutu yaz. Hepsi aynı üslupta olsun. Her komuttan önce kurgudaki adı yaz. Gerçek kişi, marka ya da sanatçı adı kullanma.",
   },
 };
 const GIVE = {

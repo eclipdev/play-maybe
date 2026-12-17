@@ -133,6 +133,16 @@ const Rehber = (() => {
   /* En yeni en üstte. v yalnızca karşılaştırma içindir, ekranda tarih görünür. */
   const NOTES = [
     {
+      v: "2026-12-18a",
+      t: "İngilizce, Almanca ve İspanyolca",
+      d: "18 Aralık 2026",
+      l: [
+        "Site artık İngilizce, Almanca ve İspanyolca da açılır. Dil tarayıcına göre seçilir.",
+        "Dili sayfanın altındaki menüden değiştirebilirsin; seçimin hatırlanır.",
+        "Yazdığın kurgular çevrilmez, olduğu gibi kalır.",
+      ],
+    },
+    {
       v: "2026-12-17e",
       t: "Yeni görünüm",
       d: "17 Aralık 2026",

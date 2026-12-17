@@ -1,0 +1,914 @@
+# Türkçe metnin başı (ya da tamamı) TAB çeviri. Tekil/çoğul: "tekil || çoğul". Kalıpta {} sırayla, {1} {2} numarayla.
+{} burada	{} is here
+Adsız	Untitled
+Adın ne?	What's your name?
+Bir oyuncu	A player
+Bu kurguya artık ulaşılamıyor.	This story is no longer available. Your copy is still here.
+Bulunduğun sahneyi ekipten biri kaldırdı.	Someone on the team removed the scene you were on.
+Kendi kurgum yap	Make it my own story
+Vazgeç	Cancel
+{} bu metni yazıyor.	{} is writing this text. It opens for you when they finish.
+Bildirimin alındı.	Your report was received. Thank you.
+Bu dalı sil	Delete this branch
+Bu sahnenin dalları	Branches of this scene
+Bu sahneyi kendi düşündüğün gibi yaz.	Write this scene the way you see it. The other branch stays where it is.
+Bunu daha önce bildirmiş olabilirsin.	You may have reported this already.
+Dal silindi.	Branch deleted.
+Dalları karşılaştır	Compare branches
+Dalımı aç	Open my branch
+Dalın bu adla görünecek.	Your branch will show under this name.
+Ekibe soru: {}	Question for the team: {}
+Geri al	Undo
+Gönderilemedi. Bağlantını kontrol et.	Couldn't send. Check your connection.
+Karşılaştırılıyor…	Comparing…
+Kendi dalını aç	Open your own branch
+Oynanış	Gameplay
+Oynanış ekle	Add gameplay
+Oyuncu burada ne yapıyor?	What does the player do here? Where, with what, and what stands in the way?
+{} kurguya girdi.	{} is now in the story. The previous branch stays next to it.
+{}: {} Riski: {}	{}: {} Risk: {}
+Çelişki: {}	Conflict: {}
+Önceki hali ayrı bir dal oldu.	The previous version became a separate branch.
+Önceki hali geri geldi.	The previous version is back.
+İlk dal	First branch
+{} adlı yazarı çıkar	Remove writer {}
+5 sahneye ulaşan	Reached 5 scenes
+7 gün sonra dönen	Came back after 7 days
+Adsız kurgu	Untitled story
+Artık linkle yeni kişi giremez.	New people can no longer join with the link.
+Açılan oyun	Games opened
+Başka bir gün dönen	Came back another day
+Bitirilen oyun	Games finished
+Bu dosya bir Play Maybe yedeği değil ya da bozuk.	This file isn't a Play Maybe backup, or it's damaged.
+Bu kopya artık yalnızca senin.	This copy is now yours alone.
+Bu kurgunun sahibi sensin	You own this story
+Davetle katılan	Joined by invite
+Dışa aktarma	Exports
+Ekibe katılma	Team joins
+Ekibini davet eden	Invited their team
+Geri getirilen yanıt	Restored answers
+Günlük ziyaret	Daily visits
+Herkes için sil	Delete for everyone
+Herkes için silinsin mi?	Delete for everyone?
+Kalıcı olarak sil	Delete permanently
+Kopyalanan yapay zekâ talimatı	Copied AI prompts
+Kurgu herkes için silindi.	Story deleted for everyone.
+Kurgu, oynama linki, yorumlar ve gelen istekler	The story, its play link, comments and requests are permanently deleted from the server. Copies still open on the team's devices stay there. This can't be undone.
+Kurguyu artık göremez ve değiştiremez.	They can no longer see or edit the story. New joins are closed too, so they can't come back with the same link.
+Kurulamayan ses bağlantısı	Failed voice connections
+Kurulan ekip	Teams created
+Kurulan ses bağlantısı	Voice connections made
+Linki olan yeniden girebilir.	Anyone with the link can join again.
+Listemden kaldır	Remove from my list
+O günkü hali ayrı bir kurgu olarak açıldı.	That day's version opened as a separate story.
+Olmadı. Bağlantını kontrol edip yeniden dene.	That didn't work. Check your connection and try again.
+Olmadı. Bağlantını kontrol et.	That didn't work. Check your connection.
+Sayaç ekleyen	Added a counter
+Sesli konuşmaya katılma	Voice chat joins
+Silinemedi. Bağlantını kontrol edip yeniden dene.	Couldn't delete. Check your connection and try again.
+Toplulukta gösteren	Shared to the community
+Yalnızca kendi listenden kaldırırsan	If you only remove it from your list, your team keeps writing. If you delete it for everyone, it can't be brought back.
+Yazmaya başlayan	Started writing
+Yazılan mesaj	Messages sent
+Yedek açıldı.	Backup opened.
+Yükleniyor…	Loading…
+{} çıkarılsın mı?	Remove {}?
+Çıkar	Remove
+İlk kez gelen	First-time visitors
+{} adlı üyeyi çıkar	Remove member {}
+{} yeni mesaj	{} new message || {} new messages
+Adını yaz, ekibin seni tanısın.	Write your name so your team knows you.
+Arkadaşlarını sonra davet linkiyle çağırırsın.	You can invite your friends later with the invite link.
+Ayrıl	Leave
+Bağlantını kontrol edip sayfayı yenile.	Check your connection and refresh the page.
+Bir kurguyu ekibe yalnızca sahibi ekleyebilir.	Only a story's owner can add it to a team.
+Bu ekibe davet edildin.	You've been invited to this team. {} Join to see the team's stories and chat.
+Bu ekibin henüz kurgusu yok	This team has no stories yet
+Bu ekip açılmadı	This team didn't open
+Bu ekipte değilsin	You're not on this team
+Bu kurgunun ekibi:	This story's team:
+Bu kurgunun ekibi: {}	This story's team: {}
+Bölüm	Section
+Bütün üyeler aynı görünümü görür.	All members see the same look.
+Davet linki	Invite link
+Davet linki artık çalışmıyor.	The invite link no longer works.
+Davet linki yeniden çalışıyor.	The invite link works again.
+Ekibe eklenemedi.	Couldn't add it to the team. Check your connection and try again.
+Ekibe katıl	Join team
+Ekibi kur	Create team
+Ekibi, sohbeti ve ekibin kurgularını artık göremez.	They can no longer see the team, its chat or its stories. New joins are closed too, so they can't come back with the same link.
+Ekibin adı	Team name
+Ekibin kurgularına ve sohbetine ulaşamazsın.{}	You'll lose access to the team's stories and chat.{} Stories you own stay with you.
+Ekibin seni bu adla görür.	Your team sees you by this name.
+Ekibine bir ad ver.	Give your team a name.
+Ekip açılmadı	Team didn't open
+Ekip kur	Create a team
+Ekip kurgularının teması	Theme for team stories
+Ekip kurunca	With a team, your stories, chat and members are in one place. When you add a story to the team, everyone can open it without an invite.
+Ekip silinmiş ya da kurucusu	The team may have been deleted, or its founder removed you. Your own stories are still here.
+Ekip silinsin mi?	Delete the team?
+Ekip stili	Team style
+Ekip stili kaydedildi.	Team style saved.
+Ekip varsayılan görünümüne döndü.	The team is back to its default look.
+Ekip ve sohbeti herkes için	The team and its chat are permanently deleted for everyone. Stories aren't deleted; they stay with their writers. This can't be undone.
+Ekip yeni girişlere kapalı.	The team is closed to new members. The link won't work until it's reopened in the Members section.
+Ekipler web sürümünde açılır.	Teams open in the web version.
+Ekipte başlatılan yeni kurgular bu temayla açılır.	New stories started in the team open with this theme.
+Ekipteki herkes onu açıp yazabilir.	Everyone on the team can open it and write.
+Ekipten ayrılıyor musun?	Leave the team?
+En çok üç harf ya da rakam.	Up to three letters or digits. Leave it empty to show the first letter of the name.
+Hangi kurguyu ekleyeceksin?	Which story will you add?
+Henüz bir ekibin yok	You don't have a team yet
+Henüz mesaj yok. Yazdıklarını yalnızca ekip üyeleri görür.	No messages yet. Only team members see what you write.
+Katılamadın.	Couldn't join. Check your connection or ask the founder to open joins.
+Kurgu ekibe eklendi.	Story added to the team.
+Kurgu ekibe eklendi. Herkes açıp yazabilir.	Story added to the team. Everyone can open it and write.
+Kurgu ekipten çıkarıldı.	Story removed from the team. Its writers can keep writing.
+Kurgunun ekibi	Story team
+Kurgunun ekibi: {}	Story team: {}
+Link eksik olabilir ya da ekip	The link may be incomplete, or the team is closed to new members. Ask its founder to open it.
+Nasıl kullanılır?	How does it work?
+Olmadı. Yalnızca ekibin kurucusu	That didn't work. Only the team's founder can change the style.
+Var olan kurguyu ekle	Add an existing story
+Yeni kurgu	New story
+az önce	just now
+{} dakika önce	{} minute ago || {} minutes ago
+{} kişi	{} person || {} people
+{} saat önce	{} hour ago || {} hours ago
+{}, {} kurgu	{}, {} stories
+Örneğin: Her cuma bir yeni son	For example: A new ending every Friday
+Üyeler	Members
+Üyelerin hepsi yeni adı görür.	All members will see the new name.
+İşaret	Mark
+“Yeni kurgu” ile birlikte başlayın	Start one together with “New story”, or add one of your existing stories.
+, adın ve notun uygulamayı açan herkese görünür.	, your name and your note are visible to everyone who opens the app.
+, yazdığın ad ve hangi sahnede olduğun	, the name you write under and the scene you're on are kept on the server. Anyone with the writing link can see and change them. The story's owner can close new joins and remove writers.
+, yazdığın adla birlikte o kurgunun sayfasını	are visible, with the name you wrote, to everyone who opens that story's page. You can delete your comment at any time.
+Bağlantı doğrudan kurulduğu için	Because the connection is direct, the people you talk to can technically see your internet address (IP). Don't talk to strangers.
+Bildirilen kurguları ve yorumları Eclip ekibi inceler.	The Eclip team reviews reported stories and comments. It deletes comments that break the rules and removes stories from the community. A removed story stays with its writer but can't be shown in the community again. To appeal a decision, write to
+Bir kurguyu	You can remove a story from the community in the
+Bir kurguyu ekibe eklersen	If you add a story to a team, every member can open and change it.
+Birlikte yazdığın kurgular	Stories you write together
+Bu sitede yapay zekâya kendiliğinden	Nothing is sent to an AI automatically on this site. The “Copy” button copies your story together with a prompt. If you paste it into a tool, that tool's privacy rules apply.
+Cihazların birbirini bulması için	So devices can find each other, connection details stay on Firebase briefly and are deleted once connected. Google's STUN server is also asked to learn your internet address.
+Davet linkini bilen herkes ekibe katılabilir.	Anyone with the invite link can join the team. Only send the link to people you know. The team's owner can close new joins and remove members. While joins are closed, only members see the team.
+Dil	Language
+Ekibin adı, üyelerin adları	The team name, member names, the names of stories added to the team and the team chat are kept on the server. Team members and anyone with the invite link can see them.
+Ekipten ayrılınca	When you leave a team, it disappears from your list; your messages stay in the team. If the owner leaves, ownership passes to a member. If the last member leaves, the team is deleted.
+Ev adresi, telefon numarası ve okul bilgisi paylaşma.	Don't share your home address, phone number or school. Don't meet strangers alone.
+Fikirlerin kime ait?	Who owns your ideas?
+Giriş yapmak zorunda değilsin	You don't have to sign in
+Gizlilik ve topluluk kuralları	Privacy and community rules
+Google ile girersen	If you sign in with Google
+Hakaret, nefret söylemi	Don't write insults, hate speech, sexual content or text targeting real people. This rule applies in chats too.
+Her sohbette son 300 mesaj tutulur	Each chat keeps its last 300 messages; older ones are deleted.
+Hesabımı sil	Delete my account
+Katılma isteği gönderirsen	If you send a join request
+Kendi mesajını istediğin zaman silebilirsin.	You can delete your own messages at any time. The owner of the story or team can delete anyone's messages.
+Konuşmaya katıl	Join the call
+Kurala uymayan kurguyu oyun sonundaki	Report a story that breaks the rules with the
+Kurgu sohbetini yazma linkini bilenler	A story's chat is visible to anyone with the writing link; a team's chat to anyone with the team's invite link. If joins are closed, only members see it. People who came with a play-only link can't see the chat. Your message is stored on the server with your name and the time you sent it.
+Mesajlar sunucuda uçtan uca şifreli değildir.	Messages aren't end-to-end encrypted on the server. Don't write passwords, addresses or phone numbers.
+Mikrofonun yalnızca sen	Your microphone only turns on when you press
+Oynadığında	When you play
+Paylaş	Share
+Paylaşmadığın kurgular	Stories you haven't shared
+Sağ üstteki hesap menüsünde	The account menu at the top right has a
+Ses doğrudan konuşanların cihazları arasında	Audio travels directly and encrypted between the speakers' devices. It doesn't pass through our server and isn't recorded. We can't stop someone you talk to from recording on their own device.
+Sesli konuş	Voice chat
+Sesli konuşma	Voice chat
+Son güncelleme: 4 Aralık 2026.	Last updated: 4 December 2026. Play Maybe is developed by Eclip.
+Sunucu olarak Google Firebase kullanıyoruz	We use Google Firebase as our server; data is kept in a data centre in Europe. Fonts are also loaded from Google.
+Topluluk 13 yaş ve üstü içindir.	The community is for ages 13 and up.
+Topluluk kuralları	Community rules
+Toplulukta gösterdiğin kurgular	Stories you show in the community
+Uygunsuz bir yorumu altındaki	Report an inappropriate comment with the
+Yalnızca kendi yazdığın ya da paylaşma iznin olan	Only publish stories you wrote yourself or have permission to share.
+Yapay zekâ	AI
+Yazdıkların sana ve birlikte yazdığın kişilere aittir.	What you write belongs to you and the people you write with. Play Maybe only stores your story to show it in the app. Handing over or trading ideas stays between users; we recommend putting what you agree on in writing.
+Yazılı sohbet	Text chat
+Yorumların	Your comments
+adresine kurgunun adını ve linkini yaz.	with the story's name and link.
+adresine yaz.	.
+adını, e-posta adresini ve profil bilgini	we get your name, email address and profile info from Google. We only use your email to recognise your account and never show it to anyone. We never see your Google password. Your stories are saved to your account and only you can reach them.
+adını, iletişim bilgini ve mesajını	only that story's team sees your name, contact details and message.
+bölümünden topluluktan kaldırabilirsin.	section. You can delete a shared story you own for everyone from the same place. To have your writing in a story you don't own, or a request you sent, deleted, write to
+dediğinde açılır.	. It turns off when you leave, exit the story or close the page.
+düğmesi vardır. Hesabın	button. Your account, the stories saved to it and what you shared with the community are deleted. Stories you wrote together stay with your team; if you own one, ownership passes to someone on the team. Your comments on other people's stories and your chat messages also stay. If you don't want them to, delete them before deleting your account.
+düğmesiyle bildir. Bildirmek için	button below it. You need to be signed in to report.
+düğmesiyle bildir. Üç bildirim	button at the end of the game. A story with three reports drops off the list, then we review it.
+girmediysen yalnızca kendi tarayıcında durur	stay only in your own browser if you haven't signed in; if you clear your browser data, they're deleted too.
+hangi sona ulaştığın ve devamını	, the ending you reached and whether you asked for more are saved under your anonymous ID, without your name.
+Bildir	Report
+Ekipler	Teams
+Girmeden de yazabilir ve oynayabilirsin.	You can write and play without signing in. For shared writing and the community, your browser is given an anonymous ID automatically. We don't use ads or tracking tools. We only count daily totals such as “how many people came today, how many stories were started”. These counters don't record who you are, what you write or your device details. If an error happens on the site, we only count which line of which file it came from.
+Neler nerede durur?	What is kept where?
+Silme	Deleting
+ya da	or
+, bu cihazdaki	, on this device
+Adını değiştir	Change your name
+Bağlantı yok. Bağlanınca eşitlenecek.	No connection. It will sync when you're back online.
+Başka bir hesap seçtin.	You picked a different account. Pick the account you want to delete.
+Bir kurgu iki cihazda birden değişmiş.	A story changed on two devices at once. Both versions are in your list.
+Ekibin ve topluluk seni bu adla görür.	Your team and the community see you by this name.
+Eşitleniyor…	Syncing…
+Giriş yap	Sign in
+Giriş yaparsan	Sign in
+Giriş yapılamadı.	Couldn't sign in. If you opened this inside Instagram or WhatsApp, open the page in Chrome or Safari.
+Google girişi henüz açılmadı.	Google sign-in isn't available yet. You can keep writing without signing in.
+Hesabın silindi.	Your account was deleted.
+Hesabın silinsin mi?	Delete your account?
+Hesabın, yalnızca senin yazdığın kurgular	Your account, the stories only you wrote and what you shared with the community are permanently deleted. Stories you wrote together and your messages stay with your team; your comments stay on the stories you wrote them on. This can't be undone. To be sure, you'll pick your Google account once more.
+Hoş geldin{}.	Welcome{}. Your stories are in your account.
+Kurguların her cihazında açılsın	Open your stories on every device
+Kurguların hesabına kaydedildi.	Your stories were saved to your account.
+Kurguların hesabında kalır	Your stories stay in your account and are removed from this device. They come back when you sign in again.
+Tarayıcı giriş penceresini engelledi.	The browser blocked the sign-in window. Allow the window and try again.
+Yalnızca bu cihazda duruyorlar.	They're only on this device.
+Yazdıkların hesabına kaydedilir.	What you write is saved to your account. You can keep writing without signing in.
+gizlilik metnini ve topluluk kurallarını	the privacy notice and community rules
+kabul etmiş olursun.	.
+telefonunda da açılır.	to open them on your phone too.
+{}Google ile devam et	{}Continue with Google
+Çıkış yap	Sign out
+Çıkış yapıldı.	Signed out.
+Çıkış yapılsın mı?	Sign out?
+Ana Sayfa	Home
+Ara	Search
+Araçlar	Tools
+Bağlantı yok. Yazdıkların bu cihazda duruyor	No connection. What you write stays on this device and will be sent when you're back online.
+Başkalarının kurgularını oyna	Play other people's stories, comment and find teammates.
+Bildirilenler	Reports
+Bildirimler	Notifications
+Bir iki cümle yeter.	One or two sentences is enough. You build the rest step by step.
+Birlikte oyun yaptığın kişilerle	Shared stories and chat with the people you make games with.
+Durum	Status
+En yeni	Newest
+En çok devamı istenen	Most requested sequels
+En çok oynanan	Most played
+Hesap	Account
+Kahraman gözünü bir trende açıyor.	The hero wakes up on a train. Someone else's ID is in their pocket.
+Kapat	Close
+Keşfet	Explore
+Keşfet’e dön	Back to Explore
+Kullanım sayıları	Usage numbers
+Kurgu, yazar ya da etiket	Story, writer or tag
+Kurgular	Stories
+Kurgularım	My stories
+Kurgunu göster	Show your story
+Kurgunun adı	Story title
+Kâğıttan oku	Read from paper
+Ne aranıyor?	What's wanted?
+Ne arıyorsun?	What are you looking for?
+Oyun nasıl başlıyor?	How does the game start?
+Pascal'ı sev	Pet Pascal
+Profilim	My profile
+Rehber	Guide
+Rehber ve güncelleme notları	Guide and release notes
+Sayfalar	Pages
+Sıralama	Sort
+Taslağı çıkar	Draft it
+Tema	Theme
+Toplulukta kim olduğunu	Show the community who you are and what you can do. People looking for a team find you here.
+Tür	Genre
+Yaratıcılar	Creators
+Yazmaya başla	Start writing
+Yedek dosyasından aç	Open from a backup file
+{}. seçenek	Option {}
+Başka ne yapabilir?	What else can they do?
+Baştan oyna	Play from the start
+Ben olsam…	If I were you…
+Boş sahne	Empty scene
+Fikir ver	Suggest an idea
+Fikri kaldır	Remove idea
+Geçtiğim yolu gör	See the path I took
+Hangi sahneye gitsin?	Which scene should it go to?
+Sahne	Scene
+Sen ne yapardın?	What would you do?
+Seçeneği sil	Delete option
+yazıyor	is writing
+Örneğin: Geri dön	For example: Go back
+Örneğin: Kapıyı aç	For example: Open the door
+Aynı kişi iki türlü yazılmış olabilir	The same person may be spelled two ways
+Ayrı sahne aç	Open a separate scene
+Bir sahnede tek seçenek var	A scene has only one option
+Bu sahnenin metni yazılmamış	This scene has no text yet; the player can't get here.
+Bu seçenek hiç açılmıyor	This option never opens
+Devamı yazılmamış	No continuation yet
+Devamını yaz	Write what comes next
+Diğer işler	Other tasks
+Hepsini {} yap	Change all to {}
+Karakterler ve yerler	Characters and places
+Oynanış: {}	Gameplay: {}
+Oyun burada bitsin	End the game here
+Oyuncu burada takılabilir	The player can get stuck here
+Oyuncu buralarda seçim yapmıyor	The player doesn't make choices here, they just move on. That's fine if you meant it.
+Oyuncu ne seçerse seçsin aynı yerde bitiyor.	Whatever the player picks, it ends in the same place. A second ending gives choices weight.
+Oyuncu sıkışıyor	The player gets stuck
+Seçenek yok	No options
+Seçim bir şeyi değiştirmiyor	The choice doesn't change anything
+Tek son var	Only one ending
+Zaman geriye gidiyor	Time goes backwards
+{} aynı sahneye gidiyor.	{} lead to the same scene.
+{} sahne birbirine dönüyor	{} scenes loop into each other and never reach an ending.
+{} sahnede tek seçenek var	{} scene has only one option || {} scenes have only one option
+{} {} iken bu sahnedeki bütün seçenekler kapalı.	With {} at {}, every option in this scene is locked. Leave one without a condition.
+{} {} sahnede, {} {} sahnede geçiyor.	“{1}” appears in {2} scenes, “{3}” in {4} scenes.
+{}: görünüşü ve sesi ({} sahne)	{}: look and voice ({} scenes)
+öneri	suggestion
+“{}” için en az {} {} gerekiyor	“{}” needs at least {} {}, but the player can't get here with that much.
+“{}” sahnesinde oyuncunun yapacağı bir şey yok.	The player has nothing to do in “{}”.
+“{}” seçilince ne olduğu belli değil.	It's not clear what happens when “{}” is picked.
+Yerel Kullanıcı	Local user
+Ekibin seni bu adla görecek.	Your team will see you by this name.
+Kapalıyken kurguyu yalnızca linki olanlar görür.{}	While it's off, only people with the link see the story.{}
+Link oluşmadı.	The link wasn't created. Check your connection and try again.
+Toplulukta göster	Show in the community
+Örneğin: okul, uzay, bulmaca	For example: school, space, puzzle
+Örneğin: Çizer ve ses tasarımcısı arıyoruz.	For example: We're looking for an artist and a sound designer.
+17 Aralık 2026	17 December 2026
+4 Aralık 2026	4 December 2026
+Alttaki “Ağaç” düğmesi	The “Tree” button at the bottom shows all branches together.
+Ana Sayfa'daki kutuya	Write the first sentence or two of your game in the box on the Home page and press “Start writing”.
+Ana Sayfa: takip ettiklerinin	Home: new stories from people you follow, and stories you saved, are here.
+Aynı yerde “en az kaç gerekir”	If you write a number in “at least how many” in the same place, the option only opens once the counter reaches it.
+Beğendiğin üreticinin sayfasında	Press “Follow” on a creator's page you like. Their new stories show up on your Home page.
+Beş cümle ya da daha uzun	If you have a draft of five sentences or more, “Draft it” splits it into scenes.
+Bildirim ayarları:	Notification settings: choose which notifications you get on the “My profile” page.
+Bir sahne için başka bir devam önermek	To suggest a different continuation for a scene, press “Open your own branch” on its card. Writers vote with “This one”, and the chosen branch joins the story with “Use in story”.
+Bir sahne kartında “Daha fazla”ya	On a scene card, press “More”, then “Add counter”. Write the counter's name and how much there is at the start.
+Bir sahneyi bitiş yapmak için	To make a scene an ending, leave it without options.
+Bir slogan yaz:	Write a slogan: it shows under the name on the team page and on the page invitees see.
+Biri seni takip ettiğinde, kurguna yorum yazdığında, yorumuna	When someone follows you, comments on your story, replies to your comment or invites you to their team, a notification arrives at the bell.
+Birlikte yaz	Write together
+Ekibime çağır:	Invite to my team: from a creator's page you can invite them to one of your teams with a notification.
+Ekibin kurucusu ekip sayfasının	The team's founder presses the “Team style” button at the top of the team page.
+Ekibin rengini seç.	Pick the team's colour. The mark in the menu, the list and the team page turns that colour.
+Ekibin sohbeti yalnızca üyelere görünür.	The team chat is only visible to members. Once everyone you want has joined, turn on “No new members” in the Members section.
+Ekibinin stilini değiştir	Change your team's style
+Ekip arkadaşı arıyorsan	If you're looking for teammates, write who you're looking for in “Short note”, for example an artist or a sound designer. People who want to join send you a request.
+Ekip kurgularının teması:	Team story theme: new stories started in the team open with this theme. Each story's theme can be changed separately later.
+Ekip sayfası, “Ekip stili”	Team page, “Team style”
+Ekip sayfasındaki “Davet linki”ni	Send the “Invite link” on the team page to your friends. Anyone who opens it can join the team.
+Ekip stili: ekip kurucusu	Team style: the team founder can pick the team's colour, mark, slogan and the theme of team stories.
+Ekipler sayfasında “Ekip kur”a bas	On the Teams page, press “Create a team” and give your team a name.
+Ekipler: davet linkiyle kurulan	Teams: lasting groups set up with an invite link, with shared stories.
+Engellediklerin listesi:	Blocked list: see the people you've blocked and unblock them with one tap. Comments from people you've blocked are hidden too.
+Engellediklerin “Profilim” sayfasındaki	People you've blocked are in the “Blocked” list on the “My profile” page. You can unblock them there.
+Fikrin yoksa kutunun altındaki	No idea yet? Tap one of the openings under the box.
+Google ile girerken açılan pencerede	The window that opens when you sign in with Google now shows the name playmaybe.com.
+Güncelleme notları	Release notes
+Güncelleme notları: site yenilendiğinde	Release notes: when the site updates, new features are shown here once.
+Hangi bildirimlerin geleceğini	Choose which notifications you get in the “Notifications” section at the bottom of the “My profile” page. Types you turn off are never sent to you.
+Her kart bir sahnedir.	Each card is a scene. Write the text the player will read on it.
+Her seçeneğin altındaki “… değişmiyor”	Tap the “… doesn't change” text under each option: when that option is picked, the counter goes up or down.
+Herkese hazır gelen Susuz Köy	The ready-made sample everyone used to get was removed. My stories now only shows what you wrote.
+Hesap menüsü, “Profilim”	Account menu, “My profile”
+Keşfet: tür, durum ve etikete göre	Explore: filter by genre, status and tag, plus the Creators list.
+Kontrol ve Plan	Check and Plan
+Kurgu düzenleyici	Story editor
+Kurgu düzenleyici, alt çubuk	Story editor, bottom bar
+Kurgu düzenleyici, “Oyna”	Story editor, “Play”
+Kurgu düzenleyici, “Paylaş”	Story editor, “Share”
+Kurgu düzenleyici, “Plan”, en altta	Story editor, “Plan”, “Export” at the bottom
+Kurgularım yalnızca senin	My stories are yours alone
+Kurguların bu cihazda kaydolur.	Your stories are saved on this device. Sign in with Google to open them on every device.
+Kurgunu Keşfet'te göster	Show your story in Explore
+Kurgunun sayfasındaki yorumlara	You can reply to comments on your story's page with “Reply”. The reply shows under the comment and its writer gets a notification.
+Kurgunun yedeğini almak için	Keep these files to back up your story too. “Open from a backup file” on the My stories page brings it back.
+Kurguyu dışarı al	Export your story
+Oynayanlar sonda “Devamını isterim”	Players can say “I want more” at the end. Explore can be sorted by this number too.
+Oyun motoru verisi:	Game engine data: JSON that Unity, Godot and Unreal can read.
+Play Maybe'deki her özelliğin	A short explanation of every feature in Play Maybe. Tap a heading to open it.
+Profil açmak için Google ile giriş yap. Profilin başlangıçta	Sign in with Google to create a profile. Your profile starts hidden.
+Profil ve bildirimler	Profile and notifications
+Profil, takip ve bildirimler	Profile, follows and notifications
+Profil: Google ile girenler	Profile: people signed in with Google can create a profile. It starts hidden.
+Rehber eklendi:	The Guide was added: how every feature works, on one page. Open it from the menu or the “Guide” link at the bottom of the page.
+Rehber ve ekip stili	Guide and team style
+Rehberi aç	Open the Guide
+Sahne kartı, “Daha fazla”	Scene card, “More”
+Sahne ve seçenek ekle	Add scenes and options
+Sayaç kurgunun saydığı tek şeydir:	A counter is the one thing your story counts: money, trust, days or number of helpers.
+Sayaç ve koşul kullan	Use counters and conditions
+Senaryo belgesi:	Script document: scenes and task plan, to paste into Word or Google Docs.
+Site yeni logomuzun çizgisiyle	The site was refreshed in the style of our new logo: thick outlines, teal and purple.
+Sohbet ve ekipler	Chat and teams
+Son ziyaretinden bu yana eklenenler.	Added since your last visit.
+Sona gelince “Geçtiğim yolu gör”	At the end, “See the path I took” shows which branches you went through.
+Stili yalnızca kurucu değiştirir	Only the founder changes the style; all members see the same look.
+Takip ve bildirimler:	Follows and notifications: follows, comments, join requests and “I want more” arrive at the bell.
+Toplulukta görünmek istersen	To appear in the community, make your profile public. You need to confirm you're over 13 for that.
+Toplulukta tanıdığın birini	You can also invite someone you know from the community with a notification: press “Invite to my team” on their creator page and pick the team.
+Turkuaz oyuncunun yolunu	Teal shows the player's path and main buttons; purple shows ideas from players and the page you're on.
+Twine dosyası: ücretsiz Twine	Twine file: opens in the free Twine app and becomes a single-file web game.
+Yalnızca oynamalarını istiyorsan	If you only want them to play, send the “Only play” link. Players leave ideas on scenes with “If I were you…”.
+Yan paneldeki “Sohbet”te	In “Chat” in the side panel you can message each other and start a voice chat. Up to six people can join a voice chat; audio isn't recorded.
+Yanıtlar, davetler ve bildirim ayarları	Replies, invites and notification settings
+Yazı tipi değişti;	The font changed; everything is in the same place in light and dark themes.
+Yazılı sohbet: her kurgunun	Text chat: every story and every team has its own chat.
+Yeni görünüm	New look
+Yeni sayfa düzeni:	New page layout: menu on the left, a single top bar in the story editor.
+Yorumlara yanıt:	Replies to comments: any comment on a story's page can be answered with “Reply”. The comment's writer gets a notification.
+Örneği değiştirdiysen	If you changed the sample, it's now your story and stays where it is.
+İlk kurgunu başlat	Start your first story
+İstemediğin birini üretici sayfasından	You can block someone from their creator page. A blocked person can't send you notifications or follow you, and you won't see their comments.
+İşarete adın ilk harfi yerine	Instead of the first letter of the name, write up to three letters or digits as the mark, for example your team's initials.
+“Kontrol” kurgudaki sorunları	“Check” lists problems in the story: empty scenes, options that go nowhere, paths where the player gets stuck.
+“Oyna” kurguyu oyuncunun	“Play” opens the story the way a player will see it. Tap options to move on.
+“Paylaş” panelinde	In the “Share” panel, pick your story's genre and status and write a few tags.
+“Paylaş”tan “Birlikte yazın”	Copy the “Write together” link from “Share” and send it to a friend. Anyone who opens it writes in the same story.
+“Plan” yapılacak işleri listeler.	“Plan” lists the tasks to do. You tick off finished ones, and you can see who on the team added what.
+“Seçenek ekle” ile oyuncunun	Write what the player can do with “Add option”, and build the scene it leads to with “Open”.
+“Toplulukta göster” ile kurgun	With “Show in the community” your story goes to Explore. Others play it and comment.
+“Yazmaya dön” seni kaldığın	“Back to writing” takes you back to the scene you were on.
+“Yeni kurgu” ekip için	“New story” starts a story for the team. “Add an existing story” moves one of your stories into the team.
+Adı	Name
+Artsın	Goes up
+Azalsın	Goes down
+Başlangıç bir sayı olsun.	The starting value must be a number.
+Boş bırakırsan hep açık	Leave empty to keep it always open
+Değişmesin	No change
+Her seçeneğin altındaki “{} değişmiyor”	Tap “{} doesn't change” under each option to set it.
+Miktarı sayıyla yaz.	Write the amount as a number.
+Ne kadar?	How much?
+Oyun başlarken kaç?	How many at the start?
+Oyuncu seçim yaptıkça artar	It goes up or down as the player makes choices. If there isn't enough, some options stay locked.
+Para, güven, can	Money, trust, health
+Sayacın adını yaz.	Write the counter's name.
+Sayaç ayarı	Counter settings
+Sayaç kaldırıldı.	Counter removed.
+Seçebilmek için en az kaç {} gerekir?	At least how much {} is needed to pick it?
+Seçilince {}	When picked: {}
+en az {} gerekir	needs at least {}
+{} değişmiyor	{} doesn't change
+{} adlı kişiye yanıtın	Your reply to {}
+Bu kurgu açılmadı.	This story didn't open. It may have been removed.
+Bu kurgu toplulukta değil	This story isn't in the community
+Bu kurgu yeni girişlere kapalı.	This story is closed to new writers. Ask its owner to open it.
+Devam eden kurguların	Your stories in progress
+Ekip arayanlar	Looking for a team
+Hangi kurgunu göstereceksin?	Which story will you show?
+Her tür	Any genre
+Kaydedilemedi. Bağlantını kontrol et.	Couldn't save. Check your connection.
+Kurguyu aç	Open story
+Link açılmadı.	The link didn't open. Make sure you copied all of it and try again.
+Linki kopyala	Copy link
+Neyi sevdin, nerede takıldın?	What did you like, where did you get stuck?
+Ortak yazma bu adreste henüz açık değil.	Shared writing isn't available at this address yet.
+Sayılar	Numbers
+Takas isteyenler	Open to trades
+Tümü	All
+Yalnızca oyun	Only play
+Yanıt gönderilemedi.	Couldn't send the reply. The comment may have been deleted, or your connection dropped.
+Yanıt yaz	Write a reply
+Yanıtlar	Replies
+Yanıtın	Your reply
+Yanıtın bu adla görünür.	Your reply shows under this name.
+Yazarı kaldırmış ya da linki eksik olabilir.	Its writer may have removed it, or the link is incomplete.
+Yorum bildirildi.	Comment reported.
+Yorum gönderilemedi.	Couldn't send the comment. Your connection may have dropped, or the story was removed.
+Yorum silindi.	Comment deleted.
+Yorumun	Your comment
+Yorumun bu adla görünür.	Your comment shows under this name.
+{} kez oynandı	Played {} time || Played {} times
+{} kişi devamını istiyor	{} person wants more || {} people want more
+“{}” ekibi seni bu adla görecek.	The “{}” team will see you by this name.
+Bu tarayıcıda sesli konuşma açılmıyor.	Voice chat doesn't work in this browser. Open the page in Chrome or Safari.
+Katıl	Join
+Konuşma açılmadı.	The call didn't start. Check your connection and try again.
+Konuşma başka bir sekmede açıldı.	The call opened in another tab.
+Konuşma dolu.	The call is full. At most {} people can talk at once.
+Mikrofon bulunamadı.	No microphone found.
+Mikrofona izin verilmedi.	Microphone permission wasn't given. Allow it in the browser's site settings and try again.
+Mikrofonu aç	Unmute
+Mikrofonu başka bir uygulama kullanıyor.	Another app is using the microphone.
+Mikrofonun açılacak	Your microphone will turn on
+Mikrofonun kapandı, konuşmadan çıktın.	Your microphone turned off and you left the call.
+Seni yalnızca bu kurguda konuşmaya katılanlar duyar.	Only people who join the call in this story can hear you. Audio isn't recorded.
+Ses doğrudan cihazlarınız arasında gider.	Audio goes directly between your devices, so the people you talk to can technically see your internet address (IP). Don't talk to strangers.
+Sesi aç	Turn on sound
+Tarayıcı sesi bekletiyor.	The browser is holding the audio.
+{} ile ses bağlantısı kurulamadı.	Couldn't connect audio with {}. One of you should switch to another internet connection and rejoin.
+{} sesli konuşma açtı.	{} started a voice chat.
+Aç	Open
+Bugün	Today
+Dün	Yesterday
+Ekibin mesajlarını bu adla görür.	Your team sees your messages under this name.
+Ekibinle burada yazış	Chat with your team here
+Gönder	Send
+Henüz mesaj yok. Yazdıklarını yalnızca bu kurguyu yazanlar görür.	No messages yet. Only the people writing this story see what you write.
+Kurguyu biriyle paylaşınca sohbet açılır.	The chat opens once you share the story with someone. Messages stay with the story.
+Mesaj gitmedi.	Message not sent. Check your connection and send it again.
+Mesaj silinemedi.	Couldn't delete the message. Check your connection.
+Mesaj yaz	Write a message
+Mesajlar	Messages
+Mesajı sil	Delete message
+Mesajın	Your message
+Sahneyi kaldır	Remove scene
+13 yaşından büyüğüm	I'm over 13
+Adın, fotoğrafın, yazdıkların ve kurguların görünür.	Your name, photo, posts and stories are visible. Don't write your home address, school or phone number.
+Anladım, gizle	Got it, hide
+Başlangıcı yaz.	Write the opening.
+Bildirimi sil	Delete notification
+Bildirimler giriş yapanlar içindir.	Notifications are for signed-in users. You'll see here when someone follows you, comments on your story or wants to join your team.
+Bildirimler, {} yeni	Notifications, {} new
+Bir ad yaz. Takma ad da olur.	Write a name. A nickname is fine.
+Biri ekibine katılmak istediğinde	When someone wants to join your team
+Biri kurgunun devamını istediğinde	When someone wants more of your story
+Biri seni ekibine çağırdığında	When someone invites you to their team
+Biri seni takip ettiğinde	When someone follows you
+Biri seni takip ettiğinde, kurguna yorum yazdığında ya da	You'll see here when someone follows you, comments on your story or wants to join your team.
+Bu bildirimler artık gelmeyecek.	You won't get these notifications anymore.
+Bu bildirimler yeniden açık.	These notifications are on again.
+Bu dosya açılamadı.	This file couldn't be opened. Pick another photo.
+Bu ekip yeni kişilere kapalı.	This team is closed to new people. First turn off “No new members” on the team page.
+Bu profil görünmüyor	This profile isn't visible
+Davet bildirim olarak gider.	The invite is sent as a notification. If they accept, they join the team and see its stories and chat.
+Davet gönder	Send invite
+Davet gönderildi.	Invite sent.
+Davet gönderilemedi.	Couldn't send the invite. This person may have turned off team invites.
+Ekip açılamadı.	Couldn't open the team. Check your connection.
+Engel kaldırıldı.	Unblocked.
+Engeli kaldır	Unblock
+Engellendi.	Blocked. They can't follow you or send you notifications.
+Fotoğraf seç	Choose photo
+Giriş yaparsan bir profilin olur	Sign in to get a profile, follow creators you like and hear about comments on your stories.
+Google ile giriş yap	Sign in with Google
+Görünen ad	Display name
+Hakkında	About
+Henüz bildirim yok	No notifications yet
+Hikâye yazarı	Story writer
+Kaldır	Remove
+Kapattığın türde bildirim sana hiç gönderilmez.	Types you turn off are never sent to you.
+Karakter tasarımcısı	Character designer
+Kaydedilemedi. Bağlantını kontrol edip yeniden dene.	Couldn't save. Check your connection and try again.
+Kimse profilini göremez ve seni takip edemez.	No one can see your profile or follow you.
+Kimseyi engellemedin.	You haven't blocked anyone. People you block can't follow you or send you notifications, and you won't see their comments.
+Kurguları	Stories
+Kurguna yorum yazıldığında	When someone comments on your story
+Linki arkadaşlarına gönder	Send the link to your friends so you can write together, or so they can play and leave ideas.
+Liste yüklenemedi.	The list didn't load. Refresh the page and try again.
+Ne tür oyunlar yazmayı seviyorsun?	What kinds of games do you like writing? What projects have you worked on?
+Neler yaparsın?	What do you do?
+Oyna ve paylaş.	Play and share.
+Oyun tasarımcısı	Game designer
+Oyuncu ne yapabilir? Her seçenek	What can the player do? Each option opens a new scene.
+Profil açmak için Google ile giriş yap. Profilin yalnızca	Sign in with Google to create a profile. Your profile only shows in the community if you want it to.
+Profili sil	Delete profile
+Profilin kaydedildi ve toplulukta görünüyor.	Your profile was saved and is visible in the community.
+Profilin kaydedildi. Yalnızca sen görüyorsun.	Your profile was saved. Only you can see it.
+Profilin silindi.	Your profile was deleted.
+Profilin silinsin mi?	Delete your profile?
+Profilin, takip ettiklerin ve bildirimlerin silinir.	Your profile, follows and notifications are deleted. Your stories and teams stay. This can't be undone.
+Profilini kim görsün?	Who can see your profile?
+Profiller bu sürümde yok.	Profiles aren't in this version.
+Programcı	Programmer
+Sahibi gizlemiş ya da silmiş olabilir.	Its owner may have hidden or deleted it.
+Ses tasarımcısı	Sound designer
+Seçenekleri ekle.	Add options.
+Silinemedi. Bağlantını kontrol et.	Couldn't delete. Check your connection.
+Takip etmek için önce kendi profilini kaydet.	Save your own profile before following others.
+Takip ettiklerinden	From people you follow
+Tercihler yüklenemedi.	Settings didn't load. Refresh the page and try again.
+Topluluk 13 yaş ve üstü içindir. Daha küçüksen	The community is for ages 13 and up. If you're younger, keep your profile visible only to you.
+Yalnızca ben	Only me
+Yeni bildirimler	New notifications
+Yetenek	Skill
+Yorumuna yanıt verildiğinde	When someone replies to your comment
+Yukarıdaki kutuya oyunun ilk anını	Write the first moment of your game in one or two sentences in the box above.
+dk önce	min ago
+gün önce	days ago
+kurguna yorum yazdı{}	commented on your story{}
+sa önce	h ago
+seni takip etmeye başladı.	started following you.
+seni “{}” ekibine çağırdı.	invited you to the “{}” team.
+takipçi	followers
+yorumuna yanıt verdi{}	replied to your comment{}
+{} hangi ekibe çağrılsın?	Which team should {} be invited to?
+{} zaten bu ekipte.	{} is already on this team.
+Çizer	Artist
+Örneğin: bulmaca, bilimkurgu, piksel sanat	For example: puzzles, sci-fi, pixel art
+Üç adımda ilk kurgun	Your first story in three steps
+İlgi alanları	Interests
+“{}” devamını istiyor.	wants more of “{}”.
+“{}” ekibine katılmak istiyor.	wants to join the “{}” team.
+Eski ekran	Old screen
+Gece sokağı	Night street
+Okul defteri	School notebook
+Pamuk şeker	Cotton candy
+Babanın eski telefonuna	Your father's old phone gets a message dated tomorrow.
+Bir kasabada herkes aynı rüyayı	Everyone in a town has the same dream, except you.
+Okulun bodrumunda	In the school basement, you find a door that isn't on the map.
+Tarayıcı kaydedemiyor.	The browser can't save. Close the private window or free up space, or you'll lose what you write.
+Örnek oyuncu	Sample player
+Adın	Your name
+Bu fikri devralmak istiyorum	I want to take over this idea
+Diğer	Other
+Ekibe katılmak istiyorum	I want to join the team
+Ekip arkadaşı arıyorum	I'm looking for teammates
+Ekip arıyor	Looking for a team
+Eğitici	Educational
+Fikir takası istiyor	Open to trading ideas
+Fikir takası istiyorum	I want to trade ideas
+Fikrimi devretmek istiyorum	I want to hand over my idea
+Fikrini devrediyor	Handing over the idea
+Gönderilemedi. Bağlantını kontrol edip yeniden dene.	Couldn't send. Check your connection and try again.
+Günlük hayat	Everyday life
+Instagram adın ya da e-postan	Your Instagram name or email
+Ne katabilirsin?	What can you bring? What have you made before?
+Planlanıyor	Planning
+Sana nasıl ulaşsınlar?	How can they reach you?
+Takas önermek istiyorum	I want to suggest a trade
+Tamamlandı	Finished
+Yalnızca oynansın	Just to be played
+Yazdıklarını yalnızca bu kurgunun ekibi görür.	Only this story's team sees what you write. Don't write your home address or phone number.
+Yazılıyor	In progress
+Üç kutuyu da doldur	Fill in all three boxes so they can reach you.
+İsteğin ekibe gitti.	Your request was sent to the team.
+, benim sürümüm	, my version
+Bağlandı.	Connected.
+Bu yol tamam.	This path is complete.
+Fikir kaldırıldı.	Idea removed.
+Fikrin bu sahneye bırakıldı.	Your idea was left on this scene.
+Fikrin gitmedi.	Your idea wasn't sent. Check your connection and send it again.
+Fikrin sahneye eklendi.	Your idea was added to the scene. You'll see it while writing.
+Fikrin yazarlara gitti.	Your idea was sent to the writers.
+Henüz kurgun yok	You don't have any stories yet
+Kopyası artık senin.	The copy is yours now. Change whatever you like.
+Kurgu silindi.	Story deleted.
+Listenden kaldırıldı.	Removed from your list. It opens again with the invite link.
+Seçenek silindi.	Option deleted.
+Seçenek ve altındaki {} sahne silindi.	The option and the {} scene under it were deleted. || The option and the {} scenes under it were deleted.
+Seçeneklere eklendi.	Added to the options. You can write what comes next.
+Sil	Delete
+Önce bir cümle yaz.	Write a sentence first.
+Önce ilk sahneyi yaz.	Write the first scene first.
+“Yeni kurgu” ile ilk cümleni yaz.	Write your first sentence with “New story”.
+{} işten {} tanesi bitti	{2} of {1} tasks done
+Diyalogları yazdır	Have the dialogue written
+Düzeltildi.	Fixed.
+Dışa aktar	Export
+Hikâye tutarlı mı?	Is the story consistent?
+Karakter çizim komutları	Character art prompts
+Kim yapacak?	Who will do it?
+Kullandığın araca ver	Give it to the tool you use
+Kurgunun tamamı talimatla birlikte kopyalanır.	The whole story is copied together with a prompt. Just paste it.
+Oyun motoru verisi	Game engine data
+Oyun tasarım belgesi	Game design document
+Oyunun ilk halini kodlat	Have a first version coded
+Plana dön	Back to plan
+Sahneler, karakterler ve iş planı.	Scenes, characters and task plan. Paste into Word or Google Docs.
+Senaryo belgesi	Script document
+Tanıtım yazısı	Store description
+Tutarlılığı denetle	Check consistency
+Twine dosyası	Twine file
+Unity için kod yazdır	Have Unity code written
+Unity, Godot ve Unreal'da okunabilen JSON.	JSON that Unity, Godot and Unreal can read.
+Yapay zekâ hazırlasın	Let AI prepare it
+Yapay zekâ kurgunun tamamını okur;	The AI reads the whole story, finds contradictions such as a dead character coming back, and suggests fixes.
+Yeni iş	New task
+{} iş eklendi.	{} task added. || {} tasks added.
+{} işten {} tanesi bitti. Kurguya	{2} of {1} tasks done. Tasks are added as you add scenes to the story.
+{} sahne, {} son. {}	{} scenes, {} endings. {}
+Öneri: “{}”	Suggestion: “{}”
+Öneriyi uygula	Apply suggestion
+Örneğin: Menü müziğini bul	For example: Find the menu music
+Ücretsiz Twine programında açılır	Opens in the free Twine app and becomes a single-file web game.
+İşi sil	Delete task
+Araç önce birkaç soru soracak, yanıtla	The tool will ask a few questions first; answer them
+Aç:	Open:
+Düşünüyor…	Thinking…
+Gelen yanıt	The answer
+Kendi yapay zekânı kullan	Use your own AI
+Kopyalandı	Copied
+Kullandığın araca yapıştır	Paste it into the tool you use, then copy the whole answer.
+Kâğıdının fotoğrafını da sohbete ekle	Add a photo of your paper to the chat too
+Talimatı kopyala{}	Copy prompt{}
+Tarayıcı kopyalamaya izin vermedi.	The browser didn't allow copying.
+Taslak hazır.	Draft ready. Tap a scene to change it.
+Taslak için en az 5 cümle gerekiyor	A draft needs at least 5 sentences; write {} more.
+Yanıt eksik görünüyor.	The answer looks incomplete. Copy the tool's whole text.
+Yanıt gelmedi.	No answer came. Try again.
+Yanıtı buraya yapıştır	Paste the answer here
+Yanıtı kullan	Use the answer
+Yapay zekâya izin verilmedi.	AI wasn't allowed.
+Yazılıyor…	Writing…
+Çok sık soruldu.	Asked too often. Try again in a few minutes.
+Önce yanıtı yapıştır.	Paste the answer first.
+{} yenilik	{} update || {} updates
+{} kurguda yenilik var	{} story has updates || {} stories have updates
+Göster	Show
+Kurgularım{}	My stories{}
+Oyunculardan {} yeni fikir var.	There's {} new idea from players. || There are {} new ideas from players.
+Paylaş{}	Share{}
+Yeni fikir: “{}”	New idea: “{}”
+katılma isteği	join request
+{} yeni {}	{} new {}
+, topluluktan gizlendi	, hidden from the community
+Bu sayfa yalnızca Eclip hesabıyla açılır.	This page only opens with an Eclip account.
+Kurgu kaldırıldı.	Story removed. Its writer can't publish it again.
+Kurgu toplulukta kalıyor.	The story stays in the community.
+Liste okunamadı.	Couldn't read the list. Check your connection.
+Sayılar okunamadı.	Couldn't read the numbers. Check your connection.
+Son 30 gün.	Last 30 days. Percentages are relative to first-time visitors. Counters count browsers, not people.
+Yazarı yeniden yayınlayabilir.	Its writer can publish it again.
+Yorum yerinde kalıyor.	The comment stays.
+# Virgülle birleşen sayaç parçaları (dil.js ", " ile böler)
+{} sahne	{} scene || {} scenes
+{} son	{} ending || {} endings
+ortak	shared
+toplulukta	in the community
+{} kişi bitirdi	{} person finished || {} people finished
+{} kurgusunu sil	Delete story {}
+Bir oyun {} seçim sürüyor.	A playthrough takes {} choices.
+{} ile {}	{} to {}
+# İç içe şablonlardan elle toplananlar
+Önceki halleri ({})	Earlier versions ({})
+Önceki hali yok	No earlier version
+Sayaç: {}	Counter: {}
+Sayaç ekle	Add counter
+Geri getir	Restore
+Dal olarak aç	Open as a branch
+Daha fazla	More
+Kurguya al	Use in story
+kurguda	in a story
+Yeni kişi girmesin	No new members
+Kurguyu herkes için sil	Delete the story for everyone
+Bu kurgunun sahibi belli değil.	This story's owner isn't known.
+Sahibi benim	I'm the owner
+Kopyasını aç	Open a copy
+Yazarlar	Writers
+Yedek	Backup
+İndir	Download
+Açıkken davet linki çalışmaz.	While it's on, the invite link doesn't work.
+Bir ekipte değil	Not in a team
+Ekibi sil	Delete team
+Ekibin adını değiştir	Rename team
+Ekip	Team
+Ekipten ayrıl	Leave team
+Kaydet	Save
+Renk	Colour
+Senin adın	Your name
+Slogan	Slogan
+Sohbet	Chat
+Varsayılana dön	Back to default
+Üyeliğin yalnızca bu tarayıcıda duruyor.	Your membership is only stored in this browser.
+Ekipteki herkes kurguyu davetsiz açar ve yazar.	Everyone on the team opens the story and writes without an invite.
+Aynı kişilerle birden çok kurgu yazacaksanız bir ekip kurun.	If you'll write several stories with the same people, create a team.
+Devam edersen	By continuing, you accept
+Başlangıç	Start
+Devam etsin	Keep going
+Ekle	Add
+Kendi sürümünü yaz	Write your own version
+Kontrol	Check
+Oyna	Play
+Oynayanlar başka ne yapardı?	What else would players do?
+Oyun burada bitiyor.	The game ends here.
+Oyuncu ne yapabilir?	What can the player do?
+Plan	Plan
+Seçenek ekle	Add option
+Ağaç	Tree
+Yazdığım bir sahneye bağla	Link to a scene I wrote
+{} sorun	{} issue || {} issues
+“{}” seçilince	When “{}” is picked
+En az {} {} gerekiyor	Needs at least {} {}
+Oyun burada bitti.	The game ended here.
+{} hiçbir seçeneğe yetmiyor. Bu yol burada kapanıyor.	{} isn't enough for any option. This path closes here.
+Bu yol henüz yazılmamış.	This path hasn't been written yet.
+{} fikir	{} idea || {} ideas
+Adresi kopyala	Copy address
+Etiketler	Tags
+Gelenler	Received
+Katılmak isteyen olursa burada görünür.	If anyone wants to join, they show up here.
+Kısa not	Short note
+Ne istiyorsun?	What do you want?
+Seç	Choose
+Topluluk	Community
+topluluk	community
+Yorumları aç	Open comments
+topluluk kuralları	community rules
+Birlikte yazma ve oynama linkleri web sürümünde açılır. Burada topluluğu yalnızca sen görürsün.	Write-together and play links open in the web version. Here, only you see the community.
+Henüz yorum yok	No comments yet
+Henüz yorum yok.	No comments yet.
+Henüz bitiren olmadı.	No one has finished it yet.
+Topluluk kaydı güncellenemedi.	Couldn't update the community listing.
+Toplulukta göründü. Yarım yolları da tamamlarsan oynayan sıkışmaz.	It's in the community. Finish the half-written paths too so players don't get stuck.
+Kurgun toplulukta göründü.	Your story is in the community.
+Bu kurgu topluluk kurallarına uymadığı için kaldırıldı. Yanlışsa bize yaz.	This story was removed for breaking the community rules. If that's a mistake, write to us.
+Toplulukta gösterilemedi. Bağlantını kontrol et.	Couldn't show it in the community. Check your connection.
+Topluluktan kaldırıldı.	Removed from the community.
+Kaldırılamadı. Bağlantını kontrol et.	Couldn't remove it. Check your connection.
+Kaldırılamadı.	Couldn't remove it.
+İş silindi.	Task deleted.
+Hazırlanıyor…	Preparing…
+Kurgunu oyna	Play your story
+Tamam	OK
+Yenilikler	What's new
+Sayacı kaldır	Remove counter
+Bu kurguyu bildir	Report this story
+Burada henüz kurgu yok	No stories here yet
+Her durum	Any status
+Kurguyu düzenle	Edit story
+Yanıtla	Reply
+Yorum yaz	Write a comment
+Yorum yazmak için giriş yap	Sign in to comment
+Yorumlar	Comments
+yeni	new
+Önce bir kurgu yaz.	Write a story first.
+Profil	Profile
+Devredilenler	Handed over
+Kaydedildi	Saved
+Açılıyor…	Opening…
+Konuşmaya katıl ({})	Join the call ({})
+{}Sahneyi ekle	{}Attach scene
+Davet linkini kopyala	Copy invite link
+Sohbet web sürümünde açılır.	Chat opens in the web version.
+Bu kişiyi engelle	Block this person
+Ekibime çağır	Invite to my team
+Engellediklerin	Blocked
+Henüz profilini açan yok	No one has opened a profile yet
+Kaydettiklerin	Saved
+Profili düzenle	Edit profile
+Profilime bak	View my profile
+Takip etmek için giriş yap	Sign in to follow
+Test oyuncusu	Test player
+Toplulukta gösterdiği kurgu yok.	No stories shown in the community.
+Toplulukta herkes	Everyone in the community
+İlgi alanları: {}	Interests: {}
+Yetenek eklememiş	No skills added
+Takip et	Follow
+Takibi bırak	Unfollow
+Gizem	Mystery
+Gerilim	Thriller
+Bilimkurgu	Sci-fi
+Fantastik	Fantasy
+Komedi	Comedy
+Fikir	Idea
+Deneniyor	Testing
+{} oyuncunun %{} kadarı bu sonu gördü.	{2}% of {1} players saw this ending.
+Geri	Back
+Yarım yol, kopuk seçim ya da zaman hatası yok.	No half-written paths, broken choices or timeline errors.
+Düşünmek istersen	If you want to think it over
+Çelişki bulunmadı.	No contradictions found.
+Kimse	No one
+Kim ne kattı?	Who added what?
+{} kabul edilen fikir	{} accepted idea || {} accepted ideas
+{} açık dal	{} open branch || {} open branches
+Hazırla	Prepare
+Kopyala	Copy
+Dosya, satır ve kaç kez olduğu. Satır numaraları o günkü sürüme aittir.	File, line and how many times. Line numbers belong to that day's version.
+Son 30 günde ziyaretçilerde hata görülmedi.	No errors seen by visitors in the last 30 days.
+{}, {} bildirim{}	{}, {} reports{}
+Bildirilen kurgu yok.	No reported stories.
+Bildirilen yorum yok.	No reported comments.
+Kaldırdıkların	Removed by you
+Hatalar	Errors
+Yeni	New
+Takip ediliyor	Following
+Sahipliğin yalnızca bu tarayıcıda duruyor. Kaybetmemek için ana sayfadan giriş yap.	Your ownership is only stored in this browser. Sign in from the home page so you don't lose it.
+Yedek dosyası	Backup file
+Kurgunun tamamı. Kurgularım sayfasından geri açılır.	The whole story. Opens again from the My stories page.
+her cihazında açılır.	to open it on every device.
+Devam et	Continue
+Hesap:	Account:
+Bekle…	Wait…
+Sonlar	Endings
+Sahneler	Scenes
+Birlikte yazın	Write together
+Yeni girişler kapalı. Link yalnızca yazarlarında ve ekibinde çalışır.	New joins are closed. The link only works for its writers and team.
+Linki açan herkes bu kurguyu seninle yazar, yazışır ve isterseniz sesli konuşursunuz.	Anyone who opens the link writes this story with you and can chat; you can also talk by voice if you like.
+Yalnızca oynasınlar	Only play
+Açanlar oynar ve “Ben olsam…” diye fikir bırakır.	People who open it play and leave ideas with “If I were you…”.
+Okunuyor…	Reading…
+Orman	Forest
+Macera	Adventure
+Sen	You
+Yapay zekâ eksik işleri bulsun	Let AI find missing tasks
+“{}” seçilince {}. {} {}. {} dönülüyor.	Picking “{1}” goes back from {3} {2} to {5} {4}.
+günden	day
+güne	day
+geceden	night
+geceye	night
+haftadan	week
+haftaya	week
+bölümden	chapter
+bölüme	chapter
+aydan	month
+aya	month
+yıldan	year
+yıla	year
+Yazmaya dön	Back to writing
+# Senaryo belgesi
+{} sahne, {} son. En kısa oyun {}, en uzun oyun {} seçim.	{} scenes, {} endings. The shortest game takes {} choices, the longest {}.
+(son)	(ending)
+(boş)	(empty)
+Yazan	Written by
+yazılmadı	not written
+İş planı	Task plan
+# Güncelleme notu 2026-12-18
+İngilizce, Almanca ve İspanyolca	English, German and Spanish
+18 Aralık 2026	18 December 2026
+Site artık İngilizce, Almanca ve İspanyolca da açılır.	The site now also opens in English, German and Spanish. The language is chosen from your browser.
+Dili sayfanın altındaki menüden	You can change the language from the menu at the bottom of the page; your choice is remembered.
+Yazdığın kurgular çevrilmez, olduğu gibi kalır.	The stories you write aren't translated; they stay as they are.

@@ -706,7 +706,7 @@ try {
   ok(
     "yalniz yeni notlar",
     await efe.js(
-      `return $("#dlg").textContent.includes("Kurgularım yalnızca senin")&&!$("#dlg").textContent.includes("Yazılı sohbet")`,
+      `return $("#dlg").textContent.includes("İngilizce, Almanca ve İspanyolca")&&$("#dlg").textContent.includes("Yeni görünüm")&&!$("#dlg").textContent.includes("Kurgularım yalnızca senin")`,
     ),
   );
   await efe.shot("yenilikler");

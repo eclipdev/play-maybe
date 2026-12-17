@@ -42,7 +42,7 @@ function cardMore(s) {
   return `<span class="morew">${b.join("")}</span>`;
 }
 const day = t =>
-  new Date(t).toLocaleString("tr", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  new Date(t).toLocaleString(DIL.yer, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 const history_ = s =>
   extra.log.has(s.id) && s.log.length
     ? `<div class="log">${[...s.log]

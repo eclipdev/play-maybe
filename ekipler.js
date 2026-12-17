@@ -229,7 +229,7 @@ const Ekip = (() => {
         ? `${m} dakika önce`
         : m < 1440
           ? `${Math.round(m / 60)} saat önce`
-          : new Date(t).toLocaleDateString("tr", { day: "numeric", month: "long" });
+          : new Date(t).toLocaleDateString(DIL.yer, { day: "numeric", month: "long" });
   };
   function paint_(c) {
     if (!c.chat || !c.chat.el.isConnected) skeleton(c);

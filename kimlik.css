@@ -247,3 +247,19 @@ dialog::backdrop {
     background: var(--idea);
   }
 }
+
+/* Dil menüsü: alt bilgide ve gizlilik sayfasında küçük bir hap. */
+select.dilsec {
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--stroke);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+select.dilsec:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--stroke), 0 0 0 3px var(--idea);
+}

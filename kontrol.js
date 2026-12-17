@@ -171,7 +171,7 @@ const Kontrol = (() => {
       );
     if (st.cn) {
       const c = counter(st),
-        f = x => x.toLocaleString("tr");
+        f = x => x.toLocaleString(typeof DIL !== "undefined" ? DIL.yer : "tr");
       for (const [id, v] of c.stuck)
         add(
           "hata",
@@ -333,39 +333,41 @@ const Kontrol = (() => {
   const more = (st, o, d, m) =>
     st.cn ? { ...(o.d ? { [d]: o.d } : {}), ...(o.min != null ? { [m]: o.min } : {}) } : {};
   function doc(st) {
+    /* Belge arayüz dilinde çıkar; kullanıcının yazdıkları olduğu gibi kalır. */
+    const T = x => (typeof DIL === "undefined" ? x : DIL.cevir(x));
     const { m, no } = order(st),
       k = stats(st),
       n = names(st).filter(x => x.scenes.length > 1);
     return (
-      `# ${st.title || "Adsız kurgu"}\n\n${k.scenes} sahne, ${k.ends} son. En kısa oyun ${k.min}, en uzun oyun ${k.max} seçim.\n` +
+      `# ${st.title || T("Adsız kurgu")}\n\n${T(`${k.scenes} sahne, ${k.ends} son. En kısa oyun ${k.min}, en uzun oyun ${k.max} seçim.`)}\n` +
       (n.length
-        ? `\n## Karakterler ve yerler\n\n${n.map(x => `- ${x.name}: ${x.scenes.map(i => "Sahne " + no.get(i)).join(", ")}`).join("\n")}\n`
+        ? `\n## ${T("Karakterler ve yerler")}\n\n${n.map(x => `- ${x.name}: ${x.scenes.map(i => T("Sahne") + " " + no.get(i)).join(", ")}`).join("\n")}\n`
         : "") +
-      `\n## Sahneler\n\n` +
+      `\n## ${T("Sahneler")}\n\n` +
       m
         .map(
           s =>
-            `### Sahne ${no.get(s.id)}${s.end ? " (son)" : ""}\n\n${s.text.trim() || "(boş)"}\n` +
-            (s.how ? `\nOynanış: ${s.how.trim()}\n` : "") +
-            (s.by ? `\nYazan: ${s.by}\n` : "") +
+            `### ${T("Sahne")} ${no.get(s.id)}${s.end ? " " + T("(son)") : ""}\n\n${s.text.trim() || T("(boş)")}\n` +
+            (s.how ? `\n${T("Oynanış")}: ${s.how.trim()}\n` : "") +
+            (s.by ? `\n${T("Yazan")}: ${s.by}\n` : "") +
             (opts(s).length
               ? "\n" +
                 opts(s)
                   .map(
                     o =>
-                      `- ${o.text.trim()} → ${o.to && no.has(o.to) ? "Sahne " + no.get(o.to) : "yazılmadı"}${effect(st, o) && ` (${effect(st, o)})`}`,
+                      `- ${o.text.trim()} → ${o.to && no.has(o.to) ? T("Sahne") + " " + no.get(o.to) : T("yazılmadı")}${effect(st, o) && ` (${effect(st, o)})`}`,
                   )
                   .join("\n") +
                 "\n"
               : ""),
         )
         .join("\n") +
-      `\n## İş planı\n` +
+      `\n## ${T("İş planı")}\n` +
       tasks(st)
         .filter(g => g.items.length)
         .map(
           g =>
-            `\n### ${g.title}\n\n${g.items.map(i => `- [${i.done ? "x" : " "}] ${i.text}${i.who ? ` (${i.who})` : ""}`).join("\n")}\n`,
+            `\n### ${T(g.title)}\n\n${g.items.map(i => `- [${i.done ? "x" : " "}] ${i.text}${i.who ? ` (${i.who})` : ""}`).join("\n")}\n`,
         )
         .join("")
     );
