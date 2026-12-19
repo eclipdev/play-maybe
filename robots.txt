@@ -1,4 +1,26 @@
+# Play Maybe: arama motorlari ve yapay zeka arama tarayicilari hos gelir.
 User-agent: *
+Allow: /
+Disallow: /araclar/
+Disallow: /testler/
+
+# Yapay zeka arama ve asistan tarayicilari (ayni kurallar, acikca izinli)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
 Allow: /
 Disallow: /araclar/
 Disallow: /testler/

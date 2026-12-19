@@ -8,3 +8,11 @@ Geri dönüş etiketi: `geri-donus-2026-12-18` (7624e8a). Sorun olursa: `git pus
 - Yapıldı: `verzweigte-geschichte.html` (de) ve `historia-ramificada.html` (es); dört rehber birbirine hreflang ve dil bağlantılarıyla bağlı, site haritasında 12 adres, IndexNow ile bildirildi.
 - Yapıldı: Google Search Console URL denetiminden dizine ekleme istendi: ana sayfa, tr, en, de, es rehberleri (Google kuyruğa aldı). Bing site haritası 8 adresi "Başarı" ile okumuştu; yeni rehberler IndexNow ile bildirildi.
 - Sıradaki: "Twine alternatifi", "görsel roman senaryosu", "interaktif hikaye" anahtar kelimeli sayfalar; altbilgi bağlantı metinlerini dil sözlüklerine eklemek; Search Console'da yeni sayfaları URL denetimiyle dizine ekletmek.
+
+## 2026-12-19 SEO ve GEO (yapay zeka aramalari)
+Geri dönüş etiketi: `geri-donus-2026-12-19` (f5039ad).
+- Denetim: ana sayfa başlık, açıklama, hreflang, OG ve JSON-LD (WebSite, Organization, WebApplication) zaten vardı. Eksikler: llms.txt yoktu; yapay zekâların alıntılayacağı statik bir "nedir, kimin için" sayfası ve SSS yoktu; Organization'da sameAs/url yoktu.
+- Yapıldı: `hakkinda.html` (tr) ve `about.html` (en): tek paragraflık tanım, kimin için, ne yapar, ne değildir, 6 soruluk SSS; AboutPage + WebApplication + Organization + FAQPage JSON-LD. Üretici: `araclar/nedir-uret.py`.
+- Yapıldı: `llms.txt`; robots.txt'te GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended vb. açıkça izinli; ana sayfa JSON-LD'ye @id ve sameAs; altbilgi ve dört rehberden yeni sayfalara bağlantı; site haritası 14 adres.
+- Testler: kontrol hepsi geçti, akış 137/138 (bilinen "uye stili gorur").
+- Sıradaki: de/es "nedir" sayfaları; "Twine alternatifi" karşılaştırma sayfası; dış bağlantılar (dizinler, topluluklar) kullanıcı onayıyla.

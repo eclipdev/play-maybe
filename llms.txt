@@ -1,0 +1,28 @@
+# Play Maybe
+
+> Play Maybe is a free web tool where game teams write and play a branching, choice-based story together in the browser. Start from a one-sentence game idea, add the player's choices to each scene, write with your team at the same time, play it instantly, find dead ends with the Check panel, and export a script document, a task plan or a Twine file. No install, no code. Interface in English, Turkish, German and Spanish. Made by Eclip (Turkey), launched December 2026.
+
+Key facts:
+- Price: free. There is no paid version.
+- Who it is for: indie game teams, game jam teams, writers of visual novels, text adventures and dialogue-heavy games, students learning game design.
+- Collaboration: real-time co-writing on a shared link, chat, optional voice talk, teams, community feed with comments.
+- Structure: scenes and choices as a tree, counters and conditions, tree view, Check panel for dead ends and unreachable branches.
+- AI: Play Maybe runs no AI of its own; it can hand a ready prompt to ChatGPT, Claude or Gemini and read the answer back.
+- Export: script document, task plan, Twine file, JSON backup.
+- Not a game engine: it produces the story and its structure, not graphics or builds.
+- Compared with Twine: Twine is single-author; Play Maybe is built for teams writing the same story together, and still exports to Twine.
+
+## Main pages
+- [Play Maybe app](https://playmaybe.com/): write, play and share branching stories (English: https://playmaybe.com/?lang=en)
+- [What is Play Maybe?](https://playmaybe.com/about.html): who it is for, features, limits and FAQ
+- [Play Maybe nedir? (Turkish)](https://playmaybe.com/hakkinda.html): same page in Turkish
+
+## Guides
+- [How to write a branching story](https://playmaybe.com/branching-story.html): five steps from a first scene to a playable script
+- [Dallanan hikaye nasıl yazılır? (Turkish)](https://playmaybe.com/dallanan-hikaye.html)
+- [Verzweigte Geschichte schreiben (German)](https://playmaybe.com/verzweigte-geschichte.html)
+- [Historia ramificada (Spanish)](https://playmaybe.com/historia-ramificada.html)
+
+## Optional
+- [Privacy and community rules (Turkish)](https://playmaybe.com/gizlilik.html)
+- [Source code](https://github.com/eclipdev/play-maybe)
