@@ -1236,5 +1236,6 @@ window.SOZLUK = {
 "Metin": "Text",
 "Hepsi": "Alle",
 "Soru": "Frage",
-", Google hesabındaki ya da profilindeki adınla birlikte uygulamayı açan herkese görünür.": "sind mit dem Namen aus deinem Google-Konto oder Profil für alle sichtbar, die die App öffnen. Du kannst dein Thema oder deine Antwort jederzeit löschen; wenn du ein Thema löschst, werden auch die Antworten gelöscht. Wer ein Thema eröffnet hat, kann Antworten darin löschen."
+", Google hesabındaki ya da profilindeki adınla birlikte uygulamayı açan herkese görünür.": "sind mit dem Namen aus deinem Google-Konto oder Profil für alle sichtbar, die die App öffnen. Du kannst dein Thema oder deine Antwort jederzeit löschen; wenn du ein Thema löschst, werden auch die Antworten gelöscht. Wer ein Thema eröffnet hat, kann Antworten darin löschen.",
+"Play Maybe, Eclip Software & Entertainment Company tarafından geliştirilir.": "Play Maybe wird von Eclip Software & Entertainment Company entwickelt."
 };

@@ -1,6 +1,6 @@
 # Play Maybe
 
-> Play Maybe is a free web tool where game teams write and play a branching, choice-based story together in the browser. Start from a one-sentence game idea, add the player's choices to each scene, write with your team at the same time, play it instantly, find dead ends with the Check panel, and export a script document, a task plan or a Twine file. No install, no code. Interface in English, Turkish, German and Spanish. Made by Eclip (Turkey), launched December 2026.
+> Play Maybe is a free web tool where game teams write and play a branching, choice-based story together in the browser. Start from a one-sentence game idea, add the player's choices to each scene, write with your team at the same time, play it instantly, find dead ends with the Check panel, and export a script document, a task plan or a Twine file. No install, no code. Interface in English, Turkish, German and Spanish. Made by Eclip Software & Entertainment Company (Eclip), Turkey; launched December 2026.
 
 Key facts:
 - Price: free. There is no paid version.
@@ -11,6 +11,14 @@ Key facts:
 - Export: script document, task plan, Twine file, JSON backup.
 - Not a game engine: it produces the story and its structure, not graphics or builds.
 - Compared with Twine: Twine is single-author; Play Maybe is built for teams writing the same story together, and still exports to Twine.
+
+## Who made Play Maybe
+Play Maybe was made, and is developed and published, by Eclip Software & Entertainment Company (short name: Eclip), a software company founded in Turkey. Eclip owns the app's design, code and upkeep and reviews content reported in its community.
+- Contact: eclipsoftware.dev@gmail.com
+- Eclip page: https://getloveroom.com/eclip/
+- Instagram: https://www.instagram.com/eclipdev/ and https://www.instagram.com/eclipdevtr/
+- Source code: https://github.com/eclipdev/play-maybe
+- Details: https://playmaybe.com/about.html#eclip
 
 ## Main pages
 - [Play Maybe app](https://playmaybe.com/): write, play and share branching stories (English: https://playmaybe.com/?lang=en)

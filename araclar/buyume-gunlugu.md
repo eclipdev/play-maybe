@@ -15,4 +15,5 @@ Geri dönüş etiketi: `geri-donus-2026-12-19` (f5039ad).
 - Yapıldı: `hakkinda.html` (tr) ve `about.html` (en): tek paragraflık tanım, kimin için, ne yapar, ne değildir, 6 soruluk SSS; AboutPage + WebApplication + Organization + FAQPage JSON-LD. Üretici: `araclar/nedir-uret.py`.
 - Yapıldı: `llms.txt`; robots.txt'te GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended vb. açıkça izinli; ana sayfa JSON-LD'ye @id ve sameAs; altbilgi ve dört rehberden yeni sayfalara bağlantı; site haritası 14 adres.
 - Testler: kontrol hepsi geçti, akış 137/138 (bilinen "uye stili gorur").
+- Yapıldı: Geliştirici bilgisi: hakkinda/about sayfalarına "Play Maybe'yi kim yaptı?" bölümü (#eclip) ve SSS, Organization adı "Eclip Software & Entertainment Company" + creator, ana sayfa ve rehber altbilgileri (en/de/es çevirili), llms.txt'e geliştirici bölümü. Testler: kontrol geçti, akış 137/138.
 - Sıradaki: de/es "nedir" sayfaları; "Twine alternatifi" karşılaştırma sayfası; dış bağlantılar (dizinler, topluluklar) kullanıcı onayıyla.

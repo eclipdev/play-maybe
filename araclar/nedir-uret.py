@@ -18,9 +18,9 @@ P = {
        ('Hesap açmam gerekir mi?', 'Yazmaya hesapsız başlayabilirsin. Kurgularını cihazlar arasında taşımak ve toplulukta görünmek için Google ile giriş yaparsın.'),
        ('Twine\'dan farkı ne?', 'Twine tek kişilik bir yazma aracıdır. Play Maybe ekip için yapıldı: aynı kurguyu birlikte yazar, yazışır ve iş planını paylaşırsınız. Bitince Twine dosyası da alabilirsin.'),
        ('Yazdığım kurgu kimin?', 'Senin. Kurgu, sen toplulukta göstermeyi açana kadar yalnızca linki olanlara açıktır. Ayrıntılar gizlilik sayfasında.'),
-       ('Kim yapıyor?', 'Play Maybe\'yi Türkiye\'de kurulan yazılım ekibi Eclip geliştiriyor.')],
+       ('Play Maybe\'yi kim yaptı?', 'Play Maybe\'yi Eclip Software & Entertainment Company (kısaca Eclip) yaptı. Eclip, Türkiye\'de kurulan bir yazılım şirketidir; Play Maybe\'yi geliştirir, yayınlar ve topluluğunu yönetir. İletişim: eclipsoftware.dev@gmail.com.')],
   guide=('dallanan-hikaye.html', 'Dallanan hikâye nasıl yazılır? Adım adım rehber'), priv=('gizlilik.html', 'Gizlilik ve topluluk kuralları'),
-  cta='Play Maybe ile yazmaya başla', lang_link='English', faqh='Sık sorulan sorular', more='Daha fazlası'),
+  cta='Play Maybe ile yazmaya başla', dev=('Play Maybe\'yi kim yaptı?', ['Play Maybe\'yi Eclip Software & Entertainment Company (kısaca Eclip) geliştirir ve yayınlar. Eclip, Türkiye\'de kurulan bir yazılım şirketidir.', 'Uygulamanın tasarımı, kodu ve bakımı Eclip\'e aittir. Toplulukta bildirilen kurguları ve yorumları da Eclip ekibi inceler.'], 'İletişim'), foot='Play Maybe, Eclip Software & Entertainment Company tarafından geliştirilir.', eclip_page='Eclip sayfası', src='Kaynak kod (GitHub)', lang_link='English', faqh='Sık sorulan sorular', more='Daha fazlası'),
  'en': dict(file='about.html', other='hakkinda.html', locale='en_US',
   title='What is Play Maybe? A free branching story and game script tool',
   desc='Play Maybe is a free web tool where game teams write and play a branching, choice-based story together in the browser. Who it is for, what it does, and common questions.',
@@ -34,25 +34,27 @@ P = {
        ('Do I need an account?', 'You can start writing without one. Sign in with Google to keep your stories across devices and to appear in the community.'),
        ('How is it different from Twine?', 'Twine is a writing tool for one person. Play Maybe is made for teams: you write the same story together, chat and share a task plan. You can still export a Twine file at the end.'),
        ('Who owns the story I write?', 'You do. A story is open only to people with its link until you choose to show it in the community. Details are on the privacy page.'),
-       ('Who makes it?', 'Play Maybe is developed by Eclip, a software team founded in Turkey.')],
+       ('Who made Play Maybe?', 'Play Maybe was made by Eclip Software & Entertainment Company (Eclip for short), a software company founded in Turkey. Eclip develops and publishes Play Maybe and runs its community. Contact: eclipsoftware.dev@gmail.com.')],
   guide=('branching-story.html', 'How to write a branching story: a step by step guide'), priv=('gizlilik.html', 'Privacy and community rules (Turkish)'),
-  cta='Start writing in Play Maybe', lang_link='Türkçe', faqh='Frequently asked questions', more='More'),
+  cta='Start writing in Play Maybe', dev=('Who made Play Maybe?', ['Play Maybe is developed and published by Eclip Software & Entertainment Company (Eclip for short), a software company founded in Turkey.', 'Eclip owns the design, code and upkeep of the app. The Eclip team also reviews stories and comments reported in the community.'], 'Contact'), foot='Play Maybe is developed by Eclip Software & Entertainment Company.', eclip_page='Eclip page', src='Source code (GitHub)', lang_link='Türkçe', faqh='Frequently asked questions', more='More'),
 }
 for lg, d in P.items():
     url = 'https://playmaybe.com/' + d['file']
     e = html.escape
     ld = {"@context": "https://schema.org", "@graph": [
       {"@type": "AboutPage", "@id": url, "url": url, "name": d['title'], "description": d['desc'], "inLanguage": lg, "about": {"@id": "https://playmaybe.com/#app"}, "isPartOf": {"@id": "https://playmaybe.com/#site"}},
-      {"@type": "WebApplication", "@id": "https://playmaybe.com/#app", "name": "Play Maybe", "url": "https://playmaybe.com/", "applicationCategory": "DesignApplication", "operatingSystem": "Web", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "description": d['lead'], "publisher": {"@id": "https://playmaybe.com/#eclip"}},
-      {"@type": "Organization", "@id": "https://playmaybe.com/#eclip", "name": "Eclip", "url": "https://getloveroom.com/eclip/", "logo": "https://playmaybe.com/icon-512.png", "sameAs": SAME},
+      {"@type": "WebApplication", "@id": "https://playmaybe.com/#app", "name": "Play Maybe", "url": "https://playmaybe.com/", "applicationCategory": "DesignApplication", "operatingSystem": "Web", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "description": d['lead'], "publisher": {"@id": "https://playmaybe.com/#eclip"}, "creator": {"@id": "https://playmaybe.com/#eclip"}},
+      {"@type": "Organization", "@id": "https://playmaybe.com/#eclip", "name": "Eclip Software & Entertainment Company", "alternateName": "Eclip", "email": "eclipsoftware.dev@gmail.com", "foundingLocation": {"@type": "Country", "name": "Türkiye"}, "url": "https://getloveroom.com/eclip/", "logo": "https://playmaybe.com/icon-512.png", "sameAs": SAME},
       {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d['faq']]}]}
     body = f'<p class="ust"><a class="brand" href="/"><b>Play Maybe</b></a><a href="/{d["other"]}" lang="{"en" if lg=="tr" else "tr"}">{d["lang_link"]}</a></p>\n<h1>{e(d["h1"])}</h1>\n<p class="ozet">{e(d["lead"])}</p>\n'
     for h, items in d['sec']:
         body += f'<h2>{e(h)}</h2>\n<ul>' + ''.join(f'<li>{e(i)}</li>' for i in items) + '</ul>\n'
+    h, ps, ct = d['dev']
+    body += f'<section id="eclip">\n<h2>{e(h)}</h2>\n' + ''.join(f'<p>{e(x)}</p>\n' for x in ps) + f'<ul><li>{e(ct)}: <a href="mailto:eclipsoftware.dev@gmail.com">eclipsoftware.dev@gmail.com</a></li><li><a href="https://getloveroom.com/eclip/" rel="noopener">{e(d["eclip_page"])}</a></li><li>Instagram: <a href="https://www.instagram.com/eclipdev/" rel="noopener">@eclipdev</a>, <a href="https://www.instagram.com/eclipdevtr/" rel="noopener">@eclipdevtr</a></li><li><a href="https://github.com/eclipdev/play-maybe" rel="noopener">{e(d["src"])}</a></li></ul>\n</section>\n'
     body += f'<h2>{e(d["faqh"])}</h2>\n' + ''.join(f'<h3>{e(q)}</h3>\n<p>{e(a)}</p>\n' for q, a in d['faq'])
     body += f'<h2>{e(d["more"])}</h2>\n<ul><li><a href="/{d["guide"][0]}">{e(d["guide"][1])}</a></li><li><a href="/{d["priv"][0]}">{e(d["priv"][1])}</a></li></ul>\n<p style="margin-top:32px"><a class="btn main" href="/{"?lang=en" if lg=="en" else ""}">{e(d["cta"])}</a></p>\n'
     ldj = json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c')
-    st = style.replace('</style>', 'h3{font-size:16px;font-weight:600;margin:20px 0 4px}\n.ozet{font-size:17px;line-height:1.55}\n</style>')
+    st = style.replace('</style>', 'h3{font-size:16px;font-weight:600;margin:20px 0 4px}\n.ozet{font-size:17px;line-height:1.55}\n.alt{max-width:620px;margin:0 auto;padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:13px;opacity:.75}\n</style>')
     page = f'''<!doctype html>
 <html lang="{lg}">
 <head>
@@ -78,6 +80,7 @@ for lg, d in P.items():
 <body>
 <main>
 {body}</main>
+<footer class="alt"><p>{e(d['foot'])} <a href="#eclip">Eclip</a></p></footer>
 </body>
 </html>
 '''

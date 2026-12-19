@@ -966,3 +966,4 @@
 965	Frage
 966	Deine Forenthemen und Antworten
 967	sind mit dem Namen aus deinem Google-Konto oder Profil für alle sichtbar, die die App öffnen. Du kannst dein Thema oder deine Antwort jederzeit löschen; wenn du ein Thema löschst, werden auch die Antworten gelöscht. Wer ein Thema eröffnet hat, kann Antworten darin löschen.
+968	Play Maybe wird von Eclip Software & Entertainment Company entwickelt.
