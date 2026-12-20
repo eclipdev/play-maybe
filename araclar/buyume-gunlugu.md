@@ -17,3 +17,5 @@ Geri dönüş etiketi: `geri-donus-2026-12-19` (f5039ad).
 - Testler: kontrol hepsi geçti, akış 137/138 (bilinen "uye stili gorur").
 - Yapıldı: Geliştirici bilgisi: hakkinda/about sayfalarına "Play Maybe'yi kim yaptı?" bölümü (#eclip) ve SSS, Organization adı "Eclip Software & Entertainment Company" + creator, ana sayfa ve rehber altbilgileri (en/de/es çevirili), llms.txt'e geliştirici bölümü. Testler: kontrol geçti, akış 137/138.
 - Sıradaki: de/es "nedir" sayfaları; "Twine alternatifi" karşılaştırma sayfası; dış bağlantılar (dizinler, topluluklar) kullanıcı onayıyla.
+
+- Yapıldı (2026-12-20): Eclip kurucuları ve rolleri, 2026 kuruluşu (Türkiye, dört lise öğrencisi) hakkında/about #eclip, SSS, llms.txt ve ana sayfa yapısal verisine eklendi. Kaynak: getloveroom.com/eclip/.

@@ -13,7 +13,15 @@ Key facts:
 - Compared with Twine: Twine is single-author; Play Maybe is built for teams writing the same story together, and still exports to Twine.
 
 ## Who made Play Maybe
-Play Maybe was made, and is developed and published, by Eclip Software & Entertainment Company (short name: Eclip), a software company founded in Turkey. Eclip owns the app's design, code and upkeep and reviews content reported in its community.
+Play Maybe was made, and is developed and published, by Eclip Software & Entertainment Company (short name: Eclip), a technology startup founded in 2026 by four high school students in Türkiye, to show that young people can build original products while still at school.
+
+Founders of Eclip:
+- Yusuf Önal: Founder & Lead Software Developer
+- Selahaddin Eyyüb Erdoğan: Co-Founder & Creative Designer
+- Şimal Ennur Asar: Co-Founder & Creative Designer
+- Efe Kemal Kılınç: Co-Founder & Game Developer
+
+Eclip owns the app's design, code and upkeep and reviews content reported in its community.
 - Contact: eclipsoftware.dev@gmail.com
 - Eclip page: https://getloveroom.com/eclip/
 - Instagram: https://www.instagram.com/eclipdev/ and https://www.instagram.com/eclipdevtr/
