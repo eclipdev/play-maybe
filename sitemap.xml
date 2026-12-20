@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://playmaybe.com/gizlilik.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/gizlilik.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/gizlilik.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/gizlilik.html?lang=de"/>
@@ -106,16 +106,20 @@
   </url>
   <url>
     <loc>https://playmaybe.com/hakkinda.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/hakkinda.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/about.html"/>
   </url>
   <url>
     <loc>https://playmaybe.com/about.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/hakkinda.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/dogrula.html</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>

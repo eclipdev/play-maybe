@@ -177,7 +177,7 @@ Sağ üstteki hesap menüsünde	The account menu at the top right has a
 Ses doğrudan konuşanların cihazları arasında	Audio travels directly and encrypted between the speakers' devices. It doesn't pass through our server and isn't recorded. We can't stop someone you talk to from recording on their own device.
 Sesli konuş	Voice chat
 Sesli konuşma	Voice chat
-Son güncelleme: 4 Aralık 2026.	Last updated: 4 December 2026. Play Maybe is developed by Eclip.
+Son güncelleme: 21 Aralık 2026.	Last updated: 21 December 2026. Play Maybe is developed by Eclip.
 Sunucu olarak Google Firebase kullanıyoruz	We use Google Firebase as our server; data is kept in a data centre in Europe. Fonts are also loaded from Google.
 Topluluk 13 yaş ve üstü içindir.	The community is for ages 13 and up.
 Topluluk kuralları	Community rules
@@ -974,3 +974,87 @@ Soru	Question
 Forumda açtığın konular ve yanıtların	The forum topics and replies you post
 , Google hesabındaki ya da profilindeki adınla birlikte uygulamayı açan herkese görünür.	are visible to everyone who opens the app, together with the name from your Google account or profile. You can delete your topic or reply at any time; deleting a topic also deletes its replies. The owner of a topic can delete replies in their topic.
 Play Maybe, Eclip Software & Entertainment Company tarafından geliştirilir.	Play Maybe is developed by Eclip Software & Entertainment Company.
+Tüm hakları saklı	All rights reserved
+Başkaları kurgunu Play Maybe'de oynayabilir. Kopyalamak, değiştirmek ya da kendi oyununda kullanmak için senden izin almaları gerekir.	Others can play your story on Play Maybe. To copy it, change it or use it in their own game, they need your permission.
+Herkes kurgunu paylaşabilir, değiştirebilir, satılan bir oyunda bile kullanabilir. Tek şart: adını yazmak.	Anyone can share your story, change it and use it, even in a game they sell. The only condition: they credit you.
+Herkes kurgunu değiştirip satılan bir oyunda bile kullanabilir. Adını yazmaları ve ortaya çıkan işi aynı lisansla paylaşmaları gerekir.	Anyone can change your story and use it, even in a game they sell. They must credit you and share the result under the same licence.
+Herkes kurgunu değiştirip kendi oyununda kullanabilir ama bundan para kazanamaz. Adını yazmaları gerekir.	Anyone can change your story and use it in their own game, but cannot make money from it. They must credit you.
+Herkes kurgunu olduğu gibi paylaşabilir. Değiştiremez ve bundan para kazanamaz. Adını yazmaları gerekir.	Anyone can share your story as it is. They cannot change it or make money from it. They must credit you.
+Kurgunu herkese bırakırsın. Adını yazmadan değiştirebilir, satabilir, istedikleri gibi kullanabilirler.	You give your story to everyone. They can change it, sell it and use it however they like, without crediting you.
+Bu kurguyu Play Maybe'de oynayabilirsin. Kopyalamak, değiştirmek ya da kendi oyununda kullanmak için yazarından izin almalısın.	You can play this story on Play Maybe. To copy it, change it or use it in your own game, ask its author for permission.
+Bu kurguyu paylaşabilir, değiştirebilir, satılan bir oyunda bile kullanabilirsin. Yazarın adını yazman yeter.	You can share this story, change it and use it, even in a game you sell. Just credit the author.
+Bu kurguyu değiştirip satılan bir oyunda bile kullanabilirsin. Yazarın adını yazmalı ve ortaya çıkan işi aynı lisansla paylaşmalısın.	You can change this story and use it, even in a game you sell. Credit the author and share the result under the same licence.
+Bu kurguyu değiştirip kendi oyununda kullanabilirsin ama bundan para kazanamazsın. Yazarın adını yazmalısın.	You can change this story and use it in your own game, but you cannot make money from it. Credit the author.
+Bu kurguyu olduğu gibi paylaşabilirsin. Değiştiremez ve bundan para kazanamazsın. Yazarın adını yazmalısın.	You can share this story as it is. You cannot change it or make money from it. Credit the author.
+Bu kurguyu istediğin gibi kullanabilirsin. Yazarın adını yazman bile gerekmez.	You can use this story however you like. You do not even need to credit the author.
+Senden izin almak	Asking you for permission
+Adını yazmak	Crediting you
+Adını yazmak ve aynı lisansla paylaşmak	Crediting you and sharing under the same licence
+Şart yok	No conditions
+Paylaşabilir	Can share
+Değiştirip kendi oyununda kullanabilir	Can change it and use it in their game
+Para kazanabilir	Can make money
+Şartı	Condition
+Evet	Yes
+Hayır	No
+Lisans	Licence
+Lisans:	Licence:
+Yazdığın metin zaten senin. Lisans, başkalarının onunla ne yapabileceğini söyler.	The text you write is already yours. A licence says what others may do with it.
+Başkaları ne yapabilsin?	What may others do?
+Lisansın tam metni:	Full licence text:
+Lisansı sonradan değiştirebilirsin, ama önceki lisansla alınmış kopyalar o lisansla kalır.	You can change the licence later, but copies taken under the earlier licence keep that licence.
+Lisansları karşılaştır	Compare licences
+Creative Commons lisansları ücretsizdir, hukukçular tarafından yazılmıştır ve dünyada tanınır. Play Maybe yalnızca seçtiğin lisansı kurgunun yanında gösterir.	Creative Commons licences are free, written by lawyers and recognised worldwide. Play Maybe only shows the licence you chose next to your story.
+Bilmen gerekenler	Good to know
+Fikirler lisansla korunmaz. Başkası aynı fikirle kendi hikâyesini yazabilir. Korunan, senin yazdığın metindir.	Ideas are not protected by a licence. Someone else can write their own story from the same idea. What is protected is the text you wrote.
+Lisans seçmezsen "Tüm hakları saklı" geçerlidir. Bu, en çok koruyan seçenektir.	If you do not pick a licence, "All rights reserved" applies. It is the most protective option.
+Birlikte yazdığınız kurguda lisansı ekipçe konuşun: metin hepinizindir.	For a story you write together, agree on the licence as a team: the text belongs to all of you.
+Biri kurallara uymazsa, yazarlık kaydın tarihi ve yazarı gösteren delildir. Kaydı Paylaş bölümünden alırsın.	If someone breaks the terms, your authorship record is evidence of the date and the author. You create it in the Share panel.
+Yazarlık kaydı	Authorship record
+Kurgunun şu anki halinin parmak izini alır, tarihini Play Maybe'ye ve bağımsız bir zaman damgasına kaydeder. Biri kurgunu kopyalarsa, senin daha önce yazdığını bu belgeyle gösterebilirsin.	Takes a fingerprint of your story as it is now and records its date in Play Maybe and in an independent timestamp. If someone copies your story, this certificate shows that you wrote it first.
+Kaydı oluştur	Create record
+Kaydediliyor…	Saving…
+Belgeyi indir	Download certificate
+Belge, metnin o tarihte var olduğunu ve senin hesabınla kaydedildiğini gösteren bir delildir; mahkeme kararı yerine geçmez. Kurguyu değiştirdikçe yeni bir kayıt alabilirsin.	The certificate is evidence that the text existed on that date and was recorded with your account; it is not a court ruling. You can create a new record whenever you change the story.
+Bir belgeyi doğrula	Check a certificate
+Yazarlık kaydı için Google ile giriş yap. Kayıt hesabına bağlanır.	Sign in with Google to create an authorship record. The record is linked to your account.
+Kayıt oluştu, belge indirildi.	Record created, certificate downloaded.
+Kayıt oluştu. Zaman damgası alınamadı; belge yine de Play Maybe kaydını gösterir.	Record created. The timestamp could not be obtained; the certificate still shows the Play Maybe record.
+Kayıt oluşturulamadı. Bağlantını kontrol edip yeniden dene.	The record could not be created. Check your connection and try again.
+Kurgu bu kayıttan sonra değişti. Belgesi kayıt günü indirilen dosyadadır; yeni hali için yeni kayıt al.	The story has changed since this record. Its certificate is the file downloaded on the day of the record; create a new record for the current version.
+Kayıt okunamadı. Bağlantını kontrol et.	The record could not be read. Check your connection.
+Eser	Work
+Yazar	Author
+Kayıt tarihi	Recorded on
+Parmak izi (SHA-256)	Fingerprint (SHA-256)
+Zaman damgası	Timestamp
+Alınamadı	Not available
+Bu belge neyi gösterir?	What does this certificate show?
+Aşağıdaki metin, yukarıdaki tarihte Play Maybe'de bu yazar adıyla kaydedildi. Metnin tek harfi bile değişse parmak izi değişir; bu yüzden parmak izi tutan metin, kayıt günündeki metnin aynısıdır.	The text below was recorded on Play Maybe under this author name on the date above. Changing even one letter changes the fingerprint, so a text with a matching fingerprint is exactly the text from the day of the record.
+Belge bir delildir; mahkeme kararı ya da tescil yerine geçmez. Fikirleri değil, yazılmış metni gösterir.	The certificate is evidence; it is not a court ruling or an official registration. It covers the written text, not ideas.
+Nasıl doğrulanır?	How to check it
+Bu dosyayı playmaybe.com/dogrula.html sayfasına bırak. Sayfa metnin parmak izini yeniden hesaplar ve Play Maybe'deki kayıtla karşılaştırır.	Drop this file on playmaybe.com/dogrula.html. The page recalculates the fingerprint of the text and compares it with the record in Play Maybe.
+Play Maybe'den bağımsız doğrulama için opentimestamps.org sitesine eser metnini ve zaman damgası dosyasını bırak. Zaman damgasının Bitcoin'e işlenmesi birkaç saat sürer; o zamana kadar bekliyor görünür.	For a check independent of Play Maybe, drop the story text and the timestamp file on opentimestamps.org. Recording the timestamp in Bitcoin takes a few hours; until then it shows as pending.
+Eser metnini indir	Download story text
+Zaman damgasını indir (.ots)	Download timestamp (.ots)
+Eser metni	Story text
+Yazarlık kaydını doğrula	Check an authorship record
+Play Maybe'den indirilen yazarlık belgesini ya da eser metnini buraya bırak. Sayfa metnin parmak izini bu cihazda hesaplar; metnin kendisi hiçbir yere gönderilmez.	Drop an authorship certificate downloaded from Play Maybe, or the story text, here. The page calculates the fingerprint on this device; the text itself is not sent anywhere.
+Belgeyi ya da eser metnini buraya bırak	Drop the certificate or the story text here
+Ya da metni yapıştır:	Or paste the text:
+Doğrula	Check
+Bu kayıt neyi gösterir?	What does a record show?
+Metnin, kayıt tarihinde Play Maybe'de var olduğunu ve hangi yazar adıyla kaydedildiğini gösterir.	That the text existed on Play Maybe on the date of the record, and under which author name it was recorded.
+Metnin tek harfi bile değişse parmak izi değişir. Kayıt bulunursa elindeki metin, kayıt günündeki metnin aynısıdır.	Changing even one letter changes the fingerprint. If a record is found, your text is exactly the text from the day of the record.
+Fikirleri değil, yazılmış metni gösterir. Bir delildir; mahkeme kararı ya da tescil yerine geçmez.	It covers the written text, not ideas. It is evidence, not a court ruling or an official registration.
+Play Maybe'den bağımsız doğrulama için belgedeki eser metnini ve zaman damgası dosyasını	For a check independent of Play Maybe, drop the story text and the timestamp file from the certificate on
+sitesine bırak.	.
+Bakılıyor…	Checking…
+Kayıt bulundu.	Record found.
+Bu metnin kaydı yok.	There is no record of this text.
+Metnin tek harfi bile değişse parmak izi değişir. Belgeyi ya da kayıt günü indirilen eser metnini olduğu gibi bırak.	Changing even one letter changes the fingerprint. Drop the certificate, or the story text downloaded on the day of the record, unchanged.
+Kayıt okunamadı. Bağlantını kontrol edip yeniden dene.	The record could not be read. Check your connection and try again.
+Önce bir belge ya da metin bırak.	Drop a certificate or a text first.
+Topluluğa açtığın kurguya bir lisans seçebilirsin: "Tüm hakları saklı" ya da Creative Commons lisanslarından biri. Lisans, başkalarının kurgunla ne yapabileceğini söyler; Play Maybe seçtiğini yalnızca kurgunun yanında gösterir. Fikirler lisansla korunmaz, korunan yazılmış metindir.	You can pick a licence for a story you share with the community: "All rights reserved" or one of the Creative Commons licences. The licence says what others may do with your story; Play Maybe only shows your choice next to the story. Ideas are not protected by a licence; the written text is.
+alırsan kurgunun o anki senaryo belgesinin parmak izi (SHA-256), kurgunun adı, yazar adın, seçtiğin lisans ve kayıt tarihi sunucuda saklanır. Kurgunun metni sunucuya gönderilmez; yalnızca parmak izi ayrıca OpenTimestamps zaman damgası sunucularına gönderilir. Parmak izini bilen herkes bu kaydı okuyabilir. Kayıt bir tarih kanıtı olduğu için değiştirilemez ve hesabını silince silinmez; silinmesini istersen	: if you create one, the fingerprint (SHA-256) of your story's script document at that moment, the story's title, your author name, the licence you chose and the date are stored on the server. The story text is not sent to the server; only the fingerprint is also sent to the OpenTimestamps timestamp servers. Anyone who knows the fingerprint can read the record. Because it is proof of a date, a record cannot be changed and is not deleted when you delete your account; to have it removed, write to
+adresine yaz. Kayıt bir delildir; mahkeme kararı ya da tescil yerine geçmez.	. A record is evidence; it is not a court ruling or an official registration.

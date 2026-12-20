@@ -17,7 +17,7 @@ d = open("dil.js", encoding="utf-8").read()
 d = re.sub(r"const SURUM = \{[^}]*\};", "const SURUM = " + json.dumps(surumler).replace('"', '"').replace(", ", ", ") + ";", d)
 open("dil.js", "w", encoding="utf-8", newline="\n").write(d)
 
-for sayfa in ["index.html", "gizlilik.html"]:
+for sayfa in ["index.html", "gizlilik.html", "dogrula.html"]:
     s = open(sayfa, encoding="utf-8").read()
     s = re.sub(r'(href|src)="([\w-]+\.(?:css|js))(?:\?v=\w+)?"', damga, s)
     open(sayfa, "w", encoding="utf-8", newline="\n").write(s)

@@ -217,6 +217,7 @@ const chips = p =>
   [
     GENRE[p.g],
     STAGE[p.s],
+    Lisans.chip(p.lic),
     ...String(p.tags || "")
       .split(",")
       .map(t => t.trim())

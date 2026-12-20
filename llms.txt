@@ -12,6 +12,10 @@ Key facts:
 - Not a game engine: it produces the story and its structure, not graphics or builds.
 - Compared with Twine: Twine is single-author; Play Maybe is built for teams writing the same story together, and still exports to Twine.
 
+## Licences and authorship records
+- When sharing a story with the community, the author picks a licence: All rights reserved (default) or a Creative Commons 4.0 licence (CC BY, CC BY-SA, CC BY-NC, CC BY-NC-ND) or CC0. The licence is shown next to the story.
+- Authorship record: Play Maybe takes a SHA-256 fingerprint of the story text, stores the date server-side and gets a free OpenTimestamps timestamp. The author downloads a certificate; anyone can check it at https://playmaybe.com/dogrula.html. It is evidence of date and authorship, not a court ruling or registration. Ideas are not protected; written text is.
+
 ## Who made Play Maybe
 Play Maybe was made, and is developed and published, by Eclip Software & Entertainment Company (short name: Eclip), a technology startup founded in 2026 by four high school students in Türkiye, to show that young people can build original products while still at school.
 

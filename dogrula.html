@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.googleapis.com https://www.gstatic.com http://127.0.0.1:9000 http://127.0.0.1:9099 ws://127.0.0.1:9000; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yazarlık kaydını doğrula | Play Maybe</title>
+<meta name="description" content="Play Maybe yazarlık belgesini ya da eser metnini bırak; metnin hangi tarihte kimin adıyla kaydedildiğini gör.">
+<link rel="canonical" href="https://playmaybe.com/dogrula.html">
+<meta property="og:title" content="Yazarlık kaydını doğrula | Play Maybe">
+<meta property="og:url" content="https://playmaybe.com/dogrula.html">
+<meta property="og:image" content="https://playmaybe.com/paylas.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="stil.css?v=a4b3bde2">
+<link rel="stylesheet" href="ekler.css?v=911aa4a6">
+<script src="dil.js?v=a8b95e43"></script>
+<link rel="stylesheet" href="kimlik.css?v=442d3dbb">
+<style>
+main{max-width:620px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:36px 0 8px}
+main p+p,main ul{margin-top:10px}
+main ul{list-style:disc;padding-left:20px}
+main li{margin:5px 0}
+a{color:inherit;text-underline-offset:3px}
+.brand{text-decoration:none}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.drop{display:block;border:2px dashed currentColor;border-radius:14px;padding:28px 18px;text-align:center;margin:20px 0;cursor:pointer}
+.drop.on{background:rgba(127,127,127,.12)}
+.drop input{display:block;margin:12px auto 0;max-width:100%}
+.sonuc{border:2px solid currentColor;border-radius:14px;padding:16px 18px;margin:20px 0}
+.sonuc dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:10px 0 0}
+.sonuc dt{font-weight:600}
+.sonuc dd{margin:0;overflow-wrap:anywhere;min-width:0}
+textarea.field{width:100%;min-height:120px}
+</style>
+<script src="ayar.js?v=2d959213"></script>
+</head>
+<body>
+<main>
+  <div class="ust"><a class="brand" href="./"><img src="marka.png" width="30" height="30" alt="">Play Maybe</a><select class="dilsec" aria-label="Dil"></select></div>
+  <h1>Yazarlık kaydını doğrula</h1>
+  <p class="sub">Play Maybe'den indirilen yazarlık belgesini ya da eser metnini buraya bırak. Sayfa metnin parmak izini bu cihazda hesaplar; metnin kendisi hiçbir yere gönderilmez.</p>
+  <label class="drop" id="drop">Belgeyi ya da eser metnini buraya bırak<input type="file" id="dosya" accept=".html,.htm,.md,.txt"></label>
+  <p class="sub">Ya da metni yapıştır:</p>
+  <textarea class="field" id="metin" aria-label="Eser metni"></textarea>
+  <p><button class="btn main" type="button" id="bak">Doğrula</button></p>
+  <div id="sonuc" role="status"></div>
+  <h2>Bu kayıt neyi gösterir?</h2>
+  <ul>
+    <li>Metnin, kayıt tarihinde Play Maybe'de var olduğunu ve hangi yazar adıyla kaydedildiğini gösterir.</li>
+    <li>Metnin tek harfi bile değişse parmak izi değişir. Kayıt bulunursa elindeki metin, kayıt günündeki metnin aynısıdır.</li>
+    <li>Fikirleri değil, yazılmış metni gösterir. Bir delildir; mahkeme kararı ya da tescil yerine geçmez.</li>
+    <li>Play Maybe'den bağımsız doğrulama için belgedeki eser metnini ve zaman damgası dosyasını <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> sitesine bırak.</li>
+  </ul>
+</main>
+<script src="dogrula.js?v=9128d798"></script>
+</body>
+</html>

@@ -55,6 +55,7 @@ function vPaylas() {
           .join(
             "",
           )}</select></span></div><label class="fl" for="ptags">Etiketler</label><input class="field" id="ptags" data-s="tags" maxlength="80" placeholder="Örneğin: okul, uzay, bulmaca" value="${esc(p.tags || "")}">
+  ${Lisans.pick(p.lic)}
   <h3>Gelenler</h3>${
     i
       ? `<ul>${row_(i.talk ? `${i.talk} yorum` : "Henüz yorum yok", "", `<button class="btn" type="button" data-s="talk">Yorumları aç</button>`)}</ul><p class="sub">${i.st.total ? `${i.st.total} kişi bitirdi${i.st.likes ? `, ${i.st.likes} kişi devamını istiyor` : ""}.` : "Henüz bitiren olmadı."}</p>${
@@ -71,7 +72,7 @@ function vPaylas() {
       : `<p class="sub">Yükleniyor…</p>`
   }`
       : ""
-  }`;
+  }${Lisans.section(S)}`;
 }
 const pubId = () => (Ortak.var ? S.pub : S.id);
 async function incoming() {
@@ -83,7 +84,7 @@ async function incoming() {
     if (Ortak.var) {
       const p = await Ortak.postOf(id),
         had = s.post;
-      if (p) s.post = { want: p.want, note: p.note || "", t: p.t, g: p.g || "", s: p.s || "", tags: p.tags || "" };
+      if (p) s.post = { want: p.want, note: p.note || "", t: p.t, g: p.g || "", s: p.s || "", tags: p.tags || "", lic: p.lic || "" };
       else if (had && Date.now() - had.t > 8000) delete s.post;
       if (!!had !== !!s.post) saveNow();
     }
@@ -112,6 +113,7 @@ const postData = () => ({
   g: S.post.g || "",
   s: S.post.s || "yapim",
   tags: S.post.tags || "",
+  lic: S.post.lic || "",
   ...(S.post.t ? { t: S.post.t } : {}),
 });
 let pt = 0;
@@ -187,6 +189,9 @@ SH.addEventListener("click", async e => {
     if (S.scenes[x.at]) applyFix(x.fix, x.at);
   } else if (a === "deep") busy(b, "Okunuyor…", deepCheck);
   else if (a === "tab") openSheet(b.dataset.t);
+  else if (a === "licall") Lisans.compare();
+  else if (a === "kayit") Lisans.create(S, b);
+  else if (a === "belge") Lisans.again(S, k);
   else if (a === "deltask") {
     remember();
     delete S.plan[k];
@@ -262,6 +267,11 @@ SH.addEventListener("change", e => {
     S.post[a === "gen" ? "g" : "s"] = t.value;
     saveNow();
     syncPost();
+  } else if (a === "lic") {
+    S.post.lic = t.value;
+    saveNow();
+    syncPost();
+    drawSheet();
   } else if (a === "want") {
     S.post.want = t.value;
     saveNow();

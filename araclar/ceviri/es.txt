@@ -176,7 +176,7 @@
 175	El audio viaja directo y cifrado entre los dispositivos de quienes hablan. No pasa por nuestro servidor y no se graba. No podemos impedir que alguien grabe en su propio dispositivo.
 176	Chat de voz
 177	Chat de voz
-178	Última actualización: 4 de diciembre de 2026. Play Maybe lo desarrolla Eclip.
+178	Última actualización: 21 de diciembre de 2026. Play Maybe lo desarrolla Eclip.
 179	Usamos Google Firebase como servidor; los datos se guardan en un centro de datos en Europa. Las fuentes también se cargan desde Google.
 180	La comunidad es para mayores de 13 años.
 181	Normas de la comunidad
@@ -967,3 +967,87 @@
 966	Los temas y respuestas que publicas en el foro
 967	los ve cualquiera que abra la aplicación, junto con el nombre de tu cuenta de Google o de tu perfil. Puedes borrar tu tema o tu respuesta cuando quieras; al borrar un tema también se borran sus respuestas. Quien abrió un tema puede borrar las respuestas de ese tema.
 968	Play Maybe lo desarrolla Eclip Software & Entertainment Company.
+969	Todos los derechos reservados
+970	Otros pueden jugar tu historia en Play Maybe. Para copiarla, cambiarla o usarla en su propio juego necesitan tu permiso.
+971	Cualquiera puede compartir tu historia, cambiarla y usarla, incluso en un juego que venda. Única condición: citar tu nombre.
+972	Cualquiera puede cambiar tu historia y usarla, incluso en un juego que venda. Debe citar tu nombre y compartir el resultado con la misma licencia.
+973	Cualquiera puede cambiar tu historia y usarla en su propio juego, pero no puede ganar dinero con ella. Debe citar tu nombre.
+974	Cualquiera puede compartir tu historia tal como está. No puede cambiarla ni ganar dinero con ella. Debe citar tu nombre.
+975	Regalas tu historia a todos. Pueden cambiarla, venderla y usarla como quieran, sin citar tu nombre.
+976	Puedes jugar esta historia en Play Maybe. Para copiarla, cambiarla o usarla en tu propio juego, pide permiso a su autor.
+977	Puedes compartir esta historia, cambiarla y usarla, incluso en un juego que vendas. Solo cita a su autor.
+978	Puedes cambiar esta historia y usarla, incluso en un juego que vendas. Cita a su autor y comparte el resultado con la misma licencia.
+979	Puedes cambiar esta historia y usarla en tu propio juego, pero no puedes ganar dinero con ella. Cita a su autor.
+980	Puedes compartir esta historia tal como está. No puedes cambiarla ni ganar dinero con ella. Cita a su autor.
+981	Puedes usar esta historia como quieras. Ni siquiera tienes que citar a su autor.
+982	Pedirte permiso
+983	Citar tu nombre
+984	Citar tu nombre y compartir con la misma licencia
+985	Sin condiciones
+986	Puede compartir
+987	Puede cambiarla y usarla en su juego
+988	Puede ganar dinero
+989	Condición
+990	Sí
+991	No
+992	Licencia
+993	Licencia:
+994	El texto que escribes ya es tuyo. Una licencia dice qué pueden hacer otros con él.
+995	¿Qué pueden hacer otros?
+996	Texto completo de la licencia:
+997	Puedes cambiar la licencia más tarde, pero las copias tomadas con la licencia anterior conservan esa licencia.
+998	Comparar licencias
+999	Las licencias Creative Commons son gratuitas, las redactaron juristas y se reconocen en todo el mundo. Play Maybe solo muestra la licencia que elegiste junto a tu historia.
+1000	Conviene saber
+1001	Las ideas no quedan protegidas por una licencia. Otra persona puede escribir su propia historia con la misma idea. Lo protegido es el texto que escribiste.
+1002	Si no eliges una licencia, se aplica "Todos los derechos reservados". Es la opción que más protege.
+1003	En una historia escrita en equipo, acordad la licencia juntos: el texto es de todos.
+1004	Si alguien no respeta las condiciones, tu registro de autoría es una prueba de la fecha y del autor. Lo creas en el panel Compartir.
+1005	Registro de autoría
+1006	Toma una huella de tu historia tal como está ahora y registra su fecha en Play Maybe y en un sello de tiempo independiente. Si alguien copia tu historia, este certificado muestra que la escribiste antes.
+1007	Crear registro
+1008	Guardando…
+1009	Descargar certificado
+1010	El certificado es una prueba de que el texto existía en esa fecha y se registró con tu cuenta; no sustituye una resolución judicial. Puedes crear un registro nuevo cada vez que cambies la historia.
+1011	Comprobar un certificado
+1012	Inicia sesión con Google para crear un registro de autoría. El registro queda vinculado a tu cuenta.
+1013	Registro creado, certificado descargado.
+1014	Registro creado. No se pudo obtener el sello de tiempo; el certificado muestra igualmente el registro de Play Maybe.
+1015	No se pudo crear el registro. Comprueba tu conexión e inténtalo de nuevo.
+1016	La historia cambió después de este registro. Su certificado es el archivo descargado el día del registro; crea un registro nuevo para la versión actual.
+1017	No se pudo leer el registro. Comprueba tu conexión.
+1018	Obra
+1019	Autor
+1020	Fecha de registro
+1021	Huella (SHA-256)
+1022	Sello de tiempo
+1023	No disponible
+1024	¿Qué muestra este certificado?
+1025	El texto de abajo se registró en Play Maybe con este nombre de autor en la fecha indicada. Cambiar una sola letra cambia la huella, así que un texto con la misma huella es exactamente el del día del registro.
+1026	El certificado es una prueba; no sustituye una resolución judicial ni un registro oficial. Cubre el texto escrito, no las ideas.
+1027	Cómo comprobarlo
+1028	Suelta este archivo en playmaybe.com/dogrula.html. La página vuelve a calcular la huella del texto y la compara con el registro de Play Maybe.
+1029	Para una comprobación independiente de Play Maybe, suelta el texto de la historia y el archivo del sello de tiempo en opentimestamps.org. Registrar el sello en Bitcoin tarda unas horas; hasta entonces aparece como pendiente.
+1030	Descargar texto de la historia
+1031	Descargar sello de tiempo (.ots)
+1032	Texto de la obra
+1033	Comprobar un registro de autoría
+1034	Suelta aquí un certificado de autoría descargado de Play Maybe o el texto de la historia. La página calcula la huella en este dispositivo; el texto no se envía a ningún sitio.
+1035	Suelta aquí el certificado o el texto
+1036	O pega el texto:
+1037	Comprobar
+1038	¿Qué muestra un registro?
+1039	Que el texto existía en Play Maybe en la fecha del registro y con qué nombre de autor se registró.
+1040	Cambiar una sola letra cambia la huella. Si se encuentra un registro, tu texto es exactamente el del día del registro.
+1041	Cubre el texto escrito, no las ideas. Es una prueba, no una resolución judicial ni un registro oficial.
+1042	Para una comprobación independiente de Play Maybe, suelta el texto y el archivo del sello de tiempo del certificado en
+1043	.
+1044	Comprobando…
+1045	Registro encontrado.
+1046	No hay registro de este texto.
+1047	Cambiar una sola letra cambia la huella. Suelta el certificado o el texto descargado el día del registro sin cambios.
+1048	No se pudo leer el registro. Comprueba tu conexión e inténtalo de nuevo.
+1049	Primero suelta un certificado o un texto.
+1050	Puedes elegir una licencia para una historia que compartes con la comunidad: "Todos los derechos reservados" o una de las licencias Creative Commons. La licencia dice qué pueden hacer otros con tu historia; Play Maybe solo muestra tu elección junto a la historia. Las ideas no quedan protegidas por una licencia; el texto escrito sí.
+1051	: si creas uno, se guardan en el servidor la huella (SHA-256) del documento de guion de tu historia en ese momento, el título, tu nombre de autor, la licencia elegida y la fecha. El texto de la historia no se envía al servidor; solo la huella se envía además a los servidores de sellos de tiempo de OpenTimestamps. Cualquiera que conozca la huella puede leer el registro. Como prueba una fecha, el registro no se puede cambiar y no se borra al eliminar tu cuenta; para que lo retiremos, escribe a
+1052	. Un registro es una prueba; no sustituye una resolución judicial ni un registro oficial.

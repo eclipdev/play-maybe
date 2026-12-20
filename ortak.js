@@ -859,6 +859,7 @@ const Ortak = (() => {
         g: p.g || null,
         s: p.s || null,
         tags: p.tags || null,
+        lic: p.lic && p.lic !== "hakli" ? p.lic : null,
         t: p.t || { ".sv": "timestamp" },
       }),
     unpost: pub => call("DELETE", "vitrin/" + pub),
@@ -899,6 +900,15 @@ const Ortak = (() => {
       return Object.entries((await call("GET", "plays/" + pub + "/join")) || {}).map(([id, j]) => ({ id, ...j }));
     },
     dropJoin: (pub, id) => call("DELETE", "plays/" + pub + "/join/" + id),
+    /* Yazarlık kaydı: kayit/<sha256>. Bir kez yazılır, değişmez; tarihi sunucu koyar. Okumak için parmak izini bilmek gerekir. */
+    kayit: {
+      async yaz(h, v) {
+        const w = await auth(),
+          sv = { ".sv": "timestamp" };
+        await call("PATCH", "", { ["kayit/" + h]: { ...v, u: w.uid, t: sv }, ["lim/" + w.uid]: sv });
+      },
+      al: h => call("GET", "kayit/" + h),
+    },
     /* Forum: konular forum/$k, yanıtlar forumy/$k/$r. Yetki, uzunluk ve hız sınırı kurallarda. */
     forum: (() => {
       const sv = { ".sv": "timestamp" },

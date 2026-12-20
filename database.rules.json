@@ -384,6 +384,9 @@
         "lk": {
           ".write": "auth != null && root.child('vitrin/' + $p + '/t').exists()",
           ".validate": "newData.isNumber() && (newData.val() === data.val() || (newData.val() === (data.exists() ? data.val() : 0) + 1 && !(root.child('plays/' + $p + '/done/' + auth.uid + '/l').val() === true) && (newData.parent().parent().parent().child('plays/' + $p + '/done/' + auth.uid + '/l').val() === true)) || (newData.val() === data.val() - 1 && (root.child('plays/' + $p + '/done/' + auth.uid + '/l').val() === true) && !(newData.parent().parent().parent().child('plays/' + $p + '/done/' + auth.uid + '/l').val() === true)))"
+        },
+        "lic": {
+          ".validate": "newData.val() === 'by' || newData.val() === 'bysa' || newData.val() === 'bync' || newData.val() === 'byncnd' || newData.val() === 'cc0'"
         }
       }
     },
@@ -763,6 +766,31 @@
           "$x": {
             ".validate": false
           }
+        }
+      }
+    },
+    "kayit": {
+      "$h": {
+        ".read": "$h.matches(/^[0-9a-f]{64}$/)",
+        ".write": "(auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && !data.exists() && newData.exists() && $h.matches(/^[0-9a-f]{64}$/) && newData.child('u').val() === auth.uid && newData.parent().parent().child('lim/' + auth.uid).val() === now) || (auth != null && auth.token.email_verified === true && (auth.token.email === 'eclipsoftware.dev@gmail.com' || root.child('yoneticiler/' + auth.token.email.toLowerCase().replace('.', ',')).val() === true) && data.exists() && !newData.exists())",
+        ".validate": "newData.hasChildren(['u', 't', 'title', 'by', 'lic'])",
+        "u": {
+          ".validate": "newData.isString()"
+        },
+        "t": {
+          ".validate": "newData.isNumber() && newData.val() === now"
+        },
+        "title": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24"
+        },
+        "lic": {
+          ".validate": "newData.val() === 'hakli' || newData.val() === 'by' || newData.val() === 'bysa' || newData.val() === 'bync' || newData.val() === 'byncnd' || newData.val() === 'cc0'"
+        },
+        "$x": {
+          ".validate": false
         }
       }
     }

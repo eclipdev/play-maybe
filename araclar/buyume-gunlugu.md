@@ -19,3 +19,8 @@ Geri dönüş etiketi: `geri-donus-2026-12-19` (f5039ad).
 - Sıradaki: de/es "nedir" sayfaları; "Twine alternatifi" karşılaştırma sayfası; dış bağlantılar (dizinler, topluluklar) kullanıcı onayıyla.
 
 - Yapıldı (2026-12-20): Eclip kurucuları ve rolleri, 2026 kuruluşu (Türkiye, dört lise öğrencisi) hakkında/about #eclip, SSS, llms.txt ve ana sayfa yapısal verisine eklendi. Kaynak: getloveroom.com/eclip/.
+
+## 2026-12-21 Lisans ve yazarlık kaydı
+- Paylaşırken lisans seçimi (Tüm hakları saklı + CC BY, BY-SA, BY-NC, BY-NC-ND, CC0), karşılaştırma penceresi, Keşfet etiketi, oyun sonu satırı.
+- Yazarlık kaydı: SHA-256 izi kayit/<iz> (bir kez yazılır), OpenTimestamps zaman damgası, indirilen belge, dogrula.html.
+- Testler: kontrol, kurallar, akış hepsi geçti. Canlıya alma ve kural yayını kullanıcı onayı bekliyor; önce kurallar yayınlanmalı.

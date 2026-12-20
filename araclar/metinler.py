@@ -108,7 +108,7 @@ def main():
         for d in js_dizgiler(f.read_text(encoding="utf8")):
             for p in parcalar(d):
                 katalog.setdefault(p, []).append(f.name)
-    for sayfa in ("index.html", "gizlilik.html"):
+    for sayfa in ("index.html", "gizlilik.html", "dogrula.html"):
         html = (KOK / sayfa).read_text(encoding="utf8")
         html = re.sub(r"<script.*?</script>|<style.*?</style>|<title>.*?</title>", "", html, flags=re.S)
         for p in parcalar(html, True):

@@ -176,7 +176,7 @@
 175	Der Ton geht direkt und verschlüsselt zwischen den Geräten der Sprechenden. Er läuft nicht über unseren Server und wird nicht aufgezeichnet. Wir können nicht verhindern, dass jemand auf dem eigenen Gerät aufnimmt.
 176	Sprachchat
 177	Sprachchat
-178	Zuletzt aktualisiert: 4. Dezember 2026. Play Maybe wird von Eclip entwickelt.
+178	Zuletzt aktualisiert: 21. Dezember 2026. Play Maybe wird von Eclip entwickelt.
 179	Als Server nutzen wir Google Firebase; die Daten liegen in einem Rechenzentrum in Europa. Auch die Schriften werden von Google geladen.
 180	Die Community ist ab 13 Jahren.
 181	Community-Regeln
@@ -967,3 +967,87 @@
 966	Deine Forenthemen und Antworten
 967	sind mit dem Namen aus deinem Google-Konto oder Profil für alle sichtbar, die die App öffnen. Du kannst dein Thema oder deine Antwort jederzeit löschen; wenn du ein Thema löschst, werden auch die Antworten gelöscht. Wer ein Thema eröffnet hat, kann Antworten darin löschen.
 968	Play Maybe wird von Eclip Software & Entertainment Company entwickelt.
+969	Alle Rechte vorbehalten
+970	Andere können deine Geschichte auf Play Maybe spielen. Um sie zu kopieren, zu ändern oder im eigenen Spiel zu verwenden, brauchen sie deine Erlaubnis.
+971	Alle dürfen deine Geschichte teilen, ändern und verwenden, sogar in einem verkauften Spiel. Einzige Bedingung: Sie nennen deinen Namen.
+972	Alle dürfen deine Geschichte ändern und verwenden, sogar in einem verkauften Spiel. Sie müssen deinen Namen nennen und das Ergebnis unter derselben Lizenz teilen.
+973	Alle dürfen deine Geschichte ändern und im eigenen Spiel verwenden, aber kein Geld damit verdienen. Sie müssen deinen Namen nennen.
+974	Alle dürfen deine Geschichte unverändert teilen. Sie dürfen sie nicht ändern und kein Geld damit verdienen. Sie müssen deinen Namen nennen.
+975	Du gibst deine Geschichte allen frei. Sie dürfen sie ändern, verkaufen und beliebig verwenden, ohne deinen Namen zu nennen.
+976	Du kannst diese Geschichte auf Play Maybe spielen. Um sie zu kopieren, zu ändern oder im eigenen Spiel zu verwenden, frag die Autorin oder den Autor um Erlaubnis.
+977	Du darfst diese Geschichte teilen, ändern und verwenden, sogar in einem Spiel, das du verkaufst. Nenne nur den Namen der Autorin oder des Autors.
+978	Du darfst diese Geschichte ändern und verwenden, sogar in einem Spiel, das du verkaufst. Nenne die Urheberschaft und teile das Ergebnis unter derselben Lizenz.
+979	Du darfst diese Geschichte ändern und im eigenen Spiel verwenden, aber kein Geld damit verdienen. Nenne die Urheberschaft.
+980	Du darfst diese Geschichte unverändert teilen. Du darfst sie nicht ändern und kein Geld damit verdienen. Nenne die Urheberschaft.
+981	Du darfst diese Geschichte beliebig verwenden. Du musst nicht einmal die Urheberschaft nennen.
+982	Dich um Erlaubnis fragen
+983	Deinen Namen nennen
+984	Deinen Namen nennen und unter derselben Lizenz teilen
+985	Keine Bedingungen
+986	Darf teilen
+987	Darf ändern und im eigenen Spiel verwenden
+988	Darf Geld verdienen
+989	Bedingung
+990	Ja
+991	Nein
+992	Lizenz
+993	Lizenz:
+994	Der Text, den du schreibst, gehört bereits dir. Eine Lizenz legt fest, was andere damit tun dürfen.
+995	Was dürfen andere tun?
+996	Vollständiger Lizenztext:
+997	Du kannst die Lizenz später ändern, aber Kopien, die unter der früheren Lizenz genommen wurden, behalten diese Lizenz.
+998	Lizenzen vergleichen
+999	Creative-Commons-Lizenzen sind kostenlos, von Juristinnen und Juristen geschrieben und weltweit anerkannt. Play Maybe zeigt nur die gewählte Lizenz neben deiner Geschichte.
+1000	Gut zu wissen
+1001	Ideen werden durch eine Lizenz nicht geschützt. Jemand anderes kann aus derselben Idee eine eigene Geschichte schreiben. Geschützt ist der Text, den du geschrieben hast.
+1002	Wenn du keine Lizenz wählst, gilt "Alle Rechte vorbehalten". Das ist die Option, die am meisten schützt.
+1003	Bei einer gemeinsam geschriebenen Geschichte besprecht die Lizenz im Team: Der Text gehört euch allen.
+1004	Wenn sich jemand nicht an die Bedingungen hält, ist dein Urheberschaftsnachweis ein Beleg für Datum und Urheberschaft. Du erstellst ihn im Bereich Teilen.
+1005	Urheberschaftsnachweis
+1006	Erstellt einen Fingerabdruck deiner Geschichte im jetzigen Zustand und speichert das Datum in Play Maybe und in einem unabhängigen Zeitstempel. Kopiert jemand deine Geschichte, zeigt dieses Dokument, dass du sie zuerst geschrieben hast.
+1007	Nachweis erstellen
+1008	Wird gespeichert…
+1009	Dokument herunterladen
+1010	Das Dokument belegt, dass der Text an diesem Datum existierte und mit deinem Konto gespeichert wurde; es ersetzt kein Gerichtsurteil. Wenn du die Geschichte änderst, kannst du einen neuen Nachweis erstellen.
+1011	Ein Dokument prüfen
+1012	Melde dich mit Google an, um einen Urheberschaftsnachweis zu erstellen. Er wird mit deinem Konto verknüpft.
+1013	Nachweis erstellt, Dokument heruntergeladen.
+1014	Nachweis erstellt. Der Zeitstempel konnte nicht abgerufen werden; das Dokument zeigt trotzdem den Eintrag in Play Maybe.
+1015	Der Nachweis konnte nicht erstellt werden. Prüfe deine Verbindung und versuche es erneut.
+1016	Die Geschichte hat sich seit diesem Nachweis geändert. Das Dokument ist die Datei, die am Tag des Nachweises heruntergeladen wurde; erstelle für die aktuelle Fassung einen neuen Nachweis.
+1017	Der Nachweis konnte nicht gelesen werden. Prüfe deine Verbindung.
+1018	Werk
+1019	Urheber
+1020	Gespeichert am
+1021	Fingerabdruck (SHA-256)
+1022	Zeitstempel
+1023	Nicht verfügbar
+1024	Was zeigt dieses Dokument?
+1025	Der folgende Text wurde am oben genannten Datum unter diesem Namen in Play Maybe gespeichert. Schon ein geänderter Buchstabe ändert den Fingerabdruck; ein Text mit passendem Fingerabdruck ist also genau der Text vom Tag des Nachweises.
+1026	Das Dokument ist ein Beleg; es ersetzt weder ein Gerichtsurteil noch eine amtliche Eintragung. Es betrifft den geschriebenen Text, nicht Ideen.
+1027	Wie prüft man es?
+1028	Lege diese Datei auf playmaybe.com/dogrula.html ab. Die Seite berechnet den Fingerabdruck des Textes neu und vergleicht ihn mit dem Eintrag in Play Maybe.
+1029	Für eine von Play Maybe unabhängige Prüfung lege den Text und die Zeitstempeldatei auf opentimestamps.org ab. Die Aufnahme des Zeitstempels in Bitcoin dauert einige Stunden; bis dahin wird er als ausstehend angezeigt.
+1030	Text herunterladen
+1031	Zeitstempel herunterladen (.ots)
+1032	Text des Werks
+1033	Urheberschaftsnachweis prüfen
+1034	Lege hier ein aus Play Maybe heruntergeladenes Dokument oder den Text ab. Die Seite berechnet den Fingerabdruck auf diesem Gerät; der Text selbst wird nirgendwohin gesendet.
+1035	Dokument oder Text hier ablegen
+1036	Oder füge den Text ein:
+1037	Prüfen
+1038	Was zeigt ein Nachweis?
+1039	Dass der Text am Datum des Nachweises in Play Maybe existierte und unter welchem Namen er gespeichert wurde.
+1040	Schon ein geänderter Buchstabe ändert den Fingerabdruck. Wird ein Nachweis gefunden, ist dein Text genau der Text vom Tag des Nachweises.
+1041	Er betrifft den geschriebenen Text, nicht Ideen. Er ist ein Beleg, kein Gerichtsurteil und keine amtliche Eintragung.
+1042	Für eine von Play Maybe unabhängige Prüfung lege den Text und die Zeitstempeldatei aus dem Dokument auf
+1043	ab.
+1044	Wird geprüft…
+1045	Nachweis gefunden.
+1046	Für diesen Text gibt es keinen Nachweis.
+1047	Schon ein geänderter Buchstabe ändert den Fingerabdruck. Lege das Dokument oder den am Tag des Nachweises heruntergeladenen Text unverändert ab.
+1048	Der Nachweis konnte nicht gelesen werden. Prüfe deine Verbindung und versuche es erneut.
+1049	Lege zuerst ein Dokument oder einen Text ab.
+1050	Für eine Geschichte, die du mit der Community teilst, kannst du eine Lizenz wählen: "Alle Rechte vorbehalten" oder eine der Creative-Commons-Lizenzen. Die Lizenz legt fest, was andere mit deiner Geschichte tun dürfen; Play Maybe zeigt deine Wahl nur neben der Geschichte an. Ideen werden durch eine Lizenz nicht geschützt, der geschriebene Text schon.
+1051	: Wenn du einen erstellst, werden der Fingerabdruck (SHA-256) des Drehbuchdokuments deiner Geschichte zu diesem Zeitpunkt, der Titel, dein Name, die gewählte Lizenz und das Datum auf dem Server gespeichert. Der Text der Geschichte wird nicht an den Server gesendet; nur der Fingerabdruck geht zusätzlich an die Zeitstempel-Server von OpenTimestamps. Wer den Fingerabdruck kennt, kann den Nachweis lesen. Weil er ein Datum belegt, kann ein Nachweis nicht geändert werden und wird beim Löschen deines Kontos nicht gelöscht; um ihn entfernen zu lassen, schreib an
+1052	. Ein Nachweis ist ein Beleg; er ersetzt weder ein Gerichtsurteil noch eine amtliche Eintragung.

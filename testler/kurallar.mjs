@@ -584,5 +584,30 @@ check("sayaclari baskasi okuyamaz", await call(G, "GET", "stat"), false);
   await call(F1, "PATCH", "", { [K2]: konu(F1), ["lim/" + F1.uid]: sv });
   check("yazan konuyu ve yanitlari siler", await call(F1, "PATCH", "", { [K2]: null, ["forumy/" + K2.slice(6)]: null }), true);
 }
+{
+  /* Lisans ve yazarlık kaydı */
+  check("lisans secilir", await call(A, "PUT", `vitrin/${P}/lic`, "bync"), true);
+  check("gecersiz lisans reddedilir", await call(A, "PUT", `vitrin/${P}/lic`, "mit"), false);
+  const K1 = await google("kayit1"),
+    K2 = await google("kayit2"),
+    Y = await google("eclip", "eclipsoftware.dev@gmail.com"),
+    sv = { ".sv": "timestamp" },
+    hx = () => [...Array(64)].map(() => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join(""),
+    kay = (u, o = {}) => ({ u: u.uid, t: sv, title: "Kuyu", by: "Ada", lic: "hakli", ...o }),
+    h1 = hx();
+  check("google ile kayit olusur", await call(K1, "PATCH", "", { ["kayit/" + h1]: kay(K1), ["lim/" + K1.uid]: sv }), true);
+  check("oturumsuz kayit okunur", await call(null, "GET", "kayit/" + h1), true);
+  check("kayitlar listelenemez", await call(K1, "GET", "kayit"), false);
+  await wait(2100);
+  check("kayit degistirilemez", await call(K1, "PATCH", "", { ["kayit/" + h1]: kay(K1, { title: "Baska" }), ["lim/" + K1.uid]: sv }), false);
+  check("kayit silinemez", await call(K1, "DELETE", "kayit/" + h1), false);
+  check("misafir kayit olusturamaz", await call(A, "PATCH", "", { ["kayit/" + hx()]: kay(A), ["lim/" + A.uid]: sv }), false);
+  check("baskasi adina kayit yok", await call(K2, "PATCH", "", { ["kayit/" + hx()]: kay(K1), ["lim/" + K2.uid]: sv }), false);
+  check("gecersiz iz reddedilir", await call(K2, "PATCH", "", { ["kayit/ABC"]: kay(K2), ["lim/" + K2.uid]: sv }), false);
+  check("tarih elle yazilamaz", await call(K2, "PATCH", "", { ["kayit/" + hx()]: kay(K2, { t: 1 }), ["lim/" + K2.uid]: sv }), false);
+  check("hiz siniri olmadan kayit yok", await call(K2, "PUT", "kayit/" + hx(), kay(K2)), false);
+  check("gecersiz kayit lisansi reddedilir", await call(K2, "PATCH", "", { ["kayit/" + hx()]: kay(K2, { lic: "mit" }), ["lim/" + K2.uid]: sv }), false);
+  check("yonetici kaydi siler", await call(Y, "DELETE", "kayit/" + h1), true);
+}
 console.log(bad ? bad + " test kaldi" : "hepsi gecti");
 process.exit(bad ? 1 : 0);

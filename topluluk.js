@@ -89,7 +89,7 @@ function endExtra(s) {
     t = play.stats,
     n = t && t.total > 1 ? t.total : 0,
     h = n ? Math.round((100 * (t.ends[s.id] || 0)) / n) : 0;
-  return `${n && s.end ? `<p class="pct">${n} oyuncunun %${h} kadarı bu sonu gördü.</p>` : ""}<button class="btn" type="button" data-a="like" aria-pressed="${!!play.liked}">${play.liked ? "Devamını istiyorsun" : "Devamını isterim"}</button>${w[2] ? `<button class="btn" type="button" data-a="join">${w[2]}</button>` : ""}<button class="btn ghost" type="button" data-a="report">Bildir</button>`;
+  return `${n && s.end ? `<p class="pct">${n} oyuncunun %${h} kadarı bu sonu gördü.</p>` : ""}<button class="btn" type="button" data-a="like" aria-pressed="${!!play.liked}">${play.liked ? "Devamını istiyorsun" : "Devamını isterim"}</button>${w[2] ? `<button class="btn" type="button" data-a="join">${w[2]}</button>` : ""}<button class="btn ghost" type="button" data-a="report">Bildir</button>${Lisans.line(p.lic)}`;
 }
 function redoEnd() {
   if (S && play && S.scenes[at]) {
