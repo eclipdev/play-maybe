@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.googleapis.com https://www.gstatic.com http://127.0.0.1:9000 http://127.0.0.1:9099 ws://127.0.0.1:9000; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A story that remembers player choices: money, trust, day counter | Play Maybe</title>
+<meta name="description" content="Count a value like money, trust or days in your choice-based story and unlock choices based on it. No code.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://playmaybe.com/questions/track-player-choices.html">
+<link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/secimleri-hatirlayan-hikaye.html">
+<link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/track-player-choices.html">
+<link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/track-player-choices.html">
+<meta property="og:title" content="A story that remembers player choices: money, trust, day counter | Play Maybe">
+<meta property="og:description" content="Count a value like money, trust or days in your choice-based story and unlock choices based on it. No code.">
+<meta property="og:url" content="https://playmaybe.com/questions/track-player-choices.html">
+<meta property="og:site_name" content="Play Maybe">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://playmaybe.com/paylas.png">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/stil.css?v=a4b3bde2">
+<link rel="stylesheet" href="/ekler.css?v=911aa4a6">
+<link rel="stylesheet" href="/kimlik.css?v=442d3dbb">
+<style>
+main{max-width:620px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:36px 0 8px}
+main p+p,main ul{margin-top:10px}
+main ul{list-style:disc;padding-left:20px}
+main li{margin:5px 0}
+a{color:inherit;text-underline-offset:3px}
+.brand{text-decoration:none}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ust{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.yol{font-size:13px;opacity:.75;margin-top:18px}
+.yol a{color:inherit}
+.kisa{font-size:17px;line-height:1.6;margin-top:12px}
+.adim{padding-left:1.4em}
+.adim li{margin:8px 0;line-height:1.55}
+h3{font-size:16px;font-weight:600;margin:20px 0 4px}
+.grup{list-style:none;padding:0}
+.grup li{margin:10px 0}
+.grup a{font-weight:500}
+.grup small{display:block;opacity:.75;font-size:14px;margin-top:2px}
+.alt{max-width:620px;margin:0 auto;padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:13px;opacity:.75}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://playmaybe.com/questions/track-player-choices.html", "url": "https://playmaybe.com/questions/track-player-choices.html", "name": "A story that remembers player choices: money, trust, day counter | Play Maybe", "description": "Count a value like money, trust or days in your choice-based story and unlock choices based on it. No code.", "inLanguage": "en", "isPartOf": {"@id": "https://playmaybe.com/#site"}, "about": {"@id": "https://playmaybe.com/#app"}, "publisher": {"@id": "https://playmaybe.com/#eclip"}, "dateModified": "2026-12-21", "breadcrumb": {"@id": "https://playmaybe.com/questions/track-player-choices.html#yol"}}, {"@type": "BreadcrumbList", "@id": "https://playmaybe.com/questions/track-player-choices.html#yol", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Play Maybe", "item": "https://playmaybe.com/"}, {"@type": "ListItem", "position": 2, "name": "Questions", "item": "https://playmaybe.com/questions/"}, {"@type": "ListItem", "position": 3, "name": "How do you write a story that remembers the player's earlier choices?", "item": "https://playmaybe.com/questions/track-player-choices.html"}]}, {"@type": "HowTo", "name": "How do you write a story that remembers the player's earlier choices?", "description": "If you want choices to matter later, let the story count something: money, trust, days or health. In Play Maybe you add a counter to the story; each choice raises or lowers it, and some choices only unlock when it is high enough. You do not write code or variables.", "inLanguage": "en", "tool": {"@id": "https://playmaybe.com/#app"}, "step": [{"@type": "HowToStep", "position": 1, "text": "Turn on the counter in your story and name it, for example Money. Set its starting value."}, {"@type": "HowToStep", "position": 2, "text": "Press the counter button under a choice and enter how much the number changes when it is picked."}, {"@type": "HowToStep", "position": 3, "text": "If a choice should only unlock at a certain amount, enter the minimum required."}, {"@type": "HowToStep", "position": 4, "text": "Try it with Play: you see the number change on the player's screen."}, {"@type": "HowToStep", "position": 5, "text": "The Check panel shows choices that never unlock because the number is out of reach, and places where the player gets stuck."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you write a story that remembers the player's earlier choices?", "acceptedAnswer": {"@type": "Answer", "text": "If you want choices to matter later, let the story count something: money, trust, days or health. In Play Maybe you add a counter to the story; each choice raises or lowers it, and some choices only unlock when it is high enough. You do not write code or variables."}}, {"@type": "Question", "name": "Is there something like Twine variables?", "acceptedAnswer": {"@type": "Answer", "text": "In Play Maybe you use a single counter without code: choices change it and unlock at a set value. Unlike Twine, you cannot add as many variables as you like."}}, {"@type": "Question", "name": "How do I make choices change the outcome?", "acceptedAnswer": {"@type": "Answer", "text": "Tie the choices that lead to endings to the counter: for example, the friendly ending opens only if trust is high enough. Check also warns about choices that change nothing."}}]}, {"@type": "WebApplication", "@id": "https://playmaybe.com/#app", "name": "Play Maybe", "url": "https://playmaybe.com/", "applicationCategory": "DesignApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "publisher": {"@id": "https://playmaybe.com/#eclip"}}, {"@type": "Organization", "@id": "https://playmaybe.com/#eclip", "name": "Eclip Software & Entertainment Company", "alternateName": "Eclip", "url": "https://getloveroom.com/eclip/"}]}</script>
+</head>
+<body>
+<main>
+<p class="ust"><a class="brand" href="/?lang=en"><b>Play Maybe</b></a><a href="/sorular/secimleri-hatirlayan-hikaye.html" lang="tr">Türkçe</a></p>
+<p class="yol"><a href="/?lang=en">Play Maybe</a> / <a href="/questions/">Questions</a></p>
+<h1>How do you write a story that remembers the player&#x27;s earlier choices?</h1>
+<h2>Short answer</h2>
+<p class="kisa">If you want choices to matter later, let the story count something: money, trust, days or health. In Play Maybe you add a counter to the story; each choice raises or lowers it, and some choices only unlock when it is high enough. You do not write code or variables.</p>
+<h2>Step by step in Play Maybe</h2>
+<ol class="adim"><li>Turn on the counter in your story and name it, for example Money. Set its starting value.</li><li>Press the counter button under a choice and enter how much the number changes when it is picked.</li><li>If a choice should only unlock at a certain amount, enter the minimum required.</li><li>Try it with Play: you see the number change on the player&#x27;s screen.</li><li>The Check panel shows choices that never unlock because the number is out of reach, and places where the player gets stuck.</li></ol>
+<p style="margin-top:24px"><a class="btn main" href="/?lang=en#yaz">Open Play Maybe</a></p>
+<h2>Good to know</h2>
+<ul><li>A story has one counter. For complex systems with many variables, download the story as JSON and extend it in your game engine.</li></ul>
+<h2>Frequently asked questions</h2>
+<h3>Is there something like Twine variables?</h3>
+<p>In Play Maybe you use a single counter without code: choices change it and unlock at a set value. Unlike Twine, you cannot add as many variables as you like.</p>
+<h3>How do I make choices change the outcome?</h3>
+<p>Tie the choices that lead to endings to the counter: for example, the friendly ending opens only if trust is high enough. Check also warns about choices that change nothing.</p>
+<h2>Related questions</h2>
+<ul class="grup"><li><a href="/questions/find-dead-ends.html">How do I find dead ends and broken branches in a branching story?</a></li><li><a href="/questions/export-story-to-game-engine.html">How do I get my branching story into Unity, Godot or Twine?</a></li><li><a href="/questions/turn-game-idea-into-outline.html">How do I turn the game idea in my head into a story outline?</a></li></ul>
+<h2>More</h2>
+<ul><li><a href="/questions/">Questions people ask when writing a game story</a></li><li><a href="/branching-story.html">How to write a branching story: a guide</a></li><li><a href="/about.html">What is Play Maybe?</a></li></ul>
+</main>
+<footer class="alt"><p>Play Maybe is developed by Eclip Software &amp; Entertainment Company. <a href="/about.html#eclip">Eclip</a></p></footer>
+</body>
+</html>

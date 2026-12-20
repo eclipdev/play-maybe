@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://playmaybe.com/dallanan-hikaye.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/dallanan-hikaye.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/branching-story.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/verzweigte-geschichte.html"/>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://playmaybe.com/branching-story.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/dallanan-hikaye.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/branching-story.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://playmaybe.com/verzweigte-geschichte.html"/>
@@ -121,5 +121,187 @@
   <url>
     <loc>https://playmaybe.com/dogrula.html</loc>
     <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/birlikte-hikaye-yazma.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/birlikte-hikaye-yazma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/write-a-story-together.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/write-a-story-together.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/write-a-story-together.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/birlikte-hikaye-yazma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/write-a-story-together.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/write-a-story-together.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/cikmaz-dal-bulma.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/cikmaz-dal-bulma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/find-dead-ends.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/find-dead-ends.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/find-dead-ends.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/cikmaz-dal-bulma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/find-dead-ends.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/find-dead-ends.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/secimleri-hatirlayan-hikaye.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/secimleri-hatirlayan-hikaye.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/track-player-choices.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/track-player-choices.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/track-player-choices.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/secimleri-hatirlayan-hikaye.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/track-player-choices.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/track-player-choices.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/hikaye-oyun-motoruna-aktarma.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/hikaye-oyun-motoruna-aktarma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/export-story-to-game-engine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/export-story-to-game-engine.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/export-story-to-game-engine.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/hikaye-oyun-motoruna-aktarma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/export-story-to-game-engine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/export-story-to-game-engine.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/oyun-tasarim-belgesi.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/oyun-tasarim-belgesi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/game-design-document.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/game-design-document.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/game-design-document.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/oyun-tasarim-belgesi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/game-design-document.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/game-design-document.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/oyun-fikrinden-taslak.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/oyun-fikrinden-taslak.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/turn-game-idea-into-outline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/turn-game-idea-into-outline.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/turn-game-idea-into-outline.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/oyun-fikrinden-taslak.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/turn-game-idea-into-outline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/turn-game-idea-into-outline.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/hikaye-oyununa-geri-bildirim.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/hikaye-oyununa-geri-bildirim.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/playtest-a-story-game.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/playtest-a-story-game.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/playtest-a-story-game.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/hikaye-oyununa-geri-bildirim.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/playtest-a-story-game.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/playtest-a-story-game.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/oyun-ekibi-bulma.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/oyun-ekibi-bulma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/find-a-game-dev-team.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/find-a-game-dev-team.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/find-a-game-dev-team.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/oyun-ekibi-bulma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/find-a-game-dev-team.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/find-a-game-dev-team.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/oyun-fikri-devretme.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/oyun-fikri-devretme.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/give-away-or-trade-a-game-idea.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/give-away-or-trade-a-game-idea.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/give-away-or-trade-a-game-idea.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/oyun-fikri-devretme.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/give-away-or-trade-a-game-idea.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/give-away-or-trade-a-game-idea.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/oyun-fikri-koruma.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/oyun-fikri-koruma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/protect-your-game-idea.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/protect-your-game-idea.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/protect-your-game-idea.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/oyun-fikri-koruma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/protect-your-game-idea.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/protect-your-game-idea.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/hikaye-lisansi-secme.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/hikaye-lisansi-secme.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/choose-a-licence-for-your-story.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/choose-a-licence-for-your-story.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/choose-a-licence-for-your-story.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/hikaye-lisansi-secme.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/choose-a-licence-for-your-story.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/choose-a-licence-for-your-story.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/sorular/sinifta-secimli-hikaye.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/sinifta-secimli-hikaye.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/choose-your-own-adventure-in-class.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/choose-your-own-adventure-in-class.html"/>
+  </url>
+  <url>
+    <loc>https://playmaybe.com/questions/choose-your-own-adventure-in-class.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://playmaybe.com/sorular/sinifta-secimli-hikaye.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://playmaybe.com/questions/choose-your-own-adventure-in-class.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://playmaybe.com/questions/choose-your-own-adventure-in-class.html"/>
   </url>
 </urlset>

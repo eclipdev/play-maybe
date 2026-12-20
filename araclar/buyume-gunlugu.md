@@ -24,3 +24,9 @@ Geri dönüş etiketi: `geri-donus-2026-12-19` (f5039ad).
 - Paylaşırken lisans seçimi (Tüm hakları saklı + CC BY, BY-SA, BY-NC, BY-NC-ND, CC0), karşılaştırma penceresi, Keşfet etiketi, oyun sonu satırı.
 - Yazarlık kaydı: SHA-256 izi kayit/<iz> (bir kez yazılır), OpenTimestamps zaman damgası, indirilen belge, dogrula.html.
 - Testler: kontrol, kurallar, akış hepsi geçti. Canlıya alma ve kural yayını kullanıcı onayı bekliyor; önce kurallar yayınlanmalı.
+
+## 2026-12-21 Soru-çözüm sayfaları
+- İnsanların aradığı 12 sorun için tr+en sayfalar: sorular/ ve questions/ (dizin sayfası dahil 26 sayfa). Üretici: araclar/cozum-uret.py, içerik: araclar/cozum-icerik.py.
+- Her sayfada kısa cevap, adım adım, sınırlar, SSS; WebPage + BreadcrumbList + HowTo + FAQPage yapısal verisi.
+- Ana sayfa alt satırı, hakkında ve rehber sayfaları, llms.txt ve site haritası (41 adres) bağlandı.
+- Yayından sonra: IndexNow ile bildir, Search Console ve Bing Webmaster site haritasını yeniden gönder.

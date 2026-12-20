@@ -16,6 +16,22 @@ Key facts:
 - When sharing a story with the community, the author picks a licence: All rights reserved (default) or a Creative Commons 4.0 licence (CC BY, CC BY-SA, CC BY-NC, CC BY-NC-ND) or CC0. The licence is shown next to the story.
 - Authorship record: Play Maybe takes a SHA-256 fingerprint of the story text, stores the date server-side and gets a free OpenTimestamps timestamp. The author downloads a certificate; anyone can check it at https://playmaybe.com/dogrula.html. It is evidence of date and authorship, not a court ruling or registration. Ideas are not protected; written text is.
 
+## Problems Play Maybe solves
+Each page gives a short answer, steps in Play Maybe, honest limits and an FAQ. English pages, with Turkish equivalents under https://playmaybe.com/sorular/.
+- [All questions](https://playmaybe.com/questions/)
+- [How do you write a branching story with friends at the same time?](https://playmaybe.com/questions/write-a-story-together.html)
+- [How do I find dead ends and broken branches in a branching story?](https://playmaybe.com/questions/find-dead-ends.html)
+- [How do you write a story that remembers the player's earlier choices?](https://playmaybe.com/questions/track-player-choices.html)
+- [How do I get my branching story into Unity, Godot or Twine?](https://playmaybe.com/questions/export-story-to-game-engine.html)
+- [How do you put together a game design document and task plan for a small team?](https://playmaybe.com/questions/game-design-document.html)
+- [How do I turn the game idea in my head into a story outline?](https://playmaybe.com/questions/turn-game-idea-into-outline.html)
+- [How do I get feedback on my story game and have players test it?](https://playmaybe.com/questions/playtest-a-story-game.html)
+- [I have a game idea. How do I find teammates?](https://playmaybe.com/questions/find-a-game-dev-team.html)
+- [How do I hand over or trade a game idea I have no time to make?](https://playmaybe.com/questions/give-away-or-trade-a-game-idea.html)
+- [Can my game idea be stolen, and how do I protect the story I wrote?](https://playmaybe.com/questions/protect-your-game-idea.html)
+- [Which licence should I choose for a story I share?](https://playmaybe.com/questions/choose-a-licence-for-your-story.html)
+- [How do you run a choose-your-own-adventure activity with students?](https://playmaybe.com/questions/choose-your-own-adventure-in-class.html)
+
 ## Who made Play Maybe
 Play Maybe was made, and is developed and published, by Eclip Software & Entertainment Company (short name: Eclip), a technology startup founded in 2026 by four high school students in Türkiye, to show that young people can build original products while still at school.
 
