@@ -1114,6 +1114,7 @@ dialog .fl + .field,
   box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 .licp input {
+  flex: none;
   margin-top: 4px;
   accent-color: var(--ink);
 }
