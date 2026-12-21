@@ -546,7 +546,7 @@ const Ekip = (() => {
     return `<h3>Ekip</h3>${
       l.length
         ? `<select class="field" id="inTeam" data-s="team" aria-label="Kurgunun ekibi"><option value="">Bir ekipte değil</option>${l.map(id => `<option value="${esc(id)}"${S.team === id ? " selected" : ""}>${esc(list[id])}</option>`).join("")}</select><p class="sub" style="margin-top:8px">Ekipteki herkes kurguyu davetsiz açar ve yazar.</p>`
-        : `<p class="sub">Aynı kişilerle birden çok kurgu yazacaksanız bir ekip kurun.</p><button class="btn" type="button" data-s="mkteam" style="margin-top:10px">Ekip kur</button>`
+        : `<p class="sub">Aynı kişilerle birden çok kurgu yazacaksanız bir ekip kurun.</p><button class="btn" type="button" data-s="mkteam">Ekip kur</button>`
     }`;
   }
   SH.addEventListener("change", async e => {

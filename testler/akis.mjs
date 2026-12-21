@@ -734,7 +734,7 @@ try {
   ok(
     "yalniz yeni notlar",
     await efe.js(
-      `return $("#dlg").textContent.includes("İngilizce, Almanca ve İspanyolca")&&$("#dlg").textContent.includes("Yeni görünüm")&&!$("#dlg").textContent.includes("Kurgularım yalnızca senin")`,
+      `return $("#dlg").textContent.includes("Lisans ve yazarlık kaydı")&&$("#dlg").textContent.includes("İngilizce, Almanca ve İspanyolca")&&!$("#dlg").textContent.includes("Yeni görünüm")`,
     ),
   );
   await efe.shot("yenilikler");

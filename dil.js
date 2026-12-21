@@ -6,7 +6,7 @@ const DIL = (() => {
   const DILLER = { tr: "Türkçe", en: "English", de: "Deutsch", es: "Español" };
   const YER = { tr: "tr", en: "en-GB", de: "de", es: "es" };
   /* surum.py doldurur; sözlük değişince tarayıcı yenisini alır. */
-  const SURUM = {"de": "3755ffd6", "en": "b52751c0", "es": "e8bf22fc"};
+  const SURUM = {"de": "ed5bcc56", "en": "6906e5ec", "es": "86d05657"};
   const ANAHTAR = "playmaybe-dil";
 
   /* Arama motorları için her dilin kendi adresi var: ?lang=en. Botlar Türkçe kökü görür. */

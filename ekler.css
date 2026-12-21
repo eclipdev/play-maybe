@@ -442,13 +442,33 @@ i[data-tema="ekran"] {
 }
 #sheet .sub {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#sheetB > .sub + .sub {
+  margin-top: 8px;
+}
+/* Bölüm düğmeleri (Ekip kur, Kaydı oluştur, Lisansları karşılaştır) metne yapışmasın */
+#sheetB > .btn {
+  display: flex;
+  width: fit-content;
+  margin: 12px 0 4px;
 }
 #sheet .inv {
   padding: 12px 0;
 }
 #sheet .inv .btn {
   min-width: 0;
+}
+.belgel .btn {
+  flex: none;
+  width: 96px;
+  min-width: 0;
+  justify-content: center;
+}
+.belgel {
+  margin: 12px 0 0;
+  padding: 0;
 }
 .two {
   display: flex;

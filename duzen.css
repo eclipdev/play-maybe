@@ -1554,6 +1554,7 @@ button.post {
 .rnote ul {
   margin: 0;
   padding-left: 20px;
+  list-style: disc;
   display: grid;
   gap: 6px;
   color: var(--soft);

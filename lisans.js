@@ -200,7 +200,7 @@ const Lisans = (() => {
       const k = { h, t: r.t, title: r.title, by: r.by, lic: r.lic || "hakli", ots, text };
       ekle(s.id, { h, t: r.t, ots });
       belge(k);
-      toast(ots ? "Kayıt oluştu, belge indirildi." : "Kayıt oluştu. Zaman damgası alınamadı; belge yine de Play Maybe kaydını gösterir.");
+      if (!ots) toast("Zaman damgası alınamadı; belge yine de Play Maybe kaydını gösterir.");
     } catch (e) {
       toast("Kayıt oluşturulamadı. Bağlantını kontrol edip yeniden dene.");
     }
@@ -252,7 +252,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:14px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f2f7;border-radius:10px;padding:14px;font-size:14px}
 button{font:inherit;padding:8px 14px;border-radius:10px;border:2px solid #17151c;background:#fff;cursor:pointer;margin:4px 8px 4px 0}
 small{color:#555}
-@media print{button{display:none}}
+@media print{button,.yok{display:none}body{padding:0}pre{background:none;border:1px solid #ccc}}
 </style>
 </head>
 <body>
@@ -273,7 +273,7 @@ small{color:#555}
 <h2>${e("Nasıl doğrulanır?")}</h2>
 <p>${e("Bu dosyayı playmaybe.com/dogrula.html sayfasına bırak. Sayfa metnin parmak izini yeniden hesaplar ve Play Maybe'deki kayıtla karşılaştırır.")}</p>
 ${k.ots ? `<p>${e("Play Maybe'den bağımsız doğrulama için opentimestamps.org sitesine eser metnini ve zaman damgası dosyasını bırak. Zaman damgasının Bitcoin'e işlenmesi birkaç saat sürer; o zamana kadar bekliyor görünür.")}</p>` : ""}
-<p><button type="button" id="m">${e("Eser metnini indir")}</button>${k.ots ? `<button type="button" id="o">${e("Zaman damgasını indir (.ots)")}</button>` : ""}</p>
+<p class="yok"><button type="button" id="m">${e("Eser metnini indir")}</button>${k.ots ? `<button type="button" id="o">${e("Zaman damgasını indir (.ots)")}</button>` : ""}</p>
 <h2>${e("Eser metni")}</h2>
 <pre>${esc(k.text)}</pre>
 </main>
@@ -282,17 +282,64 @@ ${k.ots ? `<p>${e("Play Maybe'den bağımsız doğrulama için opentimestamps.or
 (function(){var k=JSON.parse(document.getElementById("pm-kayit").textContent);
 function dl(n,b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();}
 var ad=${JSON.stringify(ad)};
-document.getElementById("m").onclick=function(){dl(ad+".md",new Blob([k.text],{type:"text/markdown;charset=utf-8"}));};
-var o=document.getElementById("o");if(o)o.onclick=function(){var s=atob(k.ots),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);dl(ad+".md.ots",new Blob([u]));};})();
+document.getElementById("m").onclick=function(){dl(ad+".txt",new Blob([k.text],{type:"text/plain;charset=utf-8"}));};
+var o=document.getElementById("o");if(o)o.onclick=function(){var s=atob(k.ots),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);dl(ad+".txt.ots",new Blob([u]));};})();
 </script>
 </body>
 </html>
 `;
+    menu(k, html, ad);
+  }
+
+  const indir = (n, b) => {
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
-    a.download = `${ad}-yazarlik-kaydi.html`;
+    a.href = URL.createObjectURL(b);
+    a.download = n;
+    document.body.appendChild(a);
     a.click();
+    a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+
+  /* Belge hazır olunca biçimi kişi seçer: PDF (yazdırma penceresi), doğrulanabilir HTML, düz metin, zaman damgası. */
+  function menu(k, html, ad) {
+    const sat = (d, t, a) => `<li class="inv"><span><b>${t}</b><small>${a}</small></span><button class="btn${d === "pdf" ? " main" : ""}" type="button" data-b="${d}">İndir</button></li>`;
+    dlg.innerHTML = `<h2 id="dlgT">Belgen hazır</h2><p class="sub">Hangi biçimde saklamak istersin? İstersen hepsini indir.</p><ul class="belgel">${sat("pdf", "PDF", "Yazdırma penceresi açılır. Hedef olarak “PDF olarak kaydet”i seç.")}${sat("html", "Doğrulanabilir belge (HTML)", "Doğrulama sayfası bu dosyayı okur. Saklaman en çok önerilen biçim.")}${sat("txt", "Eser metni (.txt)", "Kaydedilen metnin kendisi. Doğrulama sayfasına bu dosya da bırakılabilir.")}${k.ots ? sat("ots", "Zaman damgası (.ots)", "opentimestamps.org'da eser metniyle birlikte Play Maybe'den bağımsız doğrulanır.") : ""}</ul><div class="dacts"><button class="btn" type="button" data-d="x">Kapat</button></div>`;
+    dlg.querySelector("[data-d]").onclick = () => dlg.close();
+    dlg.querySelectorAll("[data-b]").forEach(
+      b =>
+        (b.onclick = () => {
+          const d = b.dataset.b;
+          if (d === "html") indir(`${ad}-yazarlik-kaydi.html`, new Blob([html], { type: "text/html;charset=utf-8" }));
+          else if (d === "txt") indir(`${ad}.txt`, new Blob([k.text], { type: "text/plain;charset=utf-8" }));
+          else if (d === "ots") {
+            const t = atob(k.ots);
+            indir(`${ad}.txt.ots`, new Blob([Uint8Array.from(t, c => c.charCodeAt(0))]));
+          } else pdf(html);
+        }),
+    );
+    dlg.showModal();
+  }
+
+  /* Belgeyi gizli bir çerçevede açıp yazdırma penceresini çağırır; kişi "PDF olarak kaydet"i seçer. */
+  function pdf(html) {
+    const f = document.createElement("iframe");
+    f.setAttribute("aria-hidden", "true");
+    f.style.cssText = "position:fixed;width:0;height:0;border:0;left:-9999px";
+    document.body.appendChild(f);
+    const d = f.contentDocument;
+    d.open();
+    d.write(html.replace(/<script[\s\S]*?<\/script>/g, m => (m.includes('id="pm-kayit"') ? m : "")));
+    d.close();
+    setTimeout(() => {
+      try {
+        f.contentWindow.focus();
+        f.contentWindow.print();
+      } catch (e) {
+        toast("Yazdırma açılamadı. HTML belgesini indirip tarayıcıda açarak yazdırabilirsin.");
+      }
+      setTimeout(() => f.remove(), 60000);
+    }, 300);
   }
 
   return { pick, compare, chip, line, section, create, again };

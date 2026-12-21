@@ -1051,3 +1051,24 @@
 1050	Puedes elegir una licencia para una historia que compartes con la comunidad: "Todos los derechos reservados" o una de las licencias Creative Commons. La licencia dice qué pueden hacer otros con tu historia; Play Maybe solo muestra tu elección junto a la historia. Las ideas no quedan protegidas por una licencia; el texto escrito sí.
 1051	: si creas uno, se guardan en el servidor la huella (SHA-256) del documento de guion de tu historia en ese momento, el título, tu nombre de autor, la licencia elegida y la fecha. El texto de la historia no se envía al servidor; solo la huella se envía además a los servidores de sellos de tiempo de OpenTimestamps. Cualquiera que conozca la huella puede leer el registro. Como prueba una fecha, el registro no se puede cambiar y no se borra al eliminar tu cuenta; para que lo retiremos, escribe a
 1052	. Un registro es una prueba; no sustituye una resolución judicial ni un registro oficial.
+1053	22 de diciembre de 2026
+1054	Licencia y registro de autoría
+1055	Cuando muestres tu historia en la comunidad, elige en la sección «Licencia» qué pueden hacer otros con ella. Si no eliges, se aplica «Todos los derechos reservados».
+1056	Bajo cada opción, compartir, adaptar y ganar dinero aparecen con Sí o No. «Comparar licencias» las muestra todas juntas.
+1057	Si iniciaste sesión con Google, pulsa «Crear registro» en la sección «Registro de autoría». La huella de tu historia se guarda con la fecha.
+1058	Descarga el certificado como PDF, HTML verificable, texto o sello de tiempo. Cualquiera puede comprobarlo en playmaybe.com/dogrula.html.
+1059	Al compartir tu historia con la comunidad puedes elegir su licencia: Todos los derechos reservados o una de las licencias Creative Commons. Cada opción se explica en una frase.
+1060	Los jugadores ven la licencia elegida en Explorar y al final del juego.
+1061	Registro de autoría: un certificado gratuito que muestra que tu historia existía con tu nombre en esa fecha. Se descarga como PDF, HTML, texto o sello de tiempo.
+1062	Cualquiera puede comprobar los certificados en playmaybe.com/dogrula.html.
+1063	Tu certificado está listo
+1064	¿En qué formato quieres guardarlo? Puedes descargarlos todos.
+1065	Se abre la ventana de impresión. Elige «Guardar como PDF» como destino.
+1066	Certificado verificable (HTML)
+1067	La página de verificación lee este archivo. Es el formato que más recomendamos guardar.
+1068	Texto de la historia (.txt)
+1069	El propio texto registrado. También puedes soltar este archivo en la página de verificación.
+1070	Sello de tiempo (.ots)
+1071	Se verifica en opentimestamps.org junto con el texto, sin depender de Play Maybe.
+1072	No se pudo obtener el sello de tiempo; el certificado muestra igualmente el registro de Play Maybe.
+1073	No se pudo abrir la impresión. Descarga el certificado HTML e imprímelo desde el navegador.

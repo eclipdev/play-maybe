@@ -105,6 +105,17 @@ const Rehber = (() => {
       ],
     },
     {
+      id: "lisans",
+      t: "Lisans ve yazarlık kaydı",
+      w: "Kurgu düzenleyici, “Paylaş”",
+      s: [
+        "Kurgunu toplulukta gösterirken “Lisans” bölümünden başkalarının onunla ne yapabileceğini seç. Seçmezsen “Tüm hakları saklı” geçerlidir.",
+        "Her seçeneğin altında paylaşma, değiştirip kullanma ve para kazanma izinleri Evet ya da Hayır olarak yazar. “Lisansları karşılaştır” hepsini yan yana gösterir.",
+        "Google ile giriş yaptıysan “Yazarlık kaydı” bölümünde “Kaydı oluştur”a bas. Kurgunun parmak izi tarihiyle kaydedilir.",
+        "Belgeyi PDF, doğrulanabilir HTML, metin ya da zaman damgası olarak indir. Belgeyi herkes playmaybe.com/dogrula.html sayfasında kontrol edebilir.",
+      ],
+    },
+    {
       id: "profil",
       t: "Profil, takip ve bildirimler",
       w: "Hesap menüsü, “Profilim”",
@@ -132,6 +143,17 @@ const Rehber = (() => {
   ];
   /* En yeni en üstte. v yalnızca karşılaştırma içindir, ekranda tarih görünür. */
   const NOTES = [
+    {
+      v: "2026-12-22a",
+      t: "Lisans ve yazarlık kaydı",
+      d: "22 Aralık 2026",
+      l: [
+        "Kurgunu toplulukta paylaşırken lisansını seçebilirsin: Tüm hakları saklı ya da Creative Commons lisanslarından biri. Her seçenek tek cümleyle anlatılır.",
+        "Seçtiğin lisans Keşfet'te ve oyunun sonunda oynayanlara görünür.",
+        "Yazarlık kaydı: kurgunun o tarihte senin adınla var olduğunu gösteren ücretsiz bir belge. PDF, HTML, metin ya da zaman damgası olarak indirilir.",
+        "Belgeleri herkes playmaybe.com/dogrula.html sayfasında kontrol edebilir.",
+      ],
+    },
     {
       v: "2026-12-18a",
       t: "İngilizce, Almanca ve İspanyolca",
