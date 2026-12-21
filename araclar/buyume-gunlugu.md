@@ -31,3 +31,4 @@ Geri dönüş etiketi: `geri-donus-2026-12-19` (f5039ad).
 - Ana sayfa alt satırı, hakkında ve rehber sayfaları, llms.txt ve site haritası (41 adres) bağlandı.
 - Yayından sonra: IndexNow ile bildir, Search Console ve Bing Webmaster site haritasını yeniden gönder.
 - 2026-12-22: Canlıda (main 024ddba), kurallar yayınlandı, IndexNow 200; site haritası Search Console ve Bing Webmaster Tools'a yeniden gönderildi.
+- 2026-12-22: Paylaş/Rehber düzeni ve belge biçim seçimi canlıda (92d4cc9), IndexNow bildirildi.
