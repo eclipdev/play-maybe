@@ -30,3 +30,4 @@ Geri dönüş etiketi: `geri-donus-2026-12-19` (f5039ad).
 - Her sayfada kısa cevap, adım adım, sınırlar, SSS; WebPage + BreadcrumbList + HowTo + FAQPage yapısal verisi.
 - Ana sayfa alt satırı, hakkında ve rehber sayfaları, llms.txt ve site haritası (41 adres) bağlandı.
 - Yayından sonra: IndexNow ile bildir, Search Console ve Bing Webmaster site haritasını yeniden gönder.
+- 2026-12-22: Canlıda (main 024ddba), kurallar yayınlandı, IndexNow 200; site haritası Search Console ve Bing Webmaster Tools'a yeniden gönderildi.
